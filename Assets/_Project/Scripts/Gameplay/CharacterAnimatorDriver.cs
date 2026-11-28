@@ -5,7 +5,7 @@ namespace ChokeHold.Gameplay
     /// <summary>
     /// Scrie in Animator ce se intampla cu personajul: viteza si directia (din CharacterController), crouch,
     /// sprint, sol, scara si lean (din FpsController), tinta (din unghiul camerei), tragere si reincarcare
-    /// (din HitscanWeapon), plantare / dezamorsare (BombController), lovituri (Health).
+    /// (din HitscanWeapon), pornirea / oprirea Signal Jammer-ului (SignalJammerController), lovituri (Health).
     /// Sta pe prefab-ul personajului; cauta sistemele in parinte, deci merge si pe tinte fara jucator (idle).
     /// </summary>
     [RequireComponent(typeof(Animator))]
@@ -21,7 +21,7 @@ namespace ChokeHold.Gameplay
         private HitscanWeapon weapon;
         private Health health;
         private TeamMember member;
-        private BombController bomb;
+        private SignalJammerController jammer;
         private ThirdPersonWeaponIK ik;
 
         private Vector2 move;
@@ -78,7 +78,7 @@ namespace ChokeHold.Gameplay
 
         private void Start()
         {
-            bomb = FindAnyObjectByType<BombController>();
+            jammer = FindAnyObjectByType<SignalJammerController>();
             leanLayer = animator.runtimeAnimatorController != null ? animator.GetLayerIndex("Lean") : -1;
         }
 
@@ -142,10 +142,10 @@ namespace ChokeHold.Gameplay
             }
             wasGrounded = grounded;
 
-            if (bomb != null && member != null)
+            if (jammer != null && member != null)
             {
-                animator.SetBool("Plant", bomb.IsPlanting && bomb.Carrier == member);
-                animator.SetBool("Defuse", bomb.IsDefusing && member.IsLocalPlayer);
+                animator.SetBool("Plant", jammer.IsActivating && jammer.ActingMember == member);
+                animator.SetBool("Defuse", jammer.IsDisabling && jammer.ActingMember == member);
             }
         }
 

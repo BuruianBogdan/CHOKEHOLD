@@ -182233,6 +182233,90 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 605890828}
   m_Mesh: {fileID: -5569788506082606732, guid: 825f21fa86966894db0f06fd421f2d14, type: 2}
+--- !u!1001 &606237992
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1211218768}
+    m_Modifications:
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -40.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 47.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8098158808784015126, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_Name
+      value: SignalJammer_A
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8098158808784015126, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 606237995}
+  m_SourcePrefab: {fileID: 100100000, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+--- !u!4 &606237993 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+  m_PrefabInstance: {fileID: 606237992}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &606237994 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8098158808784015126, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+  m_PrefabInstance: {fileID: 606237992}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &606237995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606237994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8588d6edf0b3d5e47ab0214361372a97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.Gameplay.SignalJammerNode
+  siteId: A
+  lightHeight: 1.7
 --- !u!1 &606371891
 GameObject:
   m_ObjectHideFlags: 0
@@ -240838,6 +240922,90 @@ Transform:
   - {fileID: 1199634713}
   m_Father: {fileID: 1870534538}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &803249905
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1211218768}
+    m_Modifications:
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 46.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -17.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8098158808784015126, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      propertyPath: m_Name
+      value: SignalJammer_B
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8098158808784015126, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 803249908}
+  m_SourcePrefab: {fileID: 100100000, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+--- !u!4 &803249906 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 302145656827618853, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+  m_PrefabInstance: {fileID: 803249905}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &803249907 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8098158808784015126, guid: 8d480654b1757934b9c98415902cc2cd, type: 3}
+  m_PrefabInstance: {fileID: 803249905}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &803249908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803249907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8588d6edf0b3d5e47ab0214361372a97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.Gameplay.SignalJammerNode
+  siteId: B
+  lightHeight: 1.7
 --- !u!1 &803439352
 GameObject:
   m_ObjectHideFlags: 0
@@ -346200,7 +346368,7 @@ GameObject:
   - component: {fileID: 1152218004}
   - component: {fileID: 1152218003}
   m_Layer: 0
-  m_Name: BombSite_A
+  m_Name: JammerSite_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -363914,6 +364082,8 @@ Transform:
   - {fileID: 1152218002}
   - {fileID: 2128192983}
   - {fileID: 1635451119}
+  - {fileID: 803249906}
+  - {fileID: 606237993}
   m_Father: {fileID: 1969950346}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1211507950
@@ -458674,7 +458844,8 @@ MonoBehaviour:
   lossBase: 1400
   lossIncrement: 500
   lossMax: 3400
-  plantReward: 300
+  activateReward: 300
+  activateTeamReward: 200
 --- !u!114 &1532036955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -490497,12 +490668,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92937d320dafe634d8cea38627d78eb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.Gameplay.BombController
-  plantDuration: 3.5
-  defuseDuration: 7
-  defuseRange: 2.5
-  pickupRange: 1.5
-  explosionRadius: 18
-  explosionDamage: 500
+  activateDuration: 4
+  disableDuration: 7
+  interactRange: 2.3
+  interruptDamage: 15
 --- !u!114 &1635451123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -490518,11 +490687,11 @@ MonoBehaviour:
   prepTime: 30
   preRoundTime: 5
   roundTime: 100
-  bombTime: 40
+  jammerTime: 40
   roundEndTime: 5
   roundsToWin: 7
   playerTeam: 0
-  bomb: {fileID: 0}
+  jammer: {fileID: 0}
   prep: {fileID: 0}
 --- !u!1 &1635522000
 GameObject:
@@ -634284,7 +634453,7 @@ GameObject:
   - component: {fileID: 2128192985}
   - component: {fileID: 2128192984}
   m_Layer: 0
-  m_Name: BombSite_B
+  m_Name: JammerSite_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

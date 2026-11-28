@@ -140,14 +140,14 @@ namespace ChokeHold.EditorTools
         }
 
         // ------------------------------------------------------------------
-        // Bucla de runda + bomba + pregatire + HUD (HUD-ul isi construieste singur Canvas-ul)
+        // Bucla de runda + Signal Jammer + pregatire + HUD (HUD-ul isi construieste singur Canvas-ul)
         // ------------------------------------------------------------------
         private static void BuildGameMode()
         {
             GameObject gameMode = new GameObject("GameMode");
             gameMode.transform.SetParent(gGameplay, false);
             gameMode.AddComponent<RoundManager>();
-            gameMode.AddComponent<BombController>();
+            gameMode.AddComponent<SignalJammerController>();
             gameMode.AddComponent<DefenderPrepController>();
             gameMode.AddComponent<ChokeHold.UI.RoundHUD>();
         }

@@ -30,7 +30,7 @@ namespace ChokeHold.Gameplay
         private Camera overlay;
         private FpsController fps;
         private TeamMember member;
-        private BombController bomb;
+        private SignalJammerController jammer;
         private FirstPersonArms arms;
         private GameObject armsPrefab;
         private WeaponSockets sockets;
@@ -78,7 +78,7 @@ namespace ChokeHold.Gameplay
             weapon = GetComponent<HitscanWeapon>();
             fps = GetComponentInParent<FpsController>();
             member = GetComponentInParent<TeamMember>();
-            bomb = FindAnyObjectByType<BombController>();
+            jammer = FindAnyObjectByType<SignalJammerController>();
 
             layer = LayerMask.NameToLayer(LayerName);
             if (layer >= 0)
@@ -299,7 +299,7 @@ namespace ChokeHold.Gameplay
             rotation += (knife ? new Vector3(20f, 0f, 10f) : new Vector3(14f, -38f, 24f)) * Ease(sprintWeight);
 
             // plantare / dezamorsare: arma coborata din cadru
-            bool lowered = Lowered || (fps != null && fps.InputLocked && bomb != null && (bomb.IsPlanting || bomb.IsDefusing));
+            bool lowered = Lowered || (fps != null && fps.InputLocked && jammer != null && jammer.IsActing);
             loweredWeight = Mathf.MoveTowards(loweredWeight, lowered ? 1f : 0f, dt * 4f);
             position += new Vector3(0f, -0.32f, -0.05f) * Ease(loweredWeight);
             rotation += new Vector3(45f, 0f, 0f) * Ease(loweredWeight);

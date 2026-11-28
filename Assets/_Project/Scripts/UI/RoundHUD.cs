@@ -6,24 +6,24 @@ using UnityEngine.UI;
 namespace ChokeHold.UI
 {
     /// <summary>
-    /// HUD de runda: scor, timer, mesaje, viata si bara de plant/defuse.
+    /// HUD de runda: scor, timer, mesaje, viata si bara de pornire / oprire a jammer-ului.
     /// Isi construieste singur Canvas-ul la runtime, deci nu trebuie legat nimic in Inspector.
     /// </summary>
     public class RoundHUD : MonoBehaviour
     {
         private static readonly Color AttackerColor = new Color(0.45f, 0.65f, 1f);
         private static readonly Color DefenderColor = new Color(1f, 0.45f, 0.4f);
-        private static readonly Color BombColor = new Color(1f, 0.25f, 0.2f);
+        private static readonly Color AlertColor = new Color(1f, 0.25f, 0.2f);
 
         private RoundManager roundManager;
-        private BombController bomb;
+        private SignalJammerController jammer;
 
         private TMP_Text scoreText;
         private TMP_Text timerText;
         private TMP_Text messageText;
         private TMP_Text hintText;
         private TMP_Text healthText;
-        private TMP_Text bombStatusText;
+        private TMP_Text objectiveStatusText;
         private TMP_Text prepStatusText;
 
         private DefenderPrepController prep;
@@ -46,7 +46,7 @@ namespace ChokeHold.UI
                 return;
             }
 
-            bomb = roundManager.Bomb;
+            jammer = roundManager.Jammer;
             prep = roundManager.Prep;
             BuildUI();
         }
@@ -55,7 +55,7 @@ namespace ChokeHold.UI
         {
             UpdateScoreAndTimer();
             UpdateMessage();
-            UpdateBombUI();
+            UpdateObjectiveUI();
             UpdateHealth();
         }
 
@@ -71,14 +71,14 @@ namespace ChokeHold.UI
 
             switch (roundManager.Phase)
             {
-                case RoundPhase.BombPlanted:
-                    timerText.text = $"BOMBA {time}";
-                    timerText.color = BombColor;
+                case RoundPhase.JammerActive:
+                    timerText.text = $"JAMMER {time}";
+                    timerText.color = AlertColor;
                     break;
 
                 case RoundPhase.Live:
                     timerText.text = time;
-                    timerText.color = seconds <= 10 ? BombColor : Color.white;
+                    timerText.color = seconds <= 10 ? AlertColor : Color.white;
                     break;
 
                 case RoundPhase.PreRound:
@@ -136,37 +136,37 @@ namespace ChokeHold.UI
                 case RoundEndReason.AttackersEliminated: return "Atacatorii au fost eliminati";
                 case RoundEndReason.DefendersEliminated: return "Aparatorii au fost eliminati";
                 case RoundEndReason.TimeExpired: return "Timpul a expirat";
-                case RoundEndReason.BombExploded: return "Bomba a explodat";
-                case RoundEndReason.BombDefused: return "Bomba a fost dezamorsata";
+                case RoundEndReason.JammerCompleted: return "Jammer-ul a blocat semnalul";
+                case RoundEndReason.JammerDisabled: return "Jammer-ul a fost oprit";
                 default: return string.Empty;
             }
         }
 
-        private void UpdateBombUI()
+        private void UpdateObjectiveUI()
         {
-            if (bomb == null)
+            if (jammer == null)
             {
                 hintText.text = string.Empty;
-                bombStatusText.text = string.Empty;
+                objectiveStatusText.text = string.Empty;
                 prepStatusText.text = string.Empty;
                 progressRoot.SetActive(false);
                 return;
             }
 
-            // Bara si hint-ul sunt comune: plant/defuse sau pregatirea aparatorului (intarire, baricada).
-            bool bombAction = bomb.IsPlanting || bomb.IsDefusing;
+            // Bara si hint-ul sunt comune: pornirea / oprirea jammer-ului sau pregatirea aparatorului (intarire, baricada).
+            bool jammerAction = jammer.IsActing;
             bool prepAction = prep != null && prep.IsActing;
-            bool usePrep = prep != null && !bombAction &&
+            bool usePrep = prep != null && !jammerAction &&
                            (prepAction || !string.IsNullOrEmpty(prep.Hint));
 
-            hintText.text = usePrep ? prep.Hint : bomb.Hint;
+            hintText.text = usePrep ? prep.Hint : jammer.Hint;
 
-            bool showProgress = bombAction || prepAction;
+            bool showProgress = jammerAction || prepAction;
             progressRoot.SetActive(showProgress);
 
             if (showProgress)
             {
-                float progress = bombAction ? bomb.ActionProgress : prep.ActionProgress;
+                float progress = jammerAction ? jammer.ActionProgress : prep.ActionProgress;
                 progressFill.anchorMax = new Vector2(Mathf.Clamp01(progress), 1f);
             }
 
@@ -175,33 +175,24 @@ namespace ChokeHold.UI
                 LocalPlayerDefends &&
                 (roundManager.Phase == RoundPhase.PreRound ||
                  roundManager.Phase == RoundPhase.Live ||
-                 roundManager.Phase == RoundPhase.BombPlanted);
+                 roundManager.Phase == RoundPhase.JammerActive);
 
             prepStatusText.text = showPrepStatus
                 ? $"Intariri {prep.ReinforcementsLeft}   Baricade {prep.BarricadesLeft}"
                 : string.Empty;
 
-            bool roundActive =
-                roundManager.Phase == RoundPhase.Live ||
-                roundManager.Phase == RoundPhase.PreRound;
-
-            if (roundActive &&
-                bomb.Carrier != null &&
-                bomb.Carrier == roundManager.LocalPlayer)
+            // Starea obiectivului: amandoua echipele vad pe ce site e pornit jammer-ul (cue global, fara progres exact).
+            if (jammer.IsActive && roundManager.Phase == RoundPhase.JammerActive)
             {
-                bombStatusText.text = "[ BOMBA ]";
+                objectiveStatusText.text = $"[ JAMMER {jammer.ActiveNode.SiteId} PORNIT ]";
             }
-            else if (roundActive && bomb.IsDropped)
+            else if (roundManager.Phase == RoundPhase.Live || roundManager.Phase == RoundPhase.PreRound)
             {
-                bombStatusText.text = "Bomba e pe jos";
-            }
-            else if (bomb.IsPlanted && bomb.PlantedSite != null)
-            {
-                bombStatusText.text = $"Bomba plantata pe {bomb.PlantedSite.SiteId}";
+                objectiveStatusText.text = LocalPlayerDefends ? "[ APARA JAMMER-ELE A / B ]" : "[ PORNESTE JAMMER-UL A / B ]";
             }
             else
             {
-                bombStatusText.text = string.Empty;
+                objectiveStatusText.text = string.Empty;
             }
         }
 
@@ -221,7 +212,7 @@ namespace ChokeHold.UI
                 ? $"HP {Mathf.CeilToInt(health)}"
                 : "ELIMINAT";
 
-            healthText.color = health <= 30f ? BombColor : Color.white;
+            healthText.color = health <= 30f ? AlertColor : Color.white;
         }
 
         // ------------------------------------------------------------------
@@ -272,13 +263,13 @@ namespace ChokeHold.UI
 
             progressRoot.SetActive(false);
 
-            // Jos-stanga, deasupra textului de munitie existent: viata, apoi starea bombei.
+            // Jos-stanga, deasupra textului de munitie existent: viata, apoi starea obiectivului.
             healthText = CreateText(root, "Health", new Vector2(0f, 0f), new Vector2(200f, 125f),
                 new Vector2(320f, 60f), 44f, TextAlignmentOptions.Left);
 
-            bombStatusText = CreateText(root, "BombStatus", new Vector2(0f, 0f), new Vector2(200f, 180f),
-                new Vector2(320f, 40f), 26f, TextAlignmentOptions.Left);
-            bombStatusText.color = BombColor;
+            objectiveStatusText = CreateText(root, "ObjectiveStatus", new Vector2(0f, 0f), new Vector2(280f, 180f),
+                new Vector2(480f, 40f), 26f, TextAlignmentOptions.Left);
+            objectiveStatusText.color = AlertColor;
 
             // Resursele aparatorului (intariri / baricade ramase).
             prepStatusText = CreateText(root, "PrepStatus", new Vector2(0f, 0f), new Vector2(240f, 225f),

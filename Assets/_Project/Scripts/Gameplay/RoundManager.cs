@@ -2,14 +2,15 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace ChokeHold.Gameplay
 {
     public enum RoundPhase
     {
         PreRound,     // freeze time: jucatorii sunt la spawn, nu se pot misca
-        Live,         // runda in desfasurare, bomba neplantata
-        BombPlanted,  // bomba plantata, ruleaza timerul bombei
+        Live,         // runda in desfasurare, jammer-ul nepornit
+        JammerActive, // Signal Jammer pornit, ruleaza timerul lui
         RoundEnd,     // pauza scurta cu rezultatul rundei
         MatchEnd      // o echipa a castigat meciul
     }
@@ -19,17 +20,17 @@ namespace ChokeHold.Gameplay
         AttackersEliminated,
         DefendersEliminated,
         TimeExpired,
-        BombExploded,
-        BombDefused
+        JammerCompleted,
+        JammerDisabled
     }
 
     /// <summary>
-    /// Bucla de runda: freeze time -> runda -> (bomba plantata) -> sfarsit de runda -> runda urmatoare.
+    /// Bucla de runda: freeze time -> runda -> (jammer pornit) -> sfarsit de runda -> runda urmatoare.
     ///
     /// Reguli de castig:
-    ///  - Atacatorii castiga daca bomba explodeaza sau toti aparatorii sunt eliminati.
-    ///  - Aparatorii castiga daca expira timpul fara plant, daca dezamorseaza bomba,
-    ///    sau daca elimina toti atacatorii INAINTE de plant.
+    ///  - Atacatorii castiga daca jammer-ul ramane pornit pana la capatul timerului sau daca toti aparatorii sunt eliminati.
+    ///  - Aparatorii castiga daca expira timpul fara ca jammer-ul sa fie pornit, daca il opresc,
+    ///    sau daca elimina toti atacatorii INAINTE sa fie pornit.
     /// </summary>
     public class RoundManager : MonoBehaviour
     {
@@ -40,7 +41,8 @@ namespace ChokeHold.Gameplay
         [Tooltip("Pauza scurta la inceput de runda cand jucatorul e atacator (nu are ce pregati).")]
         [SerializeField] private float preRoundTime = 5f;
         [SerializeField] private float roundTime = 100f;
-        [SerializeField] private float bombTime = 40f;
+        [FormerlySerializedAs("bombTime")]
+        [SerializeField] private float jammerTime = 40f;
         [SerializeField] private float roundEndTime = 5f;
 
         [Header("Meci")]
@@ -48,7 +50,8 @@ namespace ChokeHold.Gameplay
         [SerializeField] private Team playerTeam = Team.Attackers;
 
         [Header("References")]
-        [SerializeField] private BombController bomb;
+        [FormerlySerializedAs("bomb")]
+        [SerializeField] private SignalJammerController jammer;
         [SerializeField] private DefenderPrepController prep;
 
         private bool matchIsOver;
@@ -68,7 +71,8 @@ namespace ChokeHold.Gameplay
         public Team LastWinner { get; private set; }
         public RoundEndReason LastEndReason { get; private set; }
         public TeamMember LocalPlayer { get; private set; }
-        public BombController Bomb => bomb;
+        public float JammerTime => jammerTime;
+        public SignalJammerController Jammer => jammer;
         public DefenderPrepController Prep => prep;
 
         public event Action<RoundPhase> PhaseChanged;
@@ -78,9 +82,9 @@ namespace ChokeHold.Gameplay
         {
             Instance = this;
 
-            if (bomb == null)
+            if (jammer == null)
             {
-                bomb = GetComponent<BombController>();
+                jammer = GetComponent<SignalJammerController>();
             }
 
             if (prep == null)
@@ -152,13 +156,13 @@ namespace ChokeHold.Gameplay
                     EndRound(Team.Defenders, RoundEndReason.TimeExpired);
                     break;
 
-                case RoundPhase.BombPlanted:
-                    if (bomb != null)
+                case RoundPhase.JammerActive:
+                    if (jammer != null)
                     {
-                        bomb.Explode();
+                        jammer.Complete();
                     }
 
-                    EndRound(Team.Attackers, RoundEndReason.BombExploded);
+                    EndRound(Team.Attackers, RoundEndReason.JammerCompleted);
                     break;
 
                 case RoundPhase.RoundEnd:
@@ -176,26 +180,26 @@ namespace ChokeHold.Gameplay
         }
 
         // ------------------------------------------------------------------
-        // Apelate de BombController
+        // Apelate de SignalJammerController
         // ------------------------------------------------------------------
-        public void NotifyBombPlanted()
+        public void NotifyJammerActivated()
         {
             if (Phase != RoundPhase.Live)
             {
                 return;
             }
 
-            SetPhase(RoundPhase.BombPlanted, bombTime);
+            SetPhase(RoundPhase.JammerActive, jammerTime);
         }
 
-        public void NotifyBombDefused()
+        public void NotifyJammerDisabled()
         {
-            if (Phase != RoundPhase.BombPlanted)
+            if (Phase != RoundPhase.JammerActive)
             {
                 return;
             }
 
-            EndRound(Team.Defenders, RoundEndReason.BombDefused);
+            EndRound(Team.Defenders, RoundEndReason.JammerDisabled);
         }
 
         // ------------------------------------------------------------------
@@ -212,9 +216,9 @@ namespace ChokeHold.Gameplay
             RespawnEveryone();
             SetFreeze(true);
 
-            if (bomb != null)
+            if (jammer != null)
             {
-                bomb.ResetForRound(ChooseBombCarrier());
+                jammer.ResetForRound();
             }
 
             if (prep != null)
@@ -281,7 +285,7 @@ namespace ChokeHold.Gameplay
 
         private void OnMemberDied(TeamMember _)
         {
-            if (Phase != RoundPhase.Live && Phase != RoundPhase.BombPlanted)
+            if (Phase != RoundPhase.Live && Phase != RoundPhase.JammerActive)
             {
                 return;
             }
@@ -296,7 +300,7 @@ namespace ChokeHold.Gameplay
                 return;
             }
 
-            // Dupa plant, aparatorii trebuie sa si dezamorseze - eliminarea atacatorilor nu ajunge.
+            // Cu jammer-ul pornit aparatorii trebuie sa-l si opreasca - eliminarea atacatorilor nu ajunge.
             if (Phase == RoundPhase.Live &&
                 attackersTotal > 0 && attackersAlive == 0)
             {
@@ -417,24 +421,6 @@ namespace ChokeHold.Gameplay
                 bool locked = frozen && member.Team == Team.Attackers;
                 member.FpsController.SetInputLock(this, locked);
             }
-        }
-
-        private TeamMember ChooseBombCarrier()
-        {
-            if (LocalPlayer != null && LocalPlayer.Team == Team.Attackers)
-            {
-                return LocalPlayer;
-            }
-
-            foreach (TeamMember member in TeamMember.All)
-            {
-                if (member.Team == Team.Attackers)
-                {
-                    return member;
-                }
-            }
-
-            return null;
         }
     }
 }

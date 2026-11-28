@@ -750,7 +750,11 @@ namespace ChokeHold.EditorTools
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void CreateBombSite(Transform parent, string name, Area area)
+        /// <summary>
+        /// Site-ul unui obiectiv: volumul JammerSite si Signal Jammer-ul fix (prefab-ul din Tripo), pe podea,
+        /// cu cel putin 2,5 m liberi de jur imprejur.
+        /// </summary>
+        private static void CreateJammerSite(Transform parent, string name, Area area, Vector3 jammerSpot, float jammerYaw)
         {
             const float height = 6f;
 
@@ -763,10 +767,41 @@ namespace ChokeHold.EditorTools
             box.center = new Vector3(0f, height * 0.5f, 0f);
             box.size = new Vector3(area.Size2D.x, height, area.Size2D.z);
 
-            BombSite site = go.AddComponent<BombSite>();
+            JammerSite site = go.AddComponent<JammerSite>();
             SerializedObject serialized = new SerializedObject(site);
             serialized.FindProperty("siteId").stringValue = area.Name;
             serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            CreateSignalJammer(parent, area.Name, jammerSpot, jammerYaw);
+        }
+
+        public const string SignalJammerPrefab = "Assets/_Project/Prefabs/Props/Signal_Jammer.prefab";
+
+        public static GameObject CreateSignalJammer(Transform parent, string siteId, Vector3 position, float yaw)
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SignalJammerPrefab);
+            if (prefab == null)
+            {
+                Debug.LogWarning("Signal_Jammer lipseste: CHOKEHOLD > Map > Build Prop Prefabs.");
+                return null;
+            }
+
+            // pe podea: suprafata de sub punct (podelele au cativa centimetri peste 0)
+            Physics.SyncTransforms();
+            if (Physics.Raycast(position + Vector3.up * 2f, Vector3.down, out RaycastHit floor, 4f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                position.y = floor.point.y;
+            }
+
+            GameObject jammer = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            jammer.name = $"SignalJammer_{siteId}";
+            jammer.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+
+            SignalJammerNode node = jammer.AddComponent<SignalJammerNode>();
+            SerializedObject serialized = new SerializedObject(node);
+            serialized.FindProperty("siteId").stringValue = siteId;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            return jammer;
         }
 
         private static void CreatePointLight(Transform parent, string name, Vector3 position,

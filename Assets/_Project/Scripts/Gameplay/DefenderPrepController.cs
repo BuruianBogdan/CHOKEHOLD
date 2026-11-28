@@ -21,7 +21,7 @@ namespace ChokeHold.Gameplay
         [SerializeField] private float reach = 3f;
 
         private RoundManager roundManager;
-        private BombController bomb;
+        private SignalJammerController jammer;
 
         private Camera playerCamera;
         private TeamMember cameraOwner;
@@ -44,7 +44,7 @@ namespace ChokeHold.Gameplay
         private void Awake()
         {
             roundManager = GetComponent<RoundManager>();
-            bomb = GetComponent<BombController>();
+            jammer = GetComponent<SignalJammerController>();
 
             ReinforcementsLeft = reinforcementsPerRound;
             BarricadesLeft = barricadesPerRound;
@@ -143,8 +143,8 @@ namespace ChokeHold.Gameplay
                 return false;
             }
 
-            // Dezamorsarea foloseste aceeasi tasta si are prioritate.
-            if (bomb != null && bomb.IsDefusing)
+            // Oprirea jammer-ului foloseste aceeasi tasta si are prioritate.
+            if (jammer != null && jammer.IsDisabling)
             {
                 return false;
             }
@@ -154,7 +154,7 @@ namespace ChokeHold.Gameplay
             return
                 phase == RoundPhase.PreRound ||
                 phase == RoundPhase.Live ||
-                phase == RoundPhase.BombPlanted;
+                phase == RoundPhase.JammerActive;
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace ChokeHold.Gameplay
                     continue;
                 }
 
-                // Alt trigger (ex. zona de bombsite) nu blocheaza; un obiect solid, da.
+                // Alt trigger (ex. zona unui site) nu blocheaza; un obiect solid, da.
                 if (!hitCollider.isTrigger)
                 {
                     return null;

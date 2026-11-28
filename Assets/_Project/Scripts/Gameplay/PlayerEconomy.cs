@@ -6,7 +6,7 @@ namespace ChokeHold.Gameplay
     /// <summary>
     /// Banii jucatorului, ca in CS: 800 la inceputul meciului, maxim 16000; recompensa pe kill dupa arma,
     /// castig de runda 3250, pierdere 1400 + 500 pentru fiecare runda pierduta la rand (pana la 3400),
-    /// 300 pentru plantarea bombei (atacatori).
+    /// la pornirea Signal Jammer-ului 200 fiecarui atacator si inca 300 celui care l-a pornit.
     /// </summary>
     [RequireComponent(typeof(TeamMember))]
     public class PlayerEconomy : MonoBehaviour
@@ -17,7 +17,9 @@ namespace ChokeHold.Gameplay
         [SerializeField] private int lossBase = 1400;
         [SerializeField] private int lossIncrement = 500;
         [SerializeField] private int lossMax = 3400;
-        [SerializeField] private int plantReward = 300;
+        [UnityEngine.Serialization.FormerlySerializedAs("plantReward")]
+        [SerializeField] private int activateReward = 300;
+        [SerializeField] private int activateTeamReward = 200;
 
         private TeamMember member;
         private HitscanWeapon weapon;
@@ -138,9 +140,10 @@ namespace ChokeHold.Gameplay
                 Add(startMoney - Money);
             }
 
-            if (phase == RoundPhase.BombPlanted && member.Team == Team.Attackers)
+            if (phase == RoundPhase.JammerActive && member.Team == Team.Attackers)
             {
-                Add(plantReward);
+                bool activator = rounds.Jammer != null && rounds.Jammer.LastActivator == member;
+                Add(activateTeamReward + (activator ? activateReward : 0));
             }
 
             lastRound = rounds.RoundNumber;

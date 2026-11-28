@@ -4,52 +4,56 @@ using UnityEngine.InputSystem;
 namespace ChokeHold.Gameplay
 {
     /// <summary>
-    /// Bomba: cine o cara, plantare (tine apasat F pe un BombSite),
-    /// dezamorsare (tine apasat F langa bomba), scapare la moarte si explozie.
+    /// Obiectivul rundei: cate un Signal Jammer fix in fiecare site (A si B).
+    ///  - Atacatorii il pornesc: tin apasat [F] langa el (4 s). Porneste timerul jammer-ului (RoundManager).
+    ///  - Aparatorii il opresc: tin apasat [F] langa jammer-ul pornit (7 s).
+    ///  - Actiunea se intrerupe la moarte, la o lovitura puternica, daca te departezi sau daca lasi tasta.
+    /// Starea: Idle -> Activating -> Active -> Disabling -> Disabled / Overloaded (vezi SignalJammerNode).
     /// </summary>
-    public class BombController : MonoBehaviour
+    public class SignalJammerController : MonoBehaviour
     {
-        [Header("Plant / Defuse")]
-        [SerializeField] private float plantDuration = 3.5f;
-        [SerializeField] private float defuseDuration = 7f;
-        [SerializeField] private float defuseRange = 2.5f;
-        [SerializeField] private float pickupRange = 1.5f;
-
-        [Header("Explozie")]
-        [SerializeField] private float explosionRadius = 18f;
-        [SerializeField] private float explosionDamage = 500f;
+        [Header("Interactiune")]
+        [SerializeField] private float activateDuration = 4f;
+        [SerializeField] private float disableDuration = 7f;
+        [Tooltip("Distanta pe orizontala de la centrul jammer-ului pana la jucator.")]
+        [SerializeField] private float interactRange = 2.3f;
+        [Tooltip("O lovitura de cel putin atatia HP opreste pornirea sau oprirea (o ia de la capat).")]
+        [SerializeField] private float interruptDamage = 15f;
 
         private RoundManager roundManager;
-        private BombSite[] sites;
-
-        private GameObject bombVisual;
-        private Light bombLight;
-        private float blinkTimer;
-
-        private bool isDropped;
+        private SignalJammerNode[] nodes = new SignalJammerNode[0];
+        private SignalJammerNode actionNode;
         private FpsController lockedPlayer;
+        private Health watchedHealth;
+        private float blockedUntil;
 
-        public TeamMember Carrier { get; private set; }
-        public bool IsPlanted { get; private set; }
-        public bool IsDropped => isDropped;
-        public bool IsPlanting { get; private set; }
-        public bool IsDefusing { get; private set; }
-        public BombSite PlantedSite { get; private set; }
+        public SignalJammerNode ActiveNode { get; private set; }
+        public bool IsActive => ActiveNode != null;
+        public bool IsActivating { get; private set; }
+        public bool IsDisabling { get; private set; }
+        public bool IsActing => IsActivating || IsDisabling;
 
-        /// <summary>0..1 - progresul actiunii curente (plant sau defuse).</summary>
+        /// <summary>Jucatorul care porneste sau opreste acum jammer-ul.</summary>
+        public TeamMember ActingMember { get; private set; }
+
+        /// <summary>Atacatorul care a pornit jammer-ul runda asta (recompensa personala).</summary>
+        public TeamMember LastActivator { get; private set; }
+
+        /// <summary>0..1 - progresul actiunii curente.</summary>
         public float ActionProgress { get; private set; }
 
-        /// <summary>Mesaj pentru HUD ("Hold [F] to plant" etc.), gol daca nu e nimic de facut.</summary>
+        /// <summary>Mesaj pentru HUD, gol daca nu e nimic de facut.</summary>
         public string Hint { get; private set; } = string.Empty;
 
-        public Vector3 BombPosition =>
-            bombVisual != null ? bombVisual.transform.position : Vector3.zero;
+        public SignalJammerNode[] Nodes => nodes;
+
+        /// <summary>Tasta [F] tinuta din cod (teste automate si capturi).</summary>
+        public bool ForceHold { get; set; }
 
         private void Awake()
         {
             roundManager = GetComponent<RoundManager>();
-            sites = FindObjectsByType<BombSite>();
-            CreateVisual();
+            nodes = FindObjectsByType<SignalJammerNode>();
         }
 
         private void Start()
@@ -60,17 +64,33 @@ namespace ChokeHold.Gameplay
             }
         }
 
-        public void ResetForRound(TeamMember carrier)
+        private void OnDestroy()
+        {
+            WatchHealth(null);
+        }
+
+        public void ResetForRound()
+        {
+            CancelAction();
+            ActiveNode = null;
+            LastActivator = null;
+            Hint = string.Empty;
+
+            foreach (SignalJammerNode node in nodes)
+            {
+                node.SetState(JammerState.Idle);
+            }
+        }
+
+        /// <summary>Timerul a expirat cu jammer-ul pornit: atacatorii castiga, jammer-ul ramane rosu.</summary>
+        public void Complete()
         {
             CancelAction();
 
-            Carrier = carrier;
-            IsPlanted = false;
-            isDropped = false;
-            PlantedSite = null;
-            Hint = string.Empty;
-
-            bombVisual.SetActive(false);
+            if (ActiveNode != null)
+            {
+                ActiveNode.SetState(JammerState.Overloaded);
+            }
         }
 
         private void Update()
@@ -84,263 +104,143 @@ namespace ChokeHold.Gameplay
 
             RoundPhase phase = roundManager.Phase;
 
-            if (phase != RoundPhase.Live && phase != RoundPhase.BombPlanted)
+            if (ActiveNode != null && phase == RoundPhase.JammerActive)
             {
-                CancelAction();
-                UpdateBlink(phase);
-                return;
+                ActiveNode.Urgency = 1f - Mathf.Clamp01(roundManager.PhaseTimeRemaining / roundManager.JammerTime);
             }
 
-            UpdateCarrier();
+            if (phase != RoundPhase.Live && phase != RoundPhase.JammerActive)
+            {
+                CancelAction();
+                return;
+            }
 
             TeamMember player = roundManager.LocalPlayer;
-            bool holdingUse =
-                Keyboard.current != null &&
-                Keyboard.current.fKey.isPressed;
+            WatchHealth(player != null ? player.Health : null);
 
-            bool actionThisFrame = false;
+            bool pressed = ForceHold || (Keyboard.current != null && Keyboard.current.fKey.isPressed);
+            bool holding = pressed && Time.time >= blockedUntil;
+            bool acting = false;
 
-            if (player != null && player.IsAlive)
+            if (player != null && player.IsAlive && player.FpsController != null)
             {
-                if (phase == RoundPhase.Live)
-                {
-                    actionThisFrame = UpdatePlanting(player, holdingUse);
-                }
-                else
-                {
-                    actionThisFrame = UpdateDefusing(player, holdingUse);
-                }
+                acting = phase == RoundPhase.Live
+                    ? UpdateActivating(player, holding)
+                    : UpdateDisabling(player, holding);
             }
 
-            if (!actionThisFrame)
+            if (!acting)
             {
                 CancelAction();
             }
-
-            UpdateBlink(phase);
         }
 
         // ------------------------------------------------------------------
-        // Carat / scapat / ridicat
+        // Pornire (atacatori)
         // ------------------------------------------------------------------
-        private void UpdateCarrier()
+        private bool UpdateActivating(TeamMember player, bool holding)
         {
-            if (IsPlanted)
-            {
-                return;
-            }
-
-            if (Carrier != null && !Carrier.IsAlive)
-            {
-                bombVisual.transform.position = Carrier.transform.position;
-                bombVisual.SetActive(true);
-                bombLight.enabled = false;
-
-                Carrier = null;
-                isDropped = true;
-            }
-
-            if (!isDropped)
-            {
-                return;
-            }
-
-            foreach (TeamMember member in TeamMember.All)
-            {
-                if (member.Team != Team.Attackers || !member.IsAlive)
-                {
-                    continue;
-                }
-
-                float distance = Vector3.Distance(
-                    member.transform.position,
-                    bombVisual.transform.position
-                );
-
-                if (distance <= pickupRange)
-                {
-                    Carrier = member;
-                    isDropped = false;
-                    bombVisual.SetActive(false);
-                    return;
-                }
-            }
-        }
-
-        // ------------------------------------------------------------------
-        // Plant
-        // ------------------------------------------------------------------
-        private bool UpdatePlanting(TeamMember player, bool holdingUse)
-        {
-            if (Carrier != player)
+            if (player.Team != Team.Attackers)
             {
                 return false;
             }
 
-            BombSite site = FindSiteContaining(player.FpsController);
+            SignalJammerNode node = NearestInRange(player);
 
-            if (site == null)
-            {
-                Hint = "Ai bomba - du-o pe un bombsite";
-                return false;
-            }
-
-            if (!player.FpsController.IsGrounded)
+            if (node == null || !player.FpsController.IsGrounded)
             {
                 return false;
             }
 
-            if (!holdingUse)
+            if (!holding)
             {
-                Hint = $"Tine apasat [F] pentru a planta pe {site.SiteId}";
+                Hint = $"Tine apasat [F] ca sa pornesti jammer-ul {node.SiteId}";
                 return false;
             }
 
-            IsPlanting = true;
-            LockPlayer(player.FpsController);
-
-            ActionProgress += Time.deltaTime / plantDuration;
-            Hint = $"Plantezi bomba pe {site.SiteId}...";
-
-            if (ActionProgress >= 1f)
-            {
-                Plant(site, player.transform.position);
-            }
-
-            return true;
-        }
-
-        private void Plant(BombSite site, Vector3 position)
-        {
-            CancelAction();
-
-            IsPlanted = true;
-            PlantedSite = site;
-            Carrier = null;
-            isDropped = false;
-
-            bombVisual.transform.position = position;
-            bombVisual.SetActive(true);
-            bombLight.enabled = true;
-            blinkTimer = 0f;
-
-            roundManager.NotifyBombPlanted();
-        }
-
-        // ------------------------------------------------------------------
-        // Defuse
-        // ------------------------------------------------------------------
-        private bool UpdateDefusing(TeamMember player, bool holdingUse)
-        {
-            if (!IsPlanted || player.Team != Team.Defenders)
-            {
-                return false;
-            }
-
-            float distance = Vector3.Distance(
-                player.transform.position,
-                bombVisual.transform.position
-            );
-
-            if (distance > defuseRange)
-            {
-                return false;
-            }
-
-            if (!holdingUse)
-            {
-                Hint = "Tine apasat [F] pentru a dezamorsa";
-                return false;
-            }
-
-            IsDefusing = true;
-            LockPlayer(player.FpsController);
-
-            ActionProgress += Time.deltaTime / defuseDuration;
-            Hint = "Dezamorsezi bomba...";
+            Begin(player, node, activating: true);
+            ActionProgress += Time.deltaTime / activateDuration;
+            Hint = $"Pornesti jammer-ul {node.SiteId}...";
 
             if (ActionProgress >= 1f)
             {
                 CancelAction();
-
-                IsPlanted = false;
-                bombLight.enabled = false;
-
-                roundManager.NotifyBombDefused();
+                ActiveNode = node;
+                LastActivator = player;
+                node.Urgency = 0f;
+                node.SetState(JammerState.Active);
+                roundManager.NotifyJammerActivated();
             }
 
             return true;
         }
 
         // ------------------------------------------------------------------
-        // Explozie
+        // Oprire (aparatori)
         // ------------------------------------------------------------------
-        public void Explode()
+        private bool UpdateDisabling(TeamMember player, bool holding)
         {
-            if (!IsPlanted)
+            if (player.Team != Team.Defenders || ActiveNode == null || !InRange(player, ActiveNode))
             {
-                return;
+                return false;
             }
 
-            IsPlanted = false;
-            Vector3 center = bombVisual.transform.position;
-            bombVisual.SetActive(false);
-
-            // Copie: TakeDamage poate declansa evenimente care citesc lista.
-            TeamMember[] members = new TeamMember[TeamMember.All.Count];
-            for (int i = 0; i < members.Length; i++)
+            if (!holding)
             {
-                members[i] = TeamMember.All[i];
+                Hint = $"Tine apasat [F] ca sa opresti jammer-ul {ActiveNode.SiteId}";
+                return false;
             }
 
-            foreach (TeamMember member in members)
+            Begin(player, ActiveNode, activating: false);
+            ActionProgress += Time.deltaTime / disableDuration;
+            Hint = $"Opresti jammer-ul {ActiveNode.SiteId}...";
+
+            if (ActionProgress >= 1f)
             {
-                if (!member.IsAlive)
-                {
-                    continue;
-                }
-
-                float distance = Vector3.Distance(member.transform.position, center);
-
-                if (distance < explosionRadius)
-                {
-                    float falloff = 1f - distance / explosionRadius;
-                    member.Health.TakeDamage(explosionDamage * falloff);
-                }
+                SignalJammerNode node = ActiveNode;
+                CancelAction();
+                ActiveNode = null;
+                node.SetState(JammerState.Disabled);
+                roundManager.NotifyJammerDisabled();
             }
+
+            return true;
         }
 
         // ------------------------------------------------------------------
         // Helpers
         // ------------------------------------------------------------------
-        private BombSite FindSiteContaining(FpsController player)
+        private void Begin(TeamMember player, SignalJammerNode node, bool activating)
         {
-            foreach (BombSite site in sites)
+            if (actionNode != node)
             {
-                if (site != null && site.IsPlayerInside(player))
-                {
-                    return site;
-                }
+                actionNode = node;
+                node.SetState(activating ? JammerState.Activating : JammerState.Disabling);
             }
 
-            return null;
-        }
+            IsActivating = activating;
+            IsDisabling = !activating;
+            ActingMember = player;
 
-        private void LockPlayer(FpsController player)
-        {
-            if (lockedPlayer == player)
+            if (lockedPlayer != player.FpsController)
             {
-                return;
+                lockedPlayer = player.FpsController;
+                lockedPlayer.SetInputLock(this, true);
             }
-
-            lockedPlayer = player;
-            player.SetInputLock(this, true);
         }
 
         private void CancelAction()
         {
-            IsPlanting = false;
-            IsDefusing = false;
+            if (actionNode != null)
+            {
+                // pornirea neterminata il lasa in asteptare; oprirea neterminata il lasa pornit
+                actionNode.SetState(actionNode == ActiveNode ? JammerState.Active : JammerState.Idle);
+                actionNode = null;
+            }
+
+            IsActivating = false;
+            IsDisabling = false;
+            ActingMember = null;
             ActionProgress = 0f;
 
             if (lockedPlayer != null)
@@ -350,52 +250,64 @@ namespace ChokeHold.Gameplay
             }
         }
 
-        private void UpdateBlink(RoundPhase phase)
+        private SignalJammerNode NearestInRange(TeamMember player)
         {
-            if (!IsPlanted || phase != RoundPhase.BombPlanted)
+            SignalJammerNode best = null;
+            float bestDistance = float.MaxValue;
+
+            foreach (SignalJammerNode node in nodes)
+            {
+                float distance = HorizontalDistance(player, node);
+                if (node != null && distance <= interactRange && distance < bestDistance)
+                {
+                    best = node;
+                    bestDistance = distance;
+                }
+            }
+
+            return best;
+        }
+
+        private bool InRange(TeamMember player, SignalJammerNode node)
+        {
+            return HorizontalDistance(player, node) <= interactRange &&
+                   Mathf.Abs(player.transform.position.y - node.Position.y) < 1.5f;
+        }
+
+        private static float HorizontalDistance(TeamMember player, SignalJammerNode node)
+        {
+            Vector3 d = player.transform.position - node.Position;
+            return Mathf.Abs(d.y) < 1.5f ? new Vector2(d.x, d.z).magnitude : float.MaxValue;
+        }
+
+        private void WatchHealth(Health health)
+        {
+            if (watchedHealth == health)
             {
                 return;
             }
 
-            // Clipeste tot mai repede pe masura ce se apropie explozia.
-            float remaining = roundManager.PhaseTimeRemaining;
-            float interval = Mathf.Lerp(0.1f, 1f, Mathf.Clamp01(remaining / 40f));
-
-            blinkTimer += Time.deltaTime;
-
-            if (blinkTimer >= interval)
+            if (watchedHealth != null)
             {
-                blinkTimer = 0f;
-                bombLight.enabled = !bombLight.enabled;
+                watchedHealth.Damaged -= OnDamaged;
+            }
+
+            watchedHealth = health;
+
+            if (watchedHealth != null)
+            {
+                watchedHealth.Damaged += OnDamaged;
             }
         }
 
-        private void CreateVisual()
+        private void OnDamaged(Health _, float damage)
         {
-            // Placeholder greybox: o cutie rosie cu lumina. Inlocuieste cu modelul final.
-            bombVisual = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            bombVisual.name = "Bomb (runtime)";
-            bombVisual.transform.SetParent(transform, true);
-            bombVisual.transform.localScale = new Vector3(0.45f, 0.25f, 0.3f);
-
-            // Fara collider: bomba nu trebuie sa blocheze miscarea sau gloantele.
-            Destroy(bombVisual.GetComponent<Collider>());
-
-            Renderer bombRenderer = bombVisual.GetComponent<Renderer>();
-            bombRenderer.material.color = new Color(0.8f, 0.1f, 0.1f);
-
-            GameObject lightObject = new GameObject("BombLight");
-            lightObject.transform.SetParent(bombVisual.transform, false);
-            lightObject.transform.localPosition = new Vector3(0f, 2f, 0f);
-
-            bombLight = lightObject.AddComponent<Light>();
-            bombLight.type = LightType.Point;
-            bombLight.color = Color.red;
-            bombLight.range = 6f;
-            bombLight.intensity = 4f;
-            bombLight.enabled = false;
-
-            bombVisual.SetActive(false);
+            if (IsActing && damage >= interruptDamage)
+            {
+                // trebuie sa lase tasta o clipa: progresul o ia de la capat
+                CancelAction();
+                blockedUntil = Time.time + 0.4f;
+            }
         }
     }
 }

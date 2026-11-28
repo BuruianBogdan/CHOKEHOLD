@@ -1,37 +1,27 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace ChokeHold.Gameplay
 {
     /// <summary>
-    /// Zona de plantare a bombei. Tine evidenta jucatorilor aflati in zona,
-    /// ca logica de plant/defuse (de facut) sa poata intreba IsPlayerInside.
+    /// Zona unui obiectiv (A sau B): camera in care sta Signal Jammer-ul. Volumul se foloseste pentru callout-uri,
+    /// pentru Pressure State si ca sa stim in ce site e un jammer.
     /// </summary>
     [RequireComponent(typeof(BoxCollider))]
-    public class BombSite : MonoBehaviour
+    public class JammerSite : MonoBehaviour
     {
         [SerializeField] private string siteId = "A";
 
-        private readonly HashSet<FpsController> playersInside =
-            new HashSet<FpsController>();
-
         public string SiteId => siteId;
 
-        public event Action<BombSite, FpsController> PlayerEntered;
-        public event Action<BombSite, FpsController> PlayerExited;
+        public bool Contains(Vector3 position)
+        {
+            return GetComponent<BoxCollider>().bounds.Contains(position);
+        }
 
         public bool IsPlayerInside(FpsController player)
         {
-            if (player == null)
-            {
-                return false;
-            }
-
-            // Verificare directa pe volum: evenimentele de trigger pot rata iesirea
-            // cand jucatorul e teleportat la respawn.
-            Vector3 chest = player.transform.position + Vector3.up;
-            return GetComponent<BoxCollider>().bounds.Contains(chest);
+            // Verificare directa pe volum: evenimentele de trigger pot rata iesirea la respawn.
+            return player != null && Contains(player.transform.position + Vector3.up);
         }
 
         private void Reset()
@@ -42,28 +32,6 @@ namespace ChokeHold.Gameplay
         private void Awake()
         {
             GetComponent<BoxCollider>().isTrigger = true;
-        }
-
-        private void OnTriggerEnter(Collider other)
-        {
-            FpsController player =
-                other.GetComponentInParent<FpsController>();
-
-            if (player != null && playersInside.Add(player))
-            {
-                PlayerEntered?.Invoke(this, player);
-            }
-        }
-
-        private void OnTriggerExit(Collider other)
-        {
-            FpsController player =
-                other.GetComponentInParent<FpsController>();
-
-            if (player != null && playersInside.Remove(player))
-            {
-                PlayerExited?.Invoke(this, player);
-            }
         }
 
         private void OnDrawGizmos()

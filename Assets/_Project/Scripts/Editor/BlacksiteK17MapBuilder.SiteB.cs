@@ -151,7 +151,8 @@ namespace ChokeHold.EditorTools
             Lamp("Light_Office", 69f, low, -48f, WhiteLight, 12f, 2.5f);
 
             // ---------------- Gameplay ----------------
-            CreateBombSite(gGameplay, "BombSite_B", SiteB);
+            // Signal Jammer-ul B: in hangar, langa centrul site-ului, cu 2,5 m liberi in jur
+            CreateJammerSite(gGameplay, "JammerSite_B", SiteB, new Vector3(46.75f, 0f, -17.5f), 270f);
             CreateDummy(gDummies, "Dummy_Defender_SiteB", new Vector3(44f, 0f, -9f));
         }
     }
