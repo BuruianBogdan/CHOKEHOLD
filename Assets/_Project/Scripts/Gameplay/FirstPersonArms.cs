@@ -16,6 +16,9 @@ namespace ChokeHold.Gameplay
         [SerializeField] private Vector3 rightElbowHint = new Vector3(0.7f, -1f, -0.3f);      // directia cotului, fata de camera
         [SerializeField] private Vector3 leftElbowHint = new Vector3(-0.5f, -1f, 0.1f);
         [SerializeField] private Vector3 pistolLeftElbowHint = new Vector3(-0.55f, -1f, -0.25f); // pistol: cotul stang in afara, antebratele converg spre maner
+        [Tooltip("La ochire umerii coboara (si vin putin in fata, ca mainile sa ajunga la arma), ca antebratele sa urce din josul ecranului si sa nu acopere jumatatea de jos.")]
+        [SerializeField] private Vector3 aimShoulderShift = new Vector3(0f, -0.08f, 0.04f);
+        [SerializeField] private Vector3 pistolAimShoulderShift = new Vector3(0f, -0.12f, 0.10f);
 
         [Header("Degete (grade pe falanga)")]
         [SerializeField] private float rightCurl = 62f;
@@ -24,13 +27,14 @@ namespace ChokeHold.Gameplay
         [SerializeField] private float handguardCurl = 28f;
         [SerializeField] private float leftThumbCurl = 6f;
         [Tooltip("Pistol: centrul palmei stangi fata de palma dreapta, in spatiul armei (x dreapta, y sus, z teava).")]
-        [SerializeField] private Vector3 pistolSupportOffset = new Vector3(-0.03f, -0.016f, 0.008f);
+        [SerializeField] private Vector3 pistolSupportOffset = new Vector3(-0.034f, 0f, 0f);
         [SerializeField] private float pistolSupportCurl = 66f;
         [SerializeField] private float thumbCurl = 22f;
         [Tooltip("Pistol: degetul mare drept, inainte pe partea stanga a cadrului (nu peste spatele manerului).")]
         [SerializeField] private float pistolThumbCurl = 2f;
 
         private Transform viewCamera;
+        private Vector3 restLocalPosition;
         private Arm right;
         private Arm left;
 
@@ -111,7 +115,11 @@ namespace ChokeHold.Gameplay
             Vector3 shoulders = (transform.InverseTransformPoint(right.Upper.position) + transform.InverseTransformPoint(left.Upper.position)) * 0.5f;
             transform.localRotation = yaw;
             transform.localPosition = shoulderOffset - yaw * shoulders;
+            restLocalPosition = transform.localPosition;
         }
+
+        /// <summary>Arma din care se citeste ochirea (umerii coboara cand arma urca la ochi).</summary>
+        public HitscanWeapon AimSource { get; set; }
 
         private void LateUpdate()
         {
@@ -125,6 +133,10 @@ namespace ChokeHold.Gameplay
             {
                 return;
             }
+
+            float aim = AimSource != null && rightOverrideWeight <= 0.5f ? AimSource.AimBlend : 0f;
+            Vector3 shift = kind == WeaponKind.Pistol ? pistolAimShoulderShift : aimShoulderShift;
+            transform.localPosition = restLocalPosition + shift * aim;
 
             right.ResetPose();
             left.ResetPose();

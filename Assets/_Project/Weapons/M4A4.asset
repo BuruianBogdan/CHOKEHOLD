@@ -22,7 +22,7 @@ MonoBehaviour:
   killReward: 300
   firstPersonPrefab: {fileID: 507683842326630233, guid: c3b7d49156aa55547b91a2bfe7f874a8, type: 3}
   thirdPersonPrefab: {fileID: 7114275042638190466, guid: 9adc88e33d370904c816401f7b846904, type: 3}
-  firstPersonOffset: {x: 0.12, y: -0.15, z: 0.3}
+  firstPersonOffset: {x: 0.12, y: -0.18, z: 0.3}
   firstPersonRotation: {x: 0, y: 0, z: 0}
   adsEyeRelief: 0.1
   leftGrip: 1

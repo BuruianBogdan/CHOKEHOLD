@@ -36,6 +36,22 @@ namespace ChokeHold.Gameplay
         /// <summary>Arma lasata jos (aruncarea unei grenade): nu trage, nu ocheste.</summary>
         public bool Holstered { get; set; }
 
+        /// <summary>Cat de aproape e arma de pozitia de ochire: 0 la sold, 1 la ochi (urmeaza tranzitia lina).</summary>
+        public float AimBlend
+        {
+            get
+            {
+                if (weaponHolder == null)
+                {
+                    return 0f;
+                }
+
+                Vector3 path = aimPosition - weaponStartPosition;
+                float length = path.sqrMagnitude;
+                return length < 1e-6f ? 0f : Mathf.Clamp01(Vector3.Dot(weaponHolder.localPosition - weaponStartPosition, path) / length);
+            }
+        }
+
         public Camera ViewCamera => playerCamera;
         public int ScopeLevel => scopeLevel;
 

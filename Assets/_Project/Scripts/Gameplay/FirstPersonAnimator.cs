@@ -23,8 +23,11 @@ namespace ChokeHold.Gameplay
         [SerializeField] private float drawTime = 0.5f;
         [SerializeField] private float inspectTime = 2.6f;
         [SerializeField] private float viewModelFieldOfView = 66f;
+        [Tooltip("La ochirea cu pistolul camera mainilor face zoom: arma apare mare, cu varful in centru, mainile jos pe marginea ecranului, iar antebratele ies din cadru.")]
+        [SerializeField] private float pistolAimViewModelFieldOfView = 24f;
 
         private HitscanWeapon weapon;
+        private Camera overlay;
         private FpsController fps;
         private TeamMember member;
         private BombController bomb;
@@ -137,6 +140,7 @@ namespace ChokeHold.Gameplay
             {
                 arms.Bind(sockets, kind, data != null ? data.leftGrip : LeftGrip.Handguard, data != null && data.reverseGrip);
                 arms.SetLeftOverride(Vector3.zero, Quaternion.identity, 0f);
+                arms.AimSource = weapon;
             }
 
             modelRenderers = model != null ? model.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
@@ -258,6 +262,12 @@ namespace ChokeHold.Gameplay
 
         private void Animate(float dt)
         {
+            if (overlay != null)
+            {
+                float aimFov = kind == WeaponKind.Pistol ? pistolAimViewModelFieldOfView : viewModelFieldOfView;
+                overlay.fieldOfView = Mathf.Lerp(viewModelFieldOfView, aimFov, weapon.AimBlend);
+            }
+
             if (model == null)
             {
                 return;
@@ -453,7 +463,7 @@ namespace ChokeHold.Gameplay
 
             GameObject go = new GameObject("FirstPersonCamera");
             go.transform.SetParent(main.transform, false);
-            Camera overlay = go.AddComponent<Camera>();
+            overlay = go.AddComponent<Camera>();
             overlay.cullingMask = 1 << viewLayer;
             overlay.nearClipPlane = 0.01f;
             overlay.farClipPlane = 4f;

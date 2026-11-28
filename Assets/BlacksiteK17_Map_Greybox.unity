@@ -635671,7 +635671,8 @@ MonoBehaviour:
   attackerArms: {fileID: 8734805459156790984, guid: 6ce264a6631a35042b6720a559757994, type: 3}
   drawTime: 0.5
   inspectTime: 2.6
-  viewModelFieldOfView: 58
+  viewModelFieldOfView: 66
+  pistolAimViewModelFieldOfView: 24
 --- !u!1 &2134857770
 GameObject:
   m_ObjectHideFlags: 0
