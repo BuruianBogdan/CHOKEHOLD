@@ -64,6 +64,18 @@ După integrare, fișierul original se mută în `Source` cu numele personajului
 
 Poți adăuga și altceva. Dă-i un nume clar în engleză și scrie-mi dimensiunea aproximativă.
 
+Piesele din runda 2 (`Round2_Prompts.md`) sunt importate, dar nu intră în dressing-ul automat. Le pun pe hartă odată cu mecanica lor:
+
+| Fișier | Mecanica | Dimensiuni după import (m) |
+|---|---|---|
+| `Signal_Jammer` | obiectivul rundei | 1,46 × 1,40 × 1,50 |
+| `House_Terminal_Kiosk` | terminalul The House, în picioare | 0,80 × 0,70 × 1,90 |
+| `House_Terminal_Wall` | terminalul The House, pe perete | 0,90 × 0,30 × 0,95 |
+| `House_Terminal_Field` | terminalul portabil, în valiză | 0,60 × 0,57 × 0,55 |
+| `Fusion_Station` | Resource Fusion | 1,80 × 0,99 × 1,52 |
+| `Escrow_Locker` | Weapon Escrow | 1,20 × 0,60 × 2,00 |
+| `Supply_Crate_Smuggling` | Supply Smuggling | 1,10 × 0,77 × 0,76 |
+
 ## Arme
 
 Pune câte o arhivă `.zip` pe armă în `Inbox/Weapons`, exportată ca la personaje (FBX cu texturi). Un singur mesh e în regulă: `Tools/Blender/k17_tripo_weapons.py` desprinde singur încărcătorul (și închizătorul la pistol), deschide sticla la red dot și holo și pune socket-urile.

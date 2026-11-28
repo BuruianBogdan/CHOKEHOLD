@@ -66,6 +66,14 @@ PROPS = {
     "Valve_Manifold_B":   {"size": (2.0, 0.6, 1.5),  "fit": "width",  "front": "-Y", "lod0": 20000},
     "Ventilation_Unit":   {"size": (2.0, 1.2, 1.4),  "fit": "width",  "front": "-Y", "lod0": 15000},
     "Workbench_Lab":      {"size": (2.0, 0.8, 0.95), "fit": "width",  "front": "-Y", "lod0": 25000},
+    # runda 2: piesele mecanicilor (obiectivul, terminalele The House, Fusion, Escrow, Supply Smuggling)
+    "Signal_Jammer":          {"size": (1.5, 1.4, 1.5),  "fit": "height", "front": "-Y", "lod0": 25000},
+    "House_Terminal_Kiosk":   {"size": (0.8, 0.7, 1.9),  "fit": "height", "front": "-Y", "lod0": 12000},
+    "House_Terminal_Wall":    {"size": (0.9, 0.3, 0.95), "fit": "width",  "front": "-Y", "lod0": 12000, "squash": (0.9, 0.3, 0.95)},
+    "House_Terminal_Field":   {"size": (0.6, 0.58, 0.55), "fit": "width", "front": "-Y", "lod0": 12000},
+    "Fusion_Station":         {"size": (1.8, 1.0, 1.5),  "fit": "width",  "front": "-Y", "lod0": 25000},
+    "Escrow_Locker":          {"size": (1.2, 0.6, 2.0),  "fit": "height", "front": "-Y", "lod0": 15000, "squash": (1.2, 0.6, 2.0)},
+    "Supply_Crate_Smuggling": {"size": (1.1, 0.77, 0.76), "fit": "width", "front": "-Y", "lod0": 12000},
 }
 
 LOD_RATIOS = (1.0, 0.35, 0.1)
@@ -352,9 +360,14 @@ def main():
         else:
             report[name] = build(name)
     if mode == "build":
+        # raportul se completeaza: o rulare doar pe cateva piese le pastreaza pe celelalte
         os.makedirs(DOCS, exist_ok=True)
-        with open(os.path.join(DOCS, "props.json"), "w") as f:
-            json.dump(report, f, indent=1)
+        path = os.path.join(DOCS, "props.json")
+        if os.path.exists(path):
+            with open(path) as f:
+                report = {**json.load(f), **report}
+        with open(path, "w") as f:
+            json.dump(dict(sorted(report.items())), f, indent=1)
     print("TRIPO_PROPS_DONE")
 
 
