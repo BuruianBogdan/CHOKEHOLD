@@ -147,11 +147,30 @@ namespace ChokeHold.EditorTools
             Debug.Log($"Suprafete: {textured} din {materials.Count} materiale texturate.");
         }
 
+        private static Texture2D Load(string relative)
+        {
+            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>($"{TextureFolder}/{relative}");
+            return texture != null ? texture : null;
+        }
+
+        [MenuItem("CHOKEHOLD/Map/Apply Surfaces")]
+        public static void ApplySurfacesMenu()
+        {
+            GameObject root = GameObject.Find(RootName);
+            if (root == null)
+            {
+                Debug.LogWarning("Genereaza intai harta.");
+                return;
+            }
+            ApplySurfaces(root);
+        }
+
         private static bool ApplySurface(Material material, string set, float meters)
         {
-            Texture2D albedo = AssetDatabase.LoadAssetAtPath<Texture2D>($"{TextureFolder}/{set}_A.png");
-            Texture2D normal = AssetDatabase.LoadAssetAtPath<Texture2D>($"{TextureFolder}/{set}_N.png");
-            Texture2D mask = AssetDatabase.LoadAssetAtPath<Texture2D>($"{TextureFolder}/{set}_M.png");
+            // texturile foto CC0 (ambientCG, vezi CC0/README.md) au prioritate fata de cele procedurale
+            Texture2D albedo = Load($"CC0/{set}_A.jpg") ?? Load($"{set}_A.png");
+            Texture2D normal = Load($"CC0/{set}_N.jpg") ?? Load($"{set}_N.png");
+            Texture2D mask = Load($"CC0/{set}_M.png") ?? Load($"{set}_M.png");
 
             if (albedo == null || !material.HasProperty("_BaseMap"))
             {
@@ -271,13 +290,14 @@ namespace ChokeHold.EditorTools
             }
 
             TextureImporter importer = (TextureImporter)assetImporter;
-            importer.maxTextureSize = 1024;
+            // fotografiile CC0 sunt 2K; cele procedurale raman la 1K
+            importer.maxTextureSize = assetPath.Contains("/K17/CC0/") ? 2048 : 1024;
             importer.mipmapEnabled = true;
             importer.anisoLevel = 8;
             importer.wrapMode = TextureWrapMode.Repeat;
             importer.filterMode = FilterMode.Trilinear;
 
-            if (assetPath.EndsWith("_N.png"))
+            if (assetPath.EndsWith("_N.png") || assetPath.EndsWith("_N.jpg"))
             {
                 importer.textureType = TextureImporterType.NormalMap;
             }
