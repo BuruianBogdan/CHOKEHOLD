@@ -25,6 +25,7 @@ namespace ChokeHold.UI
         private TMP_Text healthText;
         private TMP_Text objectiveStatusText;
         private TMP_Text prepStatusText;
+        private TMP_Text pressureText;
 
         private DefenderPrepController prep;
 
@@ -57,6 +58,23 @@ namespace ChokeHold.UI
             UpdateMessage();
             UpdateObjectiveUI();
             UpdateHealth();
+            UpdatePressure();
+        }
+
+        private void UpdatePressure()
+        {
+            PressureState pressure = PressureState.Instance;
+            if (pressure == null || pressure.LocalLevel == PressureLevel.Idle)
+            {
+                pressureText.text = string.Empty;
+                return;
+            }
+
+            bool overloaded = pressure.LocalLevel == PressureLevel.Overloaded;
+            // clipeste usor, ca o alarma
+            float pulse = 0.65f + 0.35f * Mathf.Abs(Mathf.Sin(Time.time * (overloaded ? 7f : 4f)));
+            pressureText.alpha = pulse;
+            pressureText.text = overloaded ? $"OVERLOADED - SITE {pressure.LocalSiteId}" : $"CONTESTED - SITE {pressure.LocalSiteId}";
         }
 
         private void UpdateScoreAndTimer()
@@ -240,6 +258,11 @@ namespace ChokeHold.UI
 
             timerText = CreateText(root, "Timer", new Vector2(0.5f, 1f), new Vector2(0f, -90f),
                 new Vector2(600f, 60f), 46f, TextAlignmentOptions.Center);
+
+            // Sub timer: Pressure State al site-ului in care esti (CONTESTED / OVERLOADED)
+            pressureText = CreateText(root, "Pressure", new Vector2(0.5f, 1f), new Vector2(0f, -138f),
+                new Vector2(600f, 40f), 28f, TextAlignmentOptions.Center);
+            pressureText.color = AlertColor;
 
             // Centru-sus: mesaje mari (runda, castigator)
             messageText = CreateText(root, "Message", new Vector2(0.5f, 0.5f), new Vector2(0f, 220f),

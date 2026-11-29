@@ -148,6 +148,7 @@ namespace ChokeHold.EditorTools
             gameMode.transform.SetParent(gGameplay, false);
             gameMode.AddComponent<RoundManager>();
             gameMode.AddComponent<SignalJammerController>();
+            gameMode.AddComponent<PressureState>();
             gameMode.AddComponent<DefenderPrepController>();
             gameMode.AddComponent<ChokeHold.UI.RoundHUD>();
         }

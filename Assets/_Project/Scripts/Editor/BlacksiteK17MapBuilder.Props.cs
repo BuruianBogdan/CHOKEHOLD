@@ -40,36 +40,36 @@ namespace ChokeHold.EditorTools
         {
             // Laborator si camere tehnice
             { "Mid Lab", new[] { new PropOrder("Workbench_Lab", 2), new PropOrder("Cryo_Capsule", 2, true), new PropOrder("Rack_Server", 2, true), new PropOrder("Cabinet_Electrical", 1) } },
-            { "Lab Annex", new[] { new PropOrder("Workbench_Lab", 1), new PropOrder("Cryo_Capsule", 1), new PropOrder("Desk_Office", 1), new PropOrder("Cabinet_Electrical", 1) } },
+            { "Lab Annex", new[] { new PropOrder("Workbench_Lab", 1), new PropOrder("Cryo_Capsule", 1), new PropOrder("Desk_Office", 1), new PropOrder("Cabinet_Electrical", 1), new PropOrder("Fusion_Station", 1) } },
             { "Control Room", new[] { new PropOrder("Rack_Server", 2, true), new PropOrder("Desk_Office", 1), new PropOrder("Cabinet_Electrical", 1) } },
             { "A Control", new[] { new PropOrder("Desk_Office", 1), new PropOrder("Cabinet_Electrical", 2, true), new PropOrder("Valve_Manifold_B", 1) } },
-            { "Security Room", new[] { new PropOrder("Desk_Office", 1), new PropOrder("Locker_Row", 1), new PropOrder("Rack_Server", 1) } },
+            { "Security Room", new[] { new PropOrder("Desk_Office", 1), new PropOrder("Locker_Row", 1), new PropOrder("Rack_Server", 1), new PropOrder("Tactical_Screen", 1), new PropOrder("Emergency_Scanner", 1) } },
             { "Loading Office", new[] { new PropOrder("Desk_Office", 2), new PropOrder("Locker_Row", 1), new PropOrder("Cabinet_Electrical", 1) } },
-            { "Bunker", new[] { new PropOrder("Rack_Server", 2, true), new PropOrder("Cabinet_Electrical", 2), new PropOrder("Locker_Row", 1), new PropOrder("Crate_Military", 2, true) } },
+            { "Bunker", new[] { new PropOrder("Rack_Server", 2, true), new PropOrder("Cabinet_Electrical", 2), new PropOrder("Locker_Row", 1), new PropOrder("Crate_Military", 2, true), new PropOrder("Pipe_Run_Wall", 1), new PropOrder("Emergency_Scanner", 1) } },
 
             // Instalatia de racire (A Pipes) si site-ul A
-            { "A Pipes", new[] { new PropOrder("Valve_Manifold_B", 2), new PropOrder("Pump_Coolant", 1), new PropOrder("Tank_Pressure", 1), new PropOrder("Drum_Hazard", 3, true) } },
-            { "Bombsite A", new[] { new PropOrder("Drum_Hazard", 3, true), new PropOrder("Tank_Pressure", 1), new PropOrder("Cable_Drum", 1) } },
+            { "A Pipes", new[] { new PropOrder("Valve_Manifold_B", 2), new PropOrder("Pump_Coolant", 1), new PropOrder("Tank_Pressure", 1), new PropOrder("Drum_Hazard", 3, true), new PropOrder("Reactor_Coolant_Pump", 1), new PropOrder("Pipe_Run_Wall", 1) } },
+            { "Bombsite A", new[] { new PropOrder("Drum_Hazard", 3, true), new PropOrder("Tank_Pressure", 1), new PropOrder("Cable_Drum", 1), new PropOrder("Reactor_Coolant_Pump", 1) } },
 
             // Depozit, hangar, incarcare
-            { "Depot", new[] { new PropOrder("Crate_Military", 3, true), new PropOrder("Cart_Tools", 1), new PropOrder("Drum_Hazard", 2, true) } },
-            { "Hangar / Bombsite B", new[] { new PropOrder("Forklift", 1), new PropOrder("Cart_Tools", 2), new PropOrder("Generator_Diesel", 1), new PropOrder("Crate_Military", 3, true), new PropOrder("Drum_Hazard", 3, true), new PropOrder("Cable_Drum", 1) } },
-            { "Loading Bay", new[] { new PropOrder("Forklift", 1), new PropOrder("Crate_Military", 4, true), new PropOrder("Shelf_Storage", 2, true), new PropOrder("Drum_Hazard", 2, true) } },
+            { "Depot", new[] { new PropOrder("Crate_Military", 3, true), new PropOrder("Cart_Tools", 1), new PropOrder("Drum_Hazard", 2, true), new PropOrder("Crate_Wood_Large", 2, true), new PropOrder("Fuel_Drum_Pallet", 1) } },
+            { "Hangar / Bombsite B", new[] { new PropOrder("Forklift", 1), new PropOrder("Cart_Tools", 2), new PropOrder("Generator_Diesel", 1), new PropOrder("Crate_Military", 3, true), new PropOrder("Drum_Hazard", 3, true), new PropOrder("Cable_Drum", 1), new PropOrder("Crate_Wood_Large", 2, true) } },
+            { "Loading Bay", new[] { new PropOrder("Forklift", 1), new PropOrder("Crate_Military", 4, true), new PropOrder("Shelf_Storage", 2, true), new PropOrder("Drum_Hazard", 2, true), new PropOrder("Fuel_Drum_Pallet", 1), new PropOrder("Crate_Stack_Military", 1) } },
 
             // Exterior
-            { "East Yard", new[] { new PropOrder("Light_Floodlight", 2), new PropOrder("Cable_Drum", 2, true), new PropOrder("Drum_Hazard", 3, true), new PropOrder("Barrier_Concrete", 2) } },
-            { "T1 Spawn", new[] { new PropOrder("Crate_Military", 3, true), new PropOrder("Light_Floodlight", 1), new PropOrder("Generator_Diesel", 1), new PropOrder("Drum_Hazard", 2, true), new PropOrder("Barrier_Concrete", 2) } },
-            { "T2 Spawn", new[] { new PropOrder("Crate_Military", 3, true), new PropOrder("Light_Floodlight", 1), new PropOrder("Drum_Hazard", 2, true), new PropOrder("Cable_Drum", 1) } },
-            { "West Outpost", new[] { new PropOrder("Crate_Military", 2, true), new PropOrder("Light_Floodlight", 1), new PropOrder("Generator_Diesel", 1) } },
-            { "South Courtyard", new[] { new PropOrder("Cable_Drum", 2, true), new PropOrder("Drum_Hazard", 3, true), new PropOrder("Barrier_Concrete", 2), new PropOrder("Light_Floodlight", 1) } },
+            { "East Yard", new[] { new PropOrder("Light_Floodlight", 2), new PropOrder("Cable_Drum", 2, true), new PropOrder("Drum_Hazard", 3, true), new PropOrder("Barrier_Concrete", 2), new PropOrder("Floodlight_Tower", 1), new PropOrder("Supply_Crate_Smuggling", 1) } },
+            { "T1 Spawn", new[] { new PropOrder("House_Terminal_Kiosk", 1), new PropOrder("Escrow_Locker", 1), new PropOrder("Crate_Military", 3, true), new PropOrder("Light_Floodlight", 1), new PropOrder("Generator_Diesel", 1), new PropOrder("Drum_Hazard", 2, true), new PropOrder("Barrier_Concrete", 2), new PropOrder("Crate_Stack_Military", 1) } },
+            { "T2 Spawn", new[] { new PropOrder("House_Terminal_Kiosk", 1), new PropOrder("Escrow_Locker", 1), new PropOrder("Emergency_Scanner", 1), new PropOrder("Crate_Military", 3, true), new PropOrder("Light_Floodlight", 1), new PropOrder("Drum_Hazard", 2, true), new PropOrder("Cable_Drum", 1) } },
+            { "West Outpost", new[] { new PropOrder("Crate_Military", 2, true), new PropOrder("Light_Floodlight", 1), new PropOrder("Generator_Diesel", 1), new PropOrder("Supply_Crate_Smuggling", 1), new PropOrder("Fuel_Drum_Pallet", 1) } },
+            { "South Courtyard", new[] { new PropOrder("Cable_Drum", 2, true), new PropOrder("Drum_Hazard", 3, true), new PropOrder("Barrier_Concrete", 2), new PropOrder("Light_Floodlight", 1), new PropOrder("Floodlight_Tower", 1) } },
             { "North Overlook", new[] { new PropOrder("Barrier_Concrete", 2), new PropOrder("Drum_Hazard", 2, true), new PropOrder("Cable_Drum", 1) } },
             { "T1 Ramp", new[] { new PropOrder("Drum_Hazard", 2, true), new PropOrder("Crate_Military", 1) } },
             { "Mid East Corridor", new[] { new PropOrder("Drum_Hazard", 2, true) } },
 
             // Tuneluri (doar piese subtiri pe pereti)
-            { "North Service Tunnel", new[] { new PropOrder("Cabinet_Electrical", 2) } },
-            { "East Service Tunnel", new[] { new PropOrder("Cabinet_Electrical", 2) } },
-            { "South Tunnel", new[] { new PropOrder("Cabinet_Electrical", 2) } },
+            { "North Service Tunnel", new[] { new PropOrder("Cabinet_Electrical", 2), new PropOrder("Pipe_Run_Wall", 1) } },
+            { "East Service Tunnel", new[] { new PropOrder("Cabinet_Electrical", 2), new PropOrder("Pipe_Run_Wall", 1) } },
+            { "South Tunnel", new[] { new PropOrder("Cabinet_Electrical", 2), new PropOrder("Pipe_Run_Wall", 1) } },
             { "Bunker West Link", new[] { new PropOrder("Cabinet_Electrical", 1) } },
         };
 
@@ -105,6 +105,8 @@ namespace ChokeHold.EditorTools
             Physics.SyncTransforms();
 
             int swapped = SwapTripoVisuals(root);
+            Physics.SyncTransforms();
+            swapped += SwapTripoVisualsRound2(root);
             Physics.SyncTransforms();
 
             Transform group = new GameObject(TripoPropsGroup).transform;
@@ -159,6 +161,8 @@ namespace ChokeHold.EditorTools
                 }
             }
 
+            placed += PlaceRound2Extras(group, report);
+
             // verificarea finala, pe toate partile fiecarei piese (si fata de ce s-a pus dupa ea): o piesa care tot
             // lasa un gol in care nu incape un om e scoasa
             Physics.SyncTransforms();
@@ -210,6 +214,10 @@ namespace ChokeHold.EditorTools
                 if (kit != null)
                 {
                     kit.gameObject.SetActive(true);
+                }
+                else if (t.parent.TryGetComponent(out MeshRenderer own))
+                {
+                    own.enabled = true;     // peretii care se sparg si decorul fara "Kit" (usa rulanta)
                 }
                 Object.DestroyImmediate(t.gameObject);
             }
@@ -688,6 +696,7 @@ namespace ChokeHold.EditorTools
             foreach (SpawnPoint c in Object.FindObjectsByType<SpawnPoint>(FindObjectsSortMode.None)) Add(c);
             foreach (Destructible c in Object.FindObjectsByType<Destructible>(FindObjectsSortMode.None)) Add(c);
             foreach (BarricadePoint c in Object.FindObjectsByType<BarricadePoint>(FindObjectsSortMode.None)) Add(c);
+            foreach (SignalJammerNode c in Object.FindObjectsByType<SignalJammerNode>(FindObjectsSortMode.None)) Add(c);
 
             // ramele golurilor de usa, usile rulante si trapele sunt doar decor (fara componente), dar tot usi sunt
             foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))

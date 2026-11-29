@@ -19,6 +19,7 @@ namespace ChokeHold.Gameplay
         private Renderer[] renderers;
         private Collider[] colliders;
         private Material[] originalMaterials;
+        private bool[] visible;     // renderele oprite din editor (cubul de sub modelul Tripo) raman oprite
         private bool initialized;
 
         public bool IsReinforced { get; private set; }
@@ -55,9 +56,11 @@ namespace ChokeHold.Gameplay
             colliders = GetComponentsInChildren<Collider>(true);
 
             originalMaterials = new Material[renderers.Length];
+            visible = new bool[renderers.Length];
             for (int i = 0; i < renderers.Length; i++)
             {
                 originalMaterials[i] = renderers[i].sharedMaterial;
+                visible[i] = renderers[i].enabled;
             }
         }
 
@@ -116,9 +119,9 @@ namespace ChokeHold.Gameplay
 
         private void SetPresent(bool present)
         {
-            foreach (Renderer partRenderer in renderers)
+            for (int i = 0; i < renderers.Length; i++)
             {
-                partRenderer.enabled = present;
+                renderers[i].enabled = present && visible[i];
             }
 
             foreach (Collider partCollider in colliders)
