@@ -98,6 +98,10 @@ namespace ChokeHold.Gameplay.Grenades
             {
                 gameObject.AddComponent<GrenadeScreenEffects>();
             }
+            if (fps != null && GetComponent<NeedlePull>() == null)
+            {
+                gameObject.AddComponent<NeedlePull>();      // doar jucatorul local isi scoate acul din ochi (are maini FP)
+            }
             BuildHud();
             Changed += RefreshHud;
             RefreshHud();

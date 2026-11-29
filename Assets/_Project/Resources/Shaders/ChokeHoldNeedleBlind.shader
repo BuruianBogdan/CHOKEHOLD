@@ -1,7 +1,7 @@
-// Orbirea de la grenada cu ace: o parte a ecranului se intuneca, cu granita curbata (pe linia ochilor zona
+// Orbirea de la Acepini (grenada cu ace): o parte a ecranului se intuneca, cu granita curbata (pe linia ochilor zona
 // vizibila e mai lata, ca umbra nasului), estompata si usor tremurata. Crucea din centru ramane vizibila.
 //   _Side      1 = dreapta, -1 = stanga
-//   _Coverage  0 = nimic, 1 = cat mai mult (granita la ~0,52 din ecran pe partea lovita)
+//   _Coverage  0 = nimic, 1 = cat mai mult (60% din ecran sus si jos, pana langa centru pe linia ochilor)
 //   _Pulse     inrosirea de la impact (1 -> 0)
 Shader "ChokeHold/NeedleBlind"
 {
@@ -70,24 +70,29 @@ Shader "ChokeHold/NeedleBlind"
                 float x = _Side > 0 ? i.uv.x : 1.0 - i.uv.x;     // 0 = partea sanatoasa, 1 = marginea lovita
                 float y = i.uv.y * 2.0 - 1.0;
 
-                // granita: 0,52 sus/jos, 0,62 pe linia ochilor; cu _Coverage mica sta la margine
-                float curve = 0.52 + 0.10 * (1.0 - y * y);
+                // granita: 0,40 sus/jos (60% din ecran acoperit), 0,53 pe linia ochilor (crucea din centru ramane la
+                // limita vederii); cu _Coverage mica sta la margine
+                float curve = 0.40 + 0.13 * (1.0 - y * y);
                 float limit = lerp(1.08, curve, _Coverage);
 
                 // tremur ca o pleoapa: zgomot lent pe verticala
-                float wobble = (noise1(i.uv.y * 7.0 + _Time.y * 1.7) - 0.5) * 0.025;
+                float wobble = (noise1(i.uv.y * 7.0 + _Time.y * 1.7) - 0.5) * 0.02;
                 float edge = x - limit + wobble;
 
-                float mask = smoothstep(0.0, 0.09, edge);
-                // chiar la granita o tenta rosie-inchisa (sange in pleoapa), apoi negru
-                float depth = smoothstep(0.0, 0.12, edge);
-                float3 color = lerp(float3(0.13, 0.012, 0.012), float3(0.006, 0.0, 0.0), depth);
+                // partea lovita: negru complet, cu o margine ingusta rosie-inchisa (sange in pleoapa)
+                float mask = smoothstep(0.0, 0.06, edge);
+                float depth = smoothstep(0.0, 0.08, edge);
+                float3 color = lerp(float3(0.10, 0.008, 0.008), float3(0.0, 0.0, 0.0), depth);
+
+                // si ce se mai vede spre partea lovita se intuneca treptat (ochiul lovit lacrimeaza, lumina scade)
+                float shade = smoothstep(limit - 0.38, limit, x) * 0.6 * _Coverage;
+                color = lerp(float3(0.0, 0.0, 0.0), color, mask);     // umbra de dinaintea granitei e neagra
 
                 // inrosirea de la impact, pe partea lovita
                 float pulse = _Pulse * smoothstep(-0.25, 0.1, edge) * 0.55;
                 color = lerp(color, float3(0.6, 0.05, 0.03), pulse * (1.0 - mask));
 
-                float alpha = saturate(mask * 0.97 + pulse * (1.0 - mask));
+                float alpha = saturate(mask + max(shade, pulse) * (1.0 - mask));
                 return fixed4(color, alpha * i.color.a);
             }
             ENDCG

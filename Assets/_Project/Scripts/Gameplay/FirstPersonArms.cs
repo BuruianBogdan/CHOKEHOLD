@@ -104,6 +104,61 @@ namespace ChokeHold.Gameplay
             rightOverrideWeight = Mathf.Clamp01(weight);
         }
 
+        // ------------------------------------------------------------------
+        // Ciupit (degetul mare si aratatorul lipite, restul strinse): acul din ochi, scobitoarea
+        // ------------------------------------------------------------------
+
+        private readonly bool[] pinchOn = new bool[2];
+        private readonly Vector3[] pinchTip = new Vector3[2];
+        private readonly Vector3[] pinchFingers = new Vector3[2];
+        private readonly Vector3[] pinchPalm = new Vector3[2];
+
+        [Header("Ciupit")]
+        [Tooltip("De la centrul palmei pana la varful aratatorului si al degetului mare (cand sunt lipite).")]
+        [SerializeField] private float pinchReach = 0.085f;
+        [SerializeField] private Vector3 pinchCurl = new Vector3(85f, 38f, 34f);   // degete, aratator, deget mare
+
+        /// <summary>
+        /// Mana dreapta (right) sau stanga ciupeste ceva in punctul tip (in lume): fingers = directia degetelor,
+        /// palm = directia in care priveste palma. on = false o lasa inapoi pe arma.
+        /// </summary>
+        public void SetPinch(bool right, bool on, Vector3 tip, Vector3 fingers, Vector3 palm)
+        {
+            int i = right ? 1 : 0;
+            pinchOn[i] = on;
+            pinchTip[i] = tip;
+            pinchFingers[i] = fingers.sqrMagnitude > 1e-6f ? fingers.normalized : Vector3.forward;
+            pinchPalm[i] = palm.sqrMagnitude > 1e-6f ? palm.normalized : Vector3.up;
+        }
+
+        /// <summary>Punctul dintre varful degetului mare si al aratatorului (unde sta acul ciupit).</summary>
+        public Vector3 PinchPoint(bool right)
+        {
+            Arm arm = right ? this.right : left;
+            return arm != null && arm.Valid ? arm.PinchPoint : transform.position;
+        }
+
+        /// <summary>Directia varfului aratatorului (spre unde iese ce tii ciupit, ca o scobitoare).</summary>
+        public Vector3 PinchDirection(bool right)
+        {
+            Arm arm = right ? this.right : left;
+            return arm != null && arm.Valid ? arm.IndexDirection : transform.forward;
+        }
+
+        private bool ApplyPinch(Arm arm, bool isRight, Quaternion cameraRotation, Vector3 elbowHint)
+        {
+            int i = isRight ? 1 : 0;
+            if (!pinchOn[i])
+            {
+                return false;
+            }
+
+            Quaternion hand = Quaternion.LookRotation(pinchFingers[i], pinchPalm[i]) * arm.RestFrameInverse;
+            arm.Solve(pinchTip[i] - pinchFingers[i] * pinchReach, hand, arm.Upper.position + cameraRotation * elbowHint);
+            arm.Curl(pinchCurl.x, pinchCurl.y, pinchCurl.z);
+            return true;
+        }
+
         private void Awake()
         {
             viewCamera = transform.parent;
@@ -127,6 +182,9 @@ namespace ChokeHold.Gameplay
         }
 
         /// <summary>Pune mainile pe arma (IK + degete). Ruleaza in LateUpdate, dupa ce arma s-a miscat.</summary>
+        /// <summary>Dupa ce mainile au fost puse pe poza cadrului (cine tine ceva in degete il aseaza acum).</summary>
+        public event System.Action Posed;
+
         public void Apply()
         {
             if (viewCamera == null || !right.Valid || !left.Valid)
@@ -143,7 +201,11 @@ namespace ChokeHold.Gameplay
 
             Quaternion cameraRotation = viewCamera.rotation;
 
-            if (rightOverrideWeight > 0.5f)
+            if (ApplyPinch(right, true, cameraRotation, rightElbowHint))
+            {
+                // mana dreapta scoate acul din ochi (arma e lasata jos de cine a cerut ciupitul)
+            }
+            else if (rightOverrideWeight > 0.5f)
             {
                 // grenada in mana dreapta: pumn strans in jurul ei (toate degetele, si aratatorul)
                 Vector3 position = rightTarget != null ? Vector3.Lerp(rightTarget.position, rightOverridePosition, rightOverrideWeight) : rightOverridePosition;
@@ -159,7 +221,11 @@ namespace ChokeHold.Gameplay
                 right.Curl(rightCurl, kind == WeaponKind.Knife ? rightCurl : triggerCurl, kind == WeaponKind.Pistol ? pistolThumbCurl : thumbCurl);
             }
 
-            if (leftTarget != null)
+            if (ApplyPinch(left, false, cameraRotation, leftElbowHint))
+            {
+                // mana stanga scoate acul din ochi; arma ramane in dreapta
+            }
+            else if (leftTarget != null)
             {
                 Quaternion weapon = weaponRoot.rotation;
                 Vector3 position = leftTarget.position;
@@ -183,6 +249,8 @@ namespace ChokeHold.Gameplay
                 float curl = cup ? handguardCurl : kind == WeaponKind.Pistol ? pistolSupportCurl : leftCurl;
                 left.Curl(curl, curl, cup ? 4f : leftThumbCurl);
             }
+
+            Posed?.Invoke();
         }
 
         // ------------------------------------------------------------------
@@ -291,6 +359,29 @@ namespace ChokeHold.Gameplay
                 Vector3 wristNow = Hand.position;
                 Lower.rotation = Quaternion.FromToRotation(wristNow - Lower.position, (a + direction * distance) - Lower.position) * Lower.rotation;
                 Hand.rotation = handRotation;
+            }
+
+            /// <summary>Intre varful degetului mare si al aratatorului (varful ~ falanga distala prelungita).</summary>
+            public Vector3 PinchPoint
+            {
+                get
+                {
+                    Vector3 Tip(int f)
+                    {
+                        Transform d = fingers[f][2], m = fingers[f][1];
+                        return d == null ? Hand.position : m == null ? d.position : d.position + (d.position - m.position) * 0.8f;
+                    }
+                    return (Tip(0) + Tip(1)) * 0.5f;
+                }
+            }
+
+            public Vector3 IndexDirection
+            {
+                get
+                {
+                    Transform d = fingers[1][2], m = fingers[1][1];
+                    return d != null && m != null ? (d.position - m.position).normalized : Hand.forward;
+                }
             }
 
             /// <summary>Strange degetele spre palma (cate un unghi pe falanga); aratatorul separat (tragaci).</summary>

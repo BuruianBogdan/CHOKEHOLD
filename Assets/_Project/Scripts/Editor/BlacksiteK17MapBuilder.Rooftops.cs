@@ -110,6 +110,229 @@ namespace ChokeHold.EditorTools
             PlayerClip(name + "_Clip", x0, z0, x1, z1, floorY + 1.1f, 1.6f, 0.3f);
         }
 
+        // ------------------------------------------------------------------
+        // Sarit jos de pe acoperis
+        // ------------------------------------------------------------------
+
+        [MenuItem("CHOKEHOLD/Map/Open Roof Drops")]
+        public static void OpenRoofDropsMenu()
+        {
+            GameObject root = GameObject.Find(RootName);
+            if (root == null)
+            {
+                return;
+            }
+            OpenRoofDrops(root);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(root.scene);
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(root.scene);
+        }
+
+        /// <summary>
+        /// Barierele invizibile de pe muchiile acoperisurilor raman doar unde sunt utile: spre crestele zidurilor (pe care
+        /// ai putea sari si merge), spre zidul de incinta si spre exteriorul hartii. Unde dincolo de muchie e o cadere in
+        /// zona de joc (curte, podea, capacul unei piese), bariera se scoate si poti sari jos.
+        /// Pentru fiecare bariera: pe toata lungimea ei, de la 0,5 la 6 m in afara, se cauta pe ce ai ateriza.
+        /// </summary>
+        private static void OpenRoofDrops(GameObject root)
+        {
+            CapWallCrests(root);
+            Physics.SyncTransforms();
+            MapZone[] zones = Object.FindObjectsByType<MapZone>(FindObjectsSortMode.None);
+            int opened = 0, kept = 0;
+            System.Collections.Generic.List<string> keptNames = new System.Collections.Generic.List<string>();
+
+            foreach (BoxCollider clip in root.GetComponentsInChildren<BoxCollider>(true))
+            {
+                if (!clip.name.EndsWith("_Clip") || clip.gameObject.layer != ClipLayer)
+                {
+                    continue;
+                }
+
+                Bounds b = clip.bounds;
+                float floorY = b.min.y - 1.1f;                      // podeaua acoperisului (parapetul are 1,1 m)
+                bool alongX = b.size.x >= b.size.z;
+                Vector3 axis = alongX ? Vector3.right : Vector3.forward;
+                Vector3 across = alongX ? Vector3.forward : Vector3.right;
+                // in afara = partea fara podea de acoperis langa parapet
+                Vector3 outward = RoofFloorAt(b.center + across * 0.8f, floorY) ? -across : across;
+
+                bool safe = true;
+                string why = "";
+                float length = alongX ? b.size.x : b.size.z;
+                for (float u = -0.45f; u <= 0.451f && safe; u += 0.15f)
+                {
+                    for (float d = 0.5f; d <= 6.01f && safe; d += 0.5f)
+                    {
+                        Vector3 top = b.center + axis * (length * u) + outward * (d + 0.15f);
+                        top.y = floorY + 2.5f;
+                        if (!Physics.Raycast(top, Vector3.down, out RaycastHit hit, 40f, ~(1 << ClipLayer), QueryTriggerInteraction.Ignore))
+                        {
+                            safe = false;
+                            why = "gol fara podea";
+                            break;
+                        }
+                        if (hit.point.y > floorY + 1.5f)
+                        {
+                            // ceva mai inalt chiar langa muchie (perete): oricum nu treci, mergi mai departe
+                            continue;
+                        }
+                        if (!InZone(hit.point, zones))
+                        {
+                            safe = false;
+                            why = $"in afara zonelor la {d:F1} m";
+                            break;
+                        }
+                        if (IsWallCrest(hit.collider) && hit.point.y > floorY - 6f && !Capped(hit.collider))
+                        {
+                            safe = false;
+                            why = $"creasta de zid ({hit.collider.name}) la {d:F1} m";
+                            break;
+                        }
+                    }
+                }
+
+                if (safe)
+                {
+                    Object.DestroyImmediate(clip.gameObject);
+                    opened++;
+                }
+                else
+                {
+                    kept++;
+                    keptNames.Add($"{clip.name}: {why}");
+                }
+            }
+
+            Debug.Log($"Acoperisuri: {opened} margini deschise (se poate sari jos), {kept} raman blocate" +
+                      (keptNames.Count > 0 ? " (" + string.Join("; ", keptNames) + ")" : ""));
+        }
+
+        private static bool RoofFloorAt(Vector3 p, float floorY)
+        {
+            return Physics.Raycast(new Vector3(p.x, floorY + 1f, p.z), Vector3.down, out RaycastHit hit, 1.6f, ~(1 << ClipLayer), QueryTriggerInteraction.Ignore) &&
+                   Mathf.Abs(hit.point.y - floorY) < 0.3f;
+        }
+
+        private static bool InZone(Vector3 p, MapZone[] zones)
+        {
+            foreach (MapZone z in zones)
+            {
+                Vector3 c = z.transform.position;
+                if (Mathf.Abs(p.x - c.x) <= z.Size.x / 2f && Mathf.Abs(p.z - c.z) <= z.Size.z / 2f)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private const string CrestCapsGroup = "Wall Crest Caps";
+        private static readonly System.Collections.Generic.HashSet<Collider> cappedWalls = new System.Collections.Generic.HashSet<Collider>();
+
+        private static bool Capped(Collider c) => cappedWalls.Contains(c);
+
+        /// <summary>
+        /// Capac invizibil (PropBlock: opreste doar jucatorii, nu gloantele, grenadele sau privirea) pe creasta fiecarui zid
+        /// subtire si inalt care are cer deasupra: pe niciun zid nu se poate sta sau merge (nici pe cel de incinta), oricat
+        /// de bine ai sari de pe un acoperis. Zidurile cu tavan sau planseu deasupra si cele lipite de o podea (marginea
+        /// unei pasarele) nu primesc capac. Se reface la fiecare rulare.
+        /// </summary>
+        private static void CapWallCrests(GameObject root)
+        {
+            Transform old = root.transform.Find(CrestCapsGroup);
+            if (old != null)
+            {
+                Object.DestroyImmediate(old.gameObject);
+            }
+            Physics.SyncTransforms();
+            cappedWalls.Clear();
+
+            Transform group = new GameObject(CrestCapsGroup).transform;
+            group.SetParent(root.transform, false);
+            int ground = LayerMask.NameToLayer("Ground");
+            int caps = 0;
+
+            foreach (BoxCollider wall in root.GetComponentsInChildren<BoxCollider>(true))
+            {
+                if (wall.isTrigger || wall.gameObject.layer != ground || !wall.gameObject.isStatic || !IsWallCrest(wall) ||
+                    wall.GetComponentInParent<SimpleDoor>() != null || wall.name.Contains("Rail"))
+                {
+                    continue;
+                }
+
+                Bounds b = wall.bounds;
+                if (b.max.y < 2.5f)
+                {
+                    continue;
+                }
+
+                // cer deasupra (fara tavan, planseu, acoperis) pe toata lungimea
+                bool alongX = b.size.x >= b.size.z;
+                Vector3 axis = alongX ? Vector3.right : Vector3.forward;
+                Vector3 side = alongX ? Vector3.forward : Vector3.right;
+                float length = alongX ? b.size.x : b.size.z;
+                bool open = true;
+                foreach (float u in new[] { -0.45f, 0f, 0.45f })
+                {
+                    Vector3 top = new Vector3(b.center.x, b.max.y + 0.05f, b.center.z) + axis * (length * u);
+                    if (Physics.Raycast(top, Vector3.up, 2.2f, ~(1 << ClipLayer), QueryTriggerInteraction.Ignore))
+                    {
+                        open = false;
+                        break;
+                    }
+                    // creasta la nivelul unei podele alaturate (marginea unei pasarele, a unui acoperis): nu e "zid"
+                    foreach (float s in new[] { 1f, -1f })
+                    {
+                        Vector3 beside = top + side * s * (Mathf.Min(b.size.x, b.size.z) / 2f + 0.5f) + Vector3.up * 0.5f;
+                        if (Physics.Raycast(beside, Vector3.down, out RaycastHit floor, 1f, ~(1 << ClipLayer), QueryTriggerInteraction.Ignore) &&
+                            Mathf.Abs(floor.point.y - b.max.y) < 0.3f)
+                        {
+                            open = false;
+                        }
+                    }
+                    if (!open)
+                    {
+                        break;
+                    }
+                }
+                if (!open)
+                {
+                    continue;
+                }
+
+                // cat e loc liber deasupra (pana la 12 m): un capac scund ar fi o platforma invizibila pe care ai putea
+                // ateriza de pe un acoperis mai inalt
+                float height = 12f;
+                foreach (float u in new[] { -0.45f, 0f, 0.45f })
+                {
+                    Vector3 top = new Vector3(b.center.x, b.max.y + 0.05f, b.center.z) + axis * (length * u);
+                    if (Physics.Raycast(top, Vector3.up, out RaycastHit above, 12f, ~(1 << ClipLayer), QueryTriggerInteraction.Ignore))
+                    {
+                        height = Mathf.Min(height, above.distance - 0.1f);
+                    }
+                }
+
+                GameObject cap = new GameObject(wall.name + "_CrestCap");
+                cap.transform.SetParent(group, false);
+                cap.transform.position = new Vector3(b.center.x, b.max.y + height / 2f, b.center.z);
+                cap.layer = PropLayers.Block;
+                BoxCollider box = cap.AddComponent<BoxCollider>();
+                box.size = new Vector3(b.size.x + 0.2f, height, b.size.z + 0.2f);
+                GameObjectUtility.SetStaticEditorFlags(cap, 0);
+                cappedWalls.Add(wall);
+                caps++;
+            }
+
+            Debug.Log($"Creste de zid: {caps} capace (pe ziduri nu se poate sta sau merge)");
+        }
+
+        /// <summary>Creasta unui zid: varf ingust (sub 1 m pe orizontala) al unui perete inalt, pe care n-ai ce cauta.</summary>
+        private static bool IsWallCrest(Collider c)
+        {
+            Bounds b = c.bounds;
+            return Mathf.Min(b.size.x, b.size.z) < 1f && b.size.y > 2f && c.GetComponentInParent<Ladder>() == null;
+        }
+
         /// <summary>Perete invizibil care opreste doar jucatorii (gloantele si razele de vedere trec).</summary>
         private static void PlayerClip(string name, float x0, float z0, float x1, float z1, float baseY, float height, float thickness)
         {

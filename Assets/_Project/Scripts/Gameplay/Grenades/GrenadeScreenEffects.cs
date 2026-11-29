@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace ChokeHold.Gameplay.Grenades
 {
     /// <summary>
-    /// Efectele pe ecranul jucatorului local: albul de la flash si orbirea pe o parte de la grenada cu ace
+    /// Efectele pe ecranul jucatorului local: albul de la flash si orbirea pe o parte de la Acepini (grenada cu ace)
     /// (granita curbata, estompata, crucea ramane vizibila). Isi construieste singur Canvas-ul.
     /// </summary>
     public class GrenadeScreenEffects : MonoBehaviour
@@ -41,20 +41,31 @@ namespace ChokeHold.Gameplay.Grenades
             flashFadeEnd = flashHoldUntil + flashFadeLength;
         }
 
-        /// <summary>Ace: side 1 = dreapta, -1 = stanga; mai multe ace = mai mult timp (2,5 -> 4,5 s).</summary>
+        /// <summary>Ace: side 1 = dreapta, -1 = stanga; mai multe ace = mai mult timp (5,5 -> 6,5 s).</summary>
         public void NeedleBlind(int side, int needles, float strength)
         {
             Build();
-            float duration = Mathf.Lerp(2.5f, 4.5f, Mathf.Clamp01((needles - 1) / 5f));
+            float duration = Mathf.Lerp(5.5f, 6.5f, Mathf.Clamp01((needles - 1) / 5f));     // cat tine scosul acului
             needleSide = side >= 0 ? 1 : -1;
             needleTarget = Mathf.Clamp01(strength);
             needleStart = Time.time;
             needleEnd = Time.time + duration;
             needlePulse = 1f;
+            NeedleHit?.Invoke(needleSide, duration);
         }
+
+        /// <summary>Ace in ochi: partea (1 dreapta, -1 stanga) si cat tine orbirea (ultimele 1,2 s se retrage).</summary>
+        public event System.Action<int, float> NeedleHit;
+
+        /// <summary>Orbirea s-a terminat sau a fost stearsa (respawn).</summary>
+        public bool NeedleActive => Time.time < needleEnd;
+
+        /// <summary>Toate efectele sterse (respawn, runda noua).</summary>
+        public event System.Action Cleared;
 
         public void Clear()
         {
+            Cleared?.Invoke();
             flashFadeEnd = 0f;
             flashHoldUntil = 0f;
             needleEnd = 0f;

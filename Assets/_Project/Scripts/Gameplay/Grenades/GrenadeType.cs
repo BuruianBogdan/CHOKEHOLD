@@ -46,7 +46,7 @@ namespace ChokeHold.Gameplay.Grenades
             new GrenadeSpec(GrenadeType.Smoke, "Smoke", "Nor de fum · 18 s · stinge focul", 300, 1, 1.2f, new Color(0.55f, 0.57f, 0.58f), "Grenade_Smoke"),
             new GrenadeSpec(GrenadeType.Flash, "Flashbang", "Orbire completa daca te uiti spre ea", 200, 2, 1.5f, new Color(0.12f, 0.13f, 0.14f), "Grenade_Flash"),
             new GrenadeSpec(GrenadeType.Molotov, "Molotov", "Foc pe jos · 7 s · 40 daune/s", 400, 1, 2.5f, new Color(0.16f, 0.3f, 0.18f), "Molotov"),
-            new GrenadeSpec(GrenadeType.Needle, "Ace (pini)", "Orbire pe partea lovita · pana la 4,5 s", 300, 1, 1.4f, new Color(0.18f, 0.2f, 0.23f), "Grenade_Needle"),
+            new GrenadeSpec(GrenadeType.Needle, "Acepini", "Ace in ochi: orbire pe partea lovita · pana la 6,5 s", 300, 1, 1.4f, new Color(0.18f, 0.2f, 0.23f), "Grenade_Needle"),
         };
 
         public static GrenadeSpec Of(GrenadeType type) => All[(int)type];

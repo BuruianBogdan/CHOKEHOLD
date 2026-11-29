@@ -113,6 +113,9 @@ namespace ChokeHold.EditorTools
             // Recuzita din Tripo: aspect nou pentru unele cutii si decor lipit de pereti, pe tema zonelor
             DressTripoProps(root);
 
+            // De pe acoperisuri se poate sari jos in zonele de joc (barierele raman doar spre ziduri si exterior)
+            OpenRoofDrops(root);
+
             // UV la scara reala pe toate cutiile (pregatire pentru texturi)
             BakeBoxUVs(root);
 
