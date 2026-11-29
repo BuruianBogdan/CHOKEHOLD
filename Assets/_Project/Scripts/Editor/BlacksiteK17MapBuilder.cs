@@ -485,6 +485,54 @@ namespace ChokeHold.EditorTools
             Object.DestroyImmediate(collider.GetComponent<MeshFilter>());
 
             RailingVisual(parent, name, x0, z0, x1, z1, platformHeight);
+            MakeRailingShootable(collider.transform);
+        }
+
+        /// <summary>
+        /// Balustrada: panoul plin ramane doar pentru mers (PropBlock: nu cazi de pe pasarela si nu te strecori printre
+        /// bare), iar barele si stalpii vizibili primesc coliziune pe PropShape: gloantele si grenadele trec printre ele
+        /// si se opresc in ele. Se poate rula de mai multe ori.
+        /// </summary>
+        private static bool MakeRailingShootable(Transform panel)
+        {
+            Transform visual = panel.parent != null ? panel.parent.Find(panel.name + "_Visual") : null;
+            if (visual == null || panel.GetComponent<BoxCollider>() == null)
+            {
+                return false;
+            }
+
+            panel.gameObject.layer = PropLayers.Block;
+            foreach (MeshRenderer bar in visual.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if (bar.GetComponent<Collider>() == null)
+                {
+                    bar.gameObject.AddComponent<BoxCollider>();     // barele sunt cuburi scalate: cutia lor e chiar bara
+                }
+                bar.gameObject.layer = PropLayers.Shape;
+            }
+            return true;
+        }
+
+        [MenuItem("CHOKEHOLD/Map/Make Railings Shootable")]
+        public static void MakeRailingsShootableMenu()
+        {
+            GameObject root = GameObject.Find(RootName);
+            if (root == null)
+            {
+                return;
+            }
+
+            int count = 0;
+            foreach (BoxCollider box in root.GetComponentsInChildren<BoxCollider>(true))
+            {
+                if (box.name.Contains("Rail") && box.GetComponent<MeshRenderer>() == null && MakeRailingShootable(box.transform))
+                {
+                    count++;
+                }
+            }
+            Debug.Log($"Balustrade: {count} panouri doar pentru mers, cu barele pentru gloante");
+            EditorSceneManager.MarkSceneDirty(root.scene);
+            EditorSceneManager.SaveScene(root.scene);
         }
 
         private static void CreateRoof(Transform parent, string name,

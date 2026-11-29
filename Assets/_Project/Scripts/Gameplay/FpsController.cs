@@ -65,6 +65,10 @@ namespace ChokeHold.Gameplay
         [SerializeField] private float leanShift = 0.32f;
         [SerializeField] private float leanSpeed = 10f;
         [SerializeField] private float leanCollisionRadius = 0.15f;
+        [Tooltip("Planul apropiat al camerei; trebuie sa ramana sub raza de lean, ca sa nu se vada prin pereti.")]
+        [SerializeField] private float cameraNearClip = 0.05f;
+        [Tooltip("Distanta minima de la camera pana la orice perete sau piesa (mai mare decat colturile planului apropiat).")]
+        [SerializeField] private float cameraClearance = 0.15f;
         [SerializeField] private LayerMask leanCollisionMask;
 
         private const float YawPerCount = 0.022f;      // grade pe count la sensibilitate 1
@@ -124,6 +128,9 @@ namespace ChokeHold.Gameplay
         public float Pitch => pitch;
         public float Lean => leanRoll > 0f ? currentLeanAngle / leanRoll : 0f;
 
+        /// <summary>Lean tinut din cod (teste automate): -1 stanga, 1 dreapta, 0 doar tastele.</summary>
+        public float ForceLean { get; set; }
+
         public bool IsSprinting =>
             !InputLocked &&
             !SprintSuppressed &&
@@ -172,6 +179,13 @@ namespace ChokeHold.Gameplay
             groundMask |= PropLayers.BlockMask;
             ceilingMask |= PropLayers.BlockMask;
             leanCollisionMask |= PropLayers.BlockMask;
+
+            // Planul apropiat al camerei: la 0,3 m, colturile lui treceau de capsula (0,4 m) cand te uitai pe langa
+            // un perete sau te aplecai spre el, si vedeai prin harta. La 5 cm nu ies niciodata din capsula / lean.
+            foreach (Camera view in GetComponentsInChildren<Camera>(true))
+            {
+                view.nearClipPlane = Mathf.Min(view.nearClipPlane, cameraNearClip);
+            }
 
             if (cameraPivot == null || groundCheck == null)
             {
@@ -597,12 +611,12 @@ namespace ChokeHold.Gameplay
             float targetLeanAngle = 0f;
             float requestedLeanOffset = 0f;
 
-            if (!InputLocked && Keyboard.current.qKey.isPressed)
+            if (!InputLocked && (Keyboard.current.qKey.isPressed || ForceLean < 0f))
             {
                 targetLeanAngle = leanRoll;
                 requestedLeanOffset = -leanShift;
             }
-            else if (!InputLocked && Keyboard.current.eKey.isPressed)
+            else if (!InputLocked && (Keyboard.current.eKey.isPressed || ForceLean > 0f))
             {
                 targetLeanAngle = -leanRoll;
                 requestedLeanOffset = leanShift;
@@ -617,6 +631,17 @@ namespace ChokeHold.Gameplay
             float blend = 1f - Mathf.Exp(-leanSpeed * dt);
             currentLeanAngle = Mathf.Lerp(currentLeanAngle, targetLeanAngle, blend);
             currentLeanOffset = Mathf.Lerp(currentLeanOffset, allowedLeanOffset, blend);
+
+            // Peretele e o limita ferma, nu o tinta: daca te apropii de el cu lean-ul deja facut (sau revii din lean
+            // spre o parte unde a aparut ceva), camera se opreste imediat la limita, nu intra cateva cadre in perete
+            if (Mathf.Abs(currentLeanOffset) > 0.001f)
+            {
+                float limit = GetAllowedLeanOffset(Mathf.Sign(currentLeanOffset) * leanShift);
+                if (Mathf.Abs(currentLeanOffset) > Mathf.Abs(limit))
+                {
+                    currentLeanOffset = limit;
+                }
+            }
 
             Vector3 cameraPosition = cameraPivot.localPosition;
             cameraPosition.x = currentLeanOffset;
@@ -634,8 +659,11 @@ namespace ChokeHold.Gameplay
             Vector3 direction = frame.right * Mathf.Sign(requestedOffset);
             Vector3 origin = frame.TransformPoint(new Vector3(0f, cameraPivot.localPosition.y, 0f));
 
-            if (Physics.SphereCast(origin, leanCollisionRadius, direction, out RaycastHit hit, Mathf.Abs(requestedOffset),
-                    leanCollisionMask, QueryTriggerInteraction.Ignore))
+            // raza: cel putin cat colturile planului apropiat, ca sa nu se vada prin perete; si piesele de pe pereti
+            // (forma lor, PropShape) conteaza
+            float radius = Mathf.Max(leanCollisionRadius, cameraClearance);
+            if (Physics.SphereCast(origin, radius, direction, out RaycastHit hit, Mathf.Abs(requestedOffset),
+                    leanCollisionMask | PropLayers.ShapeMask, QueryTriggerInteraction.Ignore))
             {
                 return Mathf.Max(0f, hit.distance - 0.02f) * Mathf.Sign(requestedOffset);
             }

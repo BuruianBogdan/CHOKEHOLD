@@ -256,7 +256,7 @@ namespace ChokeHold.EditorTools
                 }
                 else if (n.StartsWith("LowCover_") && IsOutdoors(b))
                 {
-                    done = SwapTiled(t, kit, b, "Sandbag_Wall", 2f);
+                    done = SwapTiled(t, kit, b, "Sandbag_Wall", 2f, overlap: 0.3f);
                 }
                 else if (n.StartsWith("Crate_") && kit.GetComponentsInChildren<MeshFilter>().Any(f => f.sharedMesh != null && f.sharedMesh.name == "K17_Console"))
                 {
@@ -297,7 +297,7 @@ namespace ChokeHold.EditorTools
         }
 
         /// <summary>Piese in sir pe latura lunga a cutiei (saci de nisip, pupitre).</summary>
-        private static bool SwapTiled(Transform box, Transform kit, Bounds b, string prefabName, float nominal, bool faceOpenSide = false)
+        private static bool SwapTiled(Transform box, Transform kit, Bounds b, string prefabName, float nominal, bool faceOpenSide = false, float overlap = 0f)
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{PropPrefabBuilder.PrefabFolder}/{prefabName}.prefab");
             if (prefab == null)
@@ -325,11 +325,15 @@ namespace ChokeHold.EditorTools
             }
 
             Vector3 native = prefab.GetComponent<BoxCollider>().size;
+            // modulele vecine se suprapun (overlap), ca marginile rotunjite (saci, beton) sa nu lase fante prin care
+            // se vede si se trage; capetele raman in cutie
+            float width = tiles > 1 ? tile + overlap : tile;
             for (int i = 0; i < tiles; i++)
             {
-                Vector3 center = b.center + axis * (-length / 2f + tile * (i + 0.5f));
+                float t = tiles > 1 ? i / (float)(tiles - 1) : 0.5f;
+                Vector3 center = b.center + axis * Mathf.Lerp(-length / 2f + width / 2f, length / 2f - width / 2f, t);
                 GameObject piece = PlaceVisual(prefab, holder, new Vector3(center.x, b.min.y, center.z), yaw);
-                piece.transform.localScale = new Vector3(tile / native.x, b.size.y / native.y, depth / native.z);
+                piece.transform.localScale = new Vector3(width / native.x, b.size.y / native.y, depth / native.z);
             }
             return true;
         }

@@ -44,12 +44,12 @@ namespace ChokeHold.EditorTools
                 else if (n.StartsWith("HighCover_"))
                 {
                     done = IsOutdoors(b)
-                        ? SwapTiled(t, kit, b, "Barrier_Hesco", 1f)
-                        : SwapTiled(t, kit, b, "Barrier_Concrete_High", 0.9f);
+                        ? SwapTiled(t, kit, b, "Barrier_Hesco", 1f, overlap: 0.25f)
+                        : SwapTiled(t, kit, b, "Barrier_Concrete_High", 0.9f, overlap: 0.2f);
                 }
                 else if (n.StartsWith("LowCover_") && !IsOutdoors(b))
                 {
-                    done = SwapTiled(t, kit, b, "Barrier_Concrete", 2f);
+                    done = SwapTiled(t, kit, b, "Barrier_Concrete", 2f, overlap: 0.3f);
                 }
                 else if (n.StartsWith("BigCrate_"))
                 {
