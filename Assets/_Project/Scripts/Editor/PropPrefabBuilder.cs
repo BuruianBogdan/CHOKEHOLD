@@ -36,9 +36,16 @@ namespace ChokeHold.EditorTools
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
-                Build(path, Path.GetFileNameWithoutExtension(path));
+                string name = Path.GetFileNameWithoutExtension(path);
+                if (GrenadePrefabBuilder.IsGrenade(name))
+                {
+                    continue;   // grenadele au prefab-uri proprii, in Resources/Grenades
+                }
+                Build(path, name);
                 built++;
             }
+
+            GrenadePrefabBuilder.BuildAll();
 
             AssetDatabase.SaveAssets();
             Debug.Log($"Prop prefabs: {built}");
@@ -72,11 +79,14 @@ namespace ChokeHold.EditorTools
 
             LODGroup group = instance.GetComponent<LODGroup>();
             if (group == null) group = instance.AddComponent<LODGroup>();
+            // Pragurile = inaltimea piesei pe ecran. LOD1 sub 15%, LOD2 sub 4%: o bariera de 1 m trece pe LOD2
+            // abia pe la 20 m, unde abaterea lui (max 2% din diagonala) nu se mai vede. La praguri mai mari
+            // piesele aratau "deformate" de la cativa metri.
             group.SetLODs(new[]
             {
-                new LOD(0.30f, levels[0] ?? new Renderer[0]),
-                new LOD(0.10f, levels[1] ?? new Renderer[0]),
-                new LOD(0.012f, levels[2] ?? new Renderer[0]),
+                new LOD(0.15f, levels[0] ?? new Renderer[0]),
+                new LOD(0.04f, levels[1] ?? new Renderer[0]),
+                new LOD(0.006f, levels[2] ?? new Renderer[0]),
             });
             group.RecalculateBounds();
 

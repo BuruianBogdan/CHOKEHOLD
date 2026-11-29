@@ -4,7 +4,7 @@ Recuzita generata in Tripo (Tools/Tripo/Source/Props/<Nume>.zip) -> piese de har
 Doi pasi:
   cache  - importa FBX-ul HD (sute de mii / milioane de triunghiuri), il reduce la o copie de lucru, copiaza
            texturile si randeaza piesa din patru parti (Docs/Props/Survey/<Nume>.png), ca sa-i aleg fata.
-           Copia de lucru: Temp/PropCache/<Nume>.blend (nu intra in repo).
+           Copia de lucru: Library/K17PropCache/<Nume>.blend (nu intra in repo).
   build  - din copia de lucru: rotire (fata piesei spre +Z in Unity, vezi "front"), scara reala dupa
            dimensiunile din PROPS, originea jos la mijloc, LOD0/1/2, texturi, FBX in
            Assets/_Project/Art/Props/<Nume>/<Nume>.fbx si randare Docs/Props/<Nume>.png.
@@ -35,7 +35,8 @@ from mathutils import Matrix, Vector  # noqa: E402
 from k17_common import REPO, apply_modifier, export_fbx, link, reset_scene, triangle_count  # noqa: E402
 
 SOURCE = os.path.join(REPO, "Tools", "Tripo", "Source", "Props")
-CACHE = os.path.join(REPO, "Temp", "PropCache")
+# in Library (ignorat de git, iar Unity nu-l goleste ca pe Temp la fiecare pornire)
+CACHE = os.path.join(REPO, "Library", "K17PropCache")
 PROPS_OUT = os.path.join(REPO, "Assets", "_Project", "Art", "Props")
 DOCS = os.path.join(REPO, "Docs", "Props")
 
@@ -74,6 +75,33 @@ PROPS = {
     "Fusion_Station":         {"size": (1.8, 1.0, 1.5),  "fit": "width",  "front": "-Y", "lod0": 25000},
     "Escrow_Locker":          {"size": (1.2, 0.6, 2.0),  "fit": "height", "front": "-Y", "lod0": 15000, "squash": (1.2, 0.6, 2.0)},
     "Supply_Crate_Smuggling": {"size": (1.1, 0.77, 0.76), "fit": "width", "front": "-Y", "lod0": 12000},
+    "Alarm_Beacon":           {"size": (0.25, 0.32, 0.45), "fit": "height", "front": "-Y", "lod0": 8000},
+    "Door_Control_Panel":     {"size": (0.26, 0.11, 0.45), "fit": "height", "front": "-Y", "lod0": 8000},
+    "Tactical_Screen":        {"size": (1.1, 0.4, 1.25),  "fit": "width",  "front": "-Y", "lod0": 15000},
+    "Reinforced_Lock":        {"size": (0.5, 0.25, 0.6),  "fit": "width",  "front": "+X", "lod0": 10000},
+    "Emergency_Scanner":      {"size": (0.5, 0.5, 1.1),   "fit": "height", "front": "+X", "lod0": 15000},
+    "Breach_Charge":          {"size": (0.4, 0.08, 0.25), "fit": "width",  "front": "-Y", "lod0": 8000, "squash": (0.4, 0.1, 0.22)},
+    "Signal_Scrambler":       {"size": (0.15, 0.1, 0.2),  "fit": "height", "front": "+X", "lod0": 6000},
+    "Wood_Wall_Breakable":    {"size": (2.0, 0.15, 2.6),  "fit": "height", "front": "+X", "lod0": 12000, "squash": (2.0, 0.15, 2.6)},
+    "Crate_Wood_Large":       {"size": (1.2, 1.2, 1.2),   "fit": "width",  "front": "+X", "lod0": 10000},
+    "Crate_Stack_Military":   {"size": (1.8, 1.2, 1.6),   "fit": "width",  "front": "+X", "lod0": 15000},
+    "Container_Shipping":     {"size": (6.0, 2.4, 2.6),   "fit": "width",  "front": "-Y", "lod0": 15000, "squash": (6.0, 2.4, 2.6)},
+    "Barrier_Concrete_High":  {"size": (2.0, 0.6, 1.8),   "fit": "height", "front": "+X", "lod0": 8000},
+    "Barrier_Hesco":          {"size": (1.0, 1.0, 1.2),   "fit": "height", "front": "-Y", "lod0": 10000, "squash": (1.0, 1.0, 1.2)},
+    "Door_Rollup":            {"size": (3.0, 0.3, 3.0),   "fit": "width",  "front": "+X", "lod0": 10000, "squash": (3.0, 0.5, 3.0)},
+    "Floodlight_Tower":       {"size": (1.5, 1.5, 6.0),   "fit": "height", "front": "+X", "lod0": 15000},
+    "Door_Security":          {"size": (1.2, 0.2, 2.3),   "fit": "height", "front": "+X", "lod0": 10000, "squash": (1.2, 0.2, 2.3)},
+    "Truck_Military":         {"size": (7.5, 2.5, 3.2),   "fit": "width",  "front": "-Y", "lod0": 25000, "squash": (7.5, 2.5, 3.2)},
+    "Antenna_Rooftop":        {"size": (1.5, 1.5, 3.0),   "fit": "height", "front": "-Y", "lod0": 15000},
+    "Pipe_Run_Wall":          {"size": (3.0, 0.4, 1.0),   "fit": "width",  "front": "+X", "lod0": 12000, "squash": (3.0, 0.4, 1.0)},
+    "Reactor_Coolant_Pump":   {"size": (1.6, 1.2, 1.8),   "fit": "width",  "front": "+X", "lod0": 20000},
+    "Fuel_Drum_Pallet":       {"size": (1.2, 1.2, 1.0),   "fit": "width",  "front": "-Y", "lod0": 15000},
+    # grenadele: arhivele in Source/Weapons; in joc le foloseste GrenadeFx din Resources/Grenades (GrenadePrefabBuilder)
+    "Grenade_Frag":           {"size": (0.06, 0.06, 0.10), "fit": "height", "front": "-Y", "lod0": 4000, "source": "Weapons"},
+    "Grenade_Smoke":          {"size": (0.06, 0.06, 0.15), "fit": "height", "front": "-Y", "lod0": 4000, "source": "Weapons"},
+    "Grenade_Flash":          {"size": (0.05, 0.05, 0.13), "fit": "height", "front": "-Y", "lod0": 4000, "source": "Weapons"},
+    "Molotov":                {"size": (0.08, 0.08, 0.28), "fit": "height", "front": "-Y", "lod0": 4000, "source": "Weapons"},
+    "Grenade_Needle":         {"size": (0.07, 0.07, 0.11), "fit": "height", "front": "-Y", "lod0": 4000, "source": "Weapons"},
 }
 
 LOD_RATIOS = (1.0, 0.35, 0.1)
@@ -104,7 +132,10 @@ def classify_textures(texture_dir):
 
 
 def import_source(name, work):
-    with zipfile.ZipFile(os.path.join(SOURCE, f"{name}.zip")) as archive:
+    source = SOURCE
+    if PROPS.get(name, {}).get("source") == "Weapons":
+        source = os.path.join(os.path.dirname(SOURCE), "Weapons")
+    with zipfile.ZipFile(os.path.join(source, f"{name}.zip")) as archive:
         archive.extractall(work)
     fbx = [os.path.join(r, f) for r, _, fs in os.walk(work) for f in fs if f.lower().endswith(".fbx")][0]
     before = set(bpy.data.objects)
@@ -165,7 +196,9 @@ def cache(name):
     with open(os.path.join(out, "info.json"), "w") as f:
         json.dump(info, f, indent=1)
 
-    survey(name, body)
+    # vederile pentru alegerea fetei se fac o singura data (sunt in repo)
+    if not os.path.exists(os.path.join(DOCS, "Survey", f"{name}.png")):
+        survey(name, body)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(CACHE, f"{name}.blend"), compress=True)
     shutil.rmtree(work, ignore_errors=True)
     print(f"PROP_CACHE {name}: {source_tris} -> {info['cache_triangles']} triunghiuri, dims {['%.2f' % d for d in dims]}")
@@ -250,9 +283,36 @@ def write_textures(name):
     image.save()
 
 
+MAX_PLANAR_ANGLE = 10.0
+
+# abaterea maxima admisa a fiecarui LOD fata de forma de lucru, ca procent din diagonala piesei
+# (LOD0 se vede de aproape, LOD2 doar de foarte departe)
+LOD_TOLERANCE = (0.006, 0.012, 0.02)
+
+
+def deviation(source, lod, samples=4000):
+    """Cat de departe iese LOD-ul din forma piesei: percentila 99 a distantelor, in ambele sensuri
+    (varfuri din sursa care lipsesc din LOD si varfuri din LOD care ies in afara, "tepii")."""
+    from mathutils.bvhtree import BVHTree
+    src_tree = BVHTree.FromPolygons([v.co for v in source.data.vertices], [p.vertices for p in source.data.polygons])
+    lod_tree = BVHTree.FromPolygons([v.co for v in lod.data.vertices], [p.vertices for p in lod.data.polygons])
+    rng = np.random.default_rng(17)
+
+    def one_way(mesh, tree):
+        count = len(mesh.vertices)
+        pick = rng.choice(count, size=min(samples, count), replace=False)
+        out = []
+        for i in pick:
+            hit = tree.find_nearest(mesh.vertices[int(i)].co)
+            out.append(hit[3] if hit[0] is not None else 0.0)
+        return float(np.percentile(out, 99))
+
+    return max(one_way(source.data, lod_tree), one_way(lod.data, src_tree))
+
+
 def reduce_to(obj, budget):
-    """Reducere pana la buget, fara sa se treaca peste granitele de textura (altfel texturile se intind).
-    Cand colapsarea se blocheaza (modele din multe bucati), se unesc fetele aproape plane si se reincearca."""
+    """Reducere pana la buget. Daca colapsarea se blocheaza, se unesc fetele aproape plane, dar doar pana la
+    MAX_PLANAR_ANGLE: un unghi mai mare rupe forma. Forma finala o verifica build() (vezi deviation)."""
     angle = 2.0
     for _ in range(8):
         current = triangle_count(obj)
@@ -263,6 +323,8 @@ def reduce_to(obj, budget):
         decimate.use_collapse_triangulate = True
         apply_modifier(obj, decimate)
         if triangle_count(obj) > current * 0.97:
+            if angle > MAX_PLANAR_ANGLE:
+                break
             # colapsarea s-a blocat: se unesc fetele aproape plane, apoi se reincearca
             planar = obj.modifiers.new("Planar", "DECIMATE")
             planar.decimate_type = "DISSOLVE"
@@ -309,23 +371,37 @@ def build(name):
     body.name = f"{name}_Source"
     objects = [root]
     tris = []
+    errors = []
+    diagonal = float(np.linalg.norm(np.array(final)))
+    source_tris = triangle_count(body)
+    budget = spec["lod0"]
     for level, ratio in enumerate(LOD_RATIOS):
-        lod = body.copy()
-        lod.data = body.data.copy()
+        # bugetul nivelului, dar nu mai jos decat cel care pastreaza forma: modelele complicate (stivuitor,
+        # raft) se rup cand sunt reduse prea mult si arata "deformate" de la distanta
+        budget = min(budget, max(int(spec["lod0"] * ratio), 1))
+        tolerance = LOD_TOLERANCE[level] * diagonal
+        while True:
+            lod = body.copy()
+            lod.data = body.data.copy()
+            link(lod)
+            reduce_to(lod, budget)
+            error = deviation(body, lod)
+            if error <= tolerance or budget >= source_tris * 0.8:
+                break
+            bpy.data.objects.remove(lod)
+            budget = int(budget * 1.35)
         lod.name = f"{name}_LOD{level}"
-        link(lod)
         lod.parent = root
-        budget = int(spec["lod0"] * ratio)
-        reduce_to(lod, budget)
         tris.append(triangle_count(lod))
+        errors.append(round(error / diagonal * 100, 2))
         objects.append(lod)
     bpy.data.objects.remove(body)
 
     write_textures(name)
     export_fbx(os.path.join(PROPS_OUT, name, f"{name}.fbx"), objects, with_armature=False)
     render(name, [o for o in objects if o.name.endswith("LOD0")])
-    print(f"PROP {name}: {final[0]:.2f} x {final[1]:.2f} x {final[2]:.2f} m, LOD {tris}")
-    return {"size": final, "lods": tris}
+    print(f"PROP {name}: {final[0]:.2f} x {final[1]:.2f} x {final[2]:.2f} m, LOD {tris}, abatere % {errors}")
+    return {"size": final, "lods": tris, "error_percent": errors}
 
 
 def render(name, meshes):

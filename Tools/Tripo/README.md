@@ -75,6 +75,29 @@ Piesele din runda 2 (`Round2_Prompts.md`) sunt importate, dar nu intră în dres
 | `Fusion_Station` | Resource Fusion | 1,80 × 0,99 × 1,52 |
 | `Escrow_Locker` | Weapon Escrow | 1,20 × 0,60 × 2,00 |
 | `Supply_Crate_Smuggling` | Supply Smuggling | 1,10 × 0,77 × 0,76 |
+| `Alarm_Beacon` | Pressure State, girofarul de perete | 0,25 × 0,32 × 0,45 |
+| `Door_Control_Panel` | comanda ușilor din Control Room | 0,26 × 0,11 × 0,45 |
+| `Tactical_Screen` | dispozitivul Tactical Screen | 1,10 × 0,40 × 1,25 |
+| `Reinforced_Lock` | dispozitivul Reinforced Lock, se prinde pe ușă | 0,50 × 0,11 × 0,30 |
+| `Emergency_Scanner` | dispozitivul Emergency Scanner | 0,76 × 0,78 × 1,10 |
+| `Breach_Charge` | încărcătura de spart uși și pereți de lemn | 0,40 × 0,10 × 0,22 |
+| `Signal_Scrambler` | utilitarul aruncat | 0,10 × 0,09 × 0,20 |
+| `Wood_Wall_Breakable` | peretele de lemn care se sparge (întreg) | 2,00 × 0,15 × 2,60 |
+| `Crate_Wood_Large` | ladă mare de lemn | 1,20 × 0,81 × 0,59 |
+| `Crate_Stack_Military` | stivă de lăzi militare | 1,80 × 1,15 × 1,61 |
+| `Container_Shipping` | container de 20 de picioare | 6,00 × 2,40 × 2,60 |
+| `Barrier_Concrete_High` | T-wall de beton, cover înalt | 0,85 × 0,88 × 1,80 |
+| `Barrier_Hesco` | barieră Hesco din curte | 1,00 × 1,00 × 1,20 |
+| `Door_Security` | ușa grea cu toc | 1,20 × 0,20 × 2,30 |
+| `Door_Rollup` | ușa rulantă de hangar | 3,00 × 0,50 × 3,00 |
+| `Truck_Military` | camion militar parcat | 7,50 × 2,50 × 3,20 |
+| `Floodlight_Tower` | turn mobil de proiectoare | 1,99 × 1,96 × 6,00 |
+| `Antenna_Rooftop` | antenă de acoperiș | 1,55 × 1,47 × 3,00 |
+| `Pipe_Run_Wall` | țevi de perete, buclă închisă | 3,00 × 0,40 × 1,00 |
+| `Reactor_Coolant_Pump` | pompa de răcire din zona reactorului | 1,60 × 1,14 × 1,54 |
+| `Fuel_Drum_Pallet` | palet cu butoaie de combustibil | 1,20 × 1,05 × 0,91 |
+
+Grenadele (`Grenade_Frag`, `Grenade_Smoke`, `Grenade_Flash`, `Molotov`, `Grenade_Needle`) și `Grapple_Launcher` așteaptă în `Inbox/Weapons`, pentru importul FP și TP.
 
 ## Arme
 
