@@ -29,12 +29,11 @@ namespace ChokeHold.EditorTools
 
             AssetDatabase.SaveAssets();
 
-            FpsController player = Object.FindFirstObjectByType<FpsController>();
-            if (player != null)
+            // jucatorul e prefab-ul de retea (sau inca in scena, inainte de Setup Multiplayer)
+            if (NetworkSetup.EditPlayer(WirePlayer))
             {
-                WirePlayer(player);
-                EditorSceneManager.MarkSceneDirty(player.gameObject.scene);
-                EditorSceneManager.SaveScene(player.gameObject.scene);
+                EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+                EditorSceneManager.SaveOpenScenes();
             }
         }
 

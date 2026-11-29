@@ -90,7 +90,8 @@ namespace ChokeHold.Gameplay
             }
 
             Vector3 velocity;
-            if (controller != null && controller.enabled)
+            // jucatorul din retea nu se misca prin CharacterController: viteza vine din deplasarea transform-ului
+            if (controller != null && controller.enabled && (fps == null || !fps.IsRemote))
             {
                 velocity = controller.velocity;
             }
@@ -152,6 +153,15 @@ namespace ChokeHold.Gameplay
         private void OnFired()
         {
             animator.SetTrigger("Fire");
+        }
+
+        /// <summary>Focul unui jucator din retea (copia nu are arma activa, deci nici evenimentul Fired).</summary>
+        public void PlayFire()
+        {
+            if (animator != null && animator.runtimeAnimatorController != null)
+            {
+                animator.SetTrigger("Fire");
+            }
         }
 
         private void OnReloadStarted()

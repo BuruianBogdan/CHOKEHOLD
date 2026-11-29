@@ -1056,17 +1056,25 @@ namespace ChokeHold.EditorTools
 
             if (player == null)
             {
-                Debug.LogWarning(
-                    "Nu exista niciun Player (FpsController) in scena. " +
-                    "Harta e generata, dar nu ai cu cine sa o joci."
-                );
+                // Jucatorul e prefab-ul de retea (spawn-at la conectare): doar referintele, modelul si arma
+                if (!NetworkSetup.EditPlayer(PreparePlayer))
+                {
+                    Debug.LogWarning(
+                        "Nu exista niciun Player (FpsController) in scena si nici prefab-ul de retea. " +
+                        "Harta e generata, dar nu ai cu cine sa o joci."
+                    );
+                }
                 return;
             }
 
             Undo.RecordObject(player.transform, "Move Player To Spawn");
             player.transform.position = PlayerStart;
             player.transform.rotation = Quaternion.identity;
+            PreparePlayer(player);
+        }
 
+        private static void PreparePlayer(FpsController player)
+        {
             // Fara TeamMember, RoundManager nu stie de jucator (respawn, echipa, bomba).
             if (player.GetComponent<TeamMember>() == null)
             {

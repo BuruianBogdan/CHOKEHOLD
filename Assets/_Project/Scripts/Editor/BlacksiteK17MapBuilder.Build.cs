@@ -130,6 +130,9 @@ namespace ChokeHold.EditorTools
 
             MovePlayerToSpawn();
 
+            // Retea: jucatorul devine prefab-ul spawn-at la conectare, NetworkManager si starea rundei
+            NetworkSetup.EnsureScene();
+
             // Occlusion culling (datele vechi nu mai corespund geometriei noi, deci se recalculeaza mereu)
             BakeOcclusionCulling();
 

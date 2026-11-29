@@ -29,12 +29,60 @@ namespace ChokeHold.Gameplay
         public event Action<Health, float> Damaged;
         public event Action<Health> Died;
 
+        /// <summary>
+        /// In retea tot damage-ul trece pe la server: pe client cererea pleaca la server (si nu se aplica local),
+        /// pe server se aplica si se trimite viata noua tuturor. Fara retea (sau pentru obiecte necunoscute
+        /// retelei) Route intoarce false si damage-ul se aplica direct.
+        /// </summary>
+        public interface IDamageRouter
+        {
+            bool Route(Health target, float damage);
+        }
+
+        public static IDamageRouter Router { get; set; }
+
         private void Awake()
         {
             currentHealth = maximumHealth;
         }
 
         public void TakeDamage(float damage)
+        {
+            if (isDead || Invulnerable || damage <= 0f)
+            {
+                return;
+            }
+
+            if (Router != null && Router.Route(this, damage))
+            {
+                return;
+            }
+
+            ApplyDamage(damage);
+        }
+
+        /// <summary>Viata stabilita de server (clientii o primesc dupa fiecare lovitura).</summary>
+        public void SetFromServer(float value, float damage)
+        {
+            if (isDead)
+            {
+                return;
+            }
+
+            currentHealth = Mathf.Clamp(value, 0f, maximumHealth);
+            if (damage > 0f)
+            {
+                Damaged?.Invoke(this, damage);
+            }
+
+            if (currentHealth <= 0f)
+            {
+                Die();
+            }
+        }
+
+        /// <summary>Damage aplicat aici, fara retea (serverul il foloseste dupa ce a validat cererea).</summary>
+        public void ApplyDamage(float damage)
         {
             if (isDead || Invulnerable || damage <= 0f)
             {

@@ -132,13 +132,43 @@ namespace ChokeHold.Gameplay
         public bool IsGrounded => isGrounded;
         public bool InputLocked => inputLocks.Count > 0;
         public bool IsClimbing { get; private set; }
-        public float Pitch => pitch;
-        public float Lean => leanRoll > 0f ? currentLeanAngle / leanRoll : 0f;
+        public float Pitch => remote ? remotePitch : pitch;
+        public float Lean => remote ? remoteLean : leanRoll > 0f ? currentLeanAngle / leanRoll : 0f;
+
+        // ------------------------------------------------------------------
+        // Jucator din retea (altcineva): nu citeste tastele, doar arata ce trimite proprietarul
+        // ------------------------------------------------------------------
+        private bool remote;
+        private float remotePitch;
+        private float remoteLean;
+        private bool remoteSprint;
+
+        /// <summary>Copia unui jucator controlat de alt calculator: componenta e oprita, starea vine din retea.</summary>
+        public bool IsRemote
+        {
+            get => remote;
+            set
+            {
+                remote = value;
+                enabled = !value;
+            }
+        }
+
+        /// <summary>Starea trimisa de proprietar (pentru animatiile de la persoana a treia).</summary>
+        public void SetRemoteState(float lookPitch, float lean, bool crouch, bool grounded, bool sprint, bool climbing)
+        {
+            remotePitch = lookPitch;
+            remoteLean = lean;
+            isCrouching = crouch;
+            isGrounded = grounded;
+            remoteSprint = sprint;
+            IsClimbing = climbing;
+        }
 
         /// <summary>Lean tinut din cod (teste automate): -1 stanga, 1 dreapta, 0 doar tastele.</summary>
         public float ForceLean { get; set; }
 
-        public bool IsSprinting =>
+        public bool IsSprinting => remote ? remoteSprint :
             !InputLocked &&
             !SprintSuppressed &&
             (simulated ? simulatedSprint : Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed) &&

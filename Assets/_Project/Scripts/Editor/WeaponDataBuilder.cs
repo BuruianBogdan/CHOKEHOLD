@@ -116,14 +116,11 @@ namespace ChokeHold.EditorTools
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
 
-            FpsController player = Object.FindAnyObjectByType<FpsController>();
-            if (player != null)
-            {
-                WirePlayer(player);
-                AssignTargetWeapons();
-                EditorSceneManager.MarkSceneDirty(player.gameObject.scene);
-                EditorSceneManager.SaveScene(player.gameObject.scene);
-            }
+            // jucatorul e prefab-ul de retea (sau inca in scena, inainte de Setup Multiplayer)
+            NetworkSetup.EditPlayer(WirePlayer);
+            AssignTargetWeapons();
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            EditorSceneManager.SaveOpenScenes();
 
             Debug.Log($"WeaponCatalog: {all.Count} arme, de cumparat: {all.FindAll(w => w.buyable).Count}");
         }

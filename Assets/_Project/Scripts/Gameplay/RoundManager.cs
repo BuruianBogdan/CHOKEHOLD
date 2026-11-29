@@ -70,7 +70,37 @@ namespace ChokeHold.Gameplay
         public float LiveElapsed => Phase == RoundPhase.Live ? roundTime - PhaseTimeRemaining : 0f;
         public Team LastWinner { get; private set; }
         public RoundEndReason LastEndReason { get; private set; }
-        public TeamMember LocalPlayer { get; private set; }
+        /// <summary>Jucatorul de pe acest calculator (in retea apare dupa conectare, deci se cauta din nou cand lipseste).</summary>
+        public TeamMember LocalPlayer
+        {
+            get
+            {
+                if (localPlayer == null || !localPlayer.IsLocalPlayer)
+                {
+                    localPlayer = null;
+                    foreach (TeamMember member in TeamMember.All)
+                    {
+                        if (member.IsLocalPlayer)
+                        {
+                            localPlayer = member;
+                            break;
+                        }
+                    }
+                }
+                return localPlayer;
+            }
+        }
+
+        private TeamMember localPlayer;
+
+        /// <summary>Echipa primului jucator (in retea: a host-ului).</summary>
+        public Team PlayerTeam => playerTeam;
+
+        /// <summary>
+        /// Client in retea (nu server): runda o conduce serverul, aici doar se urmeaza starea primita
+        /// (faza, timp, scor). Se seteaza inainte de Start.
+        /// </summary>
+        public static bool IsFollower { get; set; }
         public float JammerTime => jammerTime;
         public SignalJammerController Jammer => jammer;
         public DefenderPrepController Prep => prep;
@@ -110,14 +140,14 @@ namespace ChokeHold.Gameplay
 
         private void Start()
         {
-            foreach (TeamMember member in TeamMember.All)
+            if (IsFollower)
             {
-                if (member.IsLocalPlayer)
-                {
-                    LocalPlayer = member;
-                    member.SetTeam(playerTeam);
-                    break;
-                }
+                return;
+            }
+
+            if (LocalPlayer != null)
+            {
+                LocalPlayer.SetTeam(playerTeam);
             }
 
             StartRound();
@@ -125,6 +155,13 @@ namespace ChokeHold.Gameplay
 
         private void Update()
         {
+            if (IsFollower)
+            {
+                // intre doua stari primite de la server timpul curge local, ca ceasul sa nu sara
+                PhaseTimeRemaining = Mathf.Max(0f, PhaseTimeRemaining - Time.deltaTime);
+                return;
+            }
+
             if (Phase == RoundPhase.MatchEnd)
             {
                 if (Keyboard.current != null &&
@@ -184,7 +221,7 @@ namespace ChokeHold.Gameplay
         // ------------------------------------------------------------------
         public void NotifyJammerActivated()
         {
-            if (Phase != RoundPhase.Live)
+            if (IsFollower || Phase != RoundPhase.Live)
             {
                 return;
             }
@@ -194,7 +231,7 @@ namespace ChokeHold.Gameplay
 
         public void NotifyJammerDisabled()
         {
-            if (Phase != RoundPhase.JammerActive)
+            if (IsFollower || Phase != RoundPhase.JammerActive)
             {
                 return;
             }
@@ -226,12 +263,75 @@ namespace ChokeHold.Gameplay
                 prep.ResetForRound();
             }
 
-            // Pregatirea lunga are rost doar cand un jucator apara. Cu multiplayer va fi mereu prepTime.
-            bool playerDefends =
-                LocalPlayer != null &&
-                LocalPlayer.Team == Team.Defenders;
+            // Pregatirea lunga are rost doar cand un om apara (local sau din retea).
+            bool humanDefends = false;
+            foreach (TeamMember member in TeamMember.All)
+            {
+                humanDefends |= member.IsHuman && member.Team == Team.Defenders;
+            }
 
-            SetPhase(RoundPhase.PreRound, playerDefends ? prepTime : preRoundTime);
+            SetPhase(RoundPhase.PreRound, humanDefends ? prepTime : preRoundTime);
+        }
+
+        /// <summary>
+        /// Clientul primeste starea rundei de la server. Schimbarile de faza fac local ce face serverul pe harta
+        /// si pe jucatorul local (pereti refacuti, inghetarea atacatorilor, mesajele de final de runda).
+        /// </summary>
+        public void ApplyServerState(RoundPhase phase, float remaining, int round, int attackers, int defenders,
+            Team lastWinner, RoundEndReason lastReason)
+        {
+            bool newRound = round != RoundNumber;
+            RoundPhase previous = Phase;
+            RoundNumber = round;
+            AttackerScore = attackers;
+            DefenderScore = defenders;
+
+            if (newRound)
+            {
+                // ca RespawnEveryone de pe server: copiile celorlalti jucatori invie (isi trimit singuri pozitia),
+                // tintele revin la locul lor; jucatorul local e mutat de server (mesaj separat)
+                foreach (TeamMember member in new List<TeamMember>(TeamMember.All))
+                {
+                    if (member.IsLocalPlayer)
+                    {
+                        continue;
+                    }
+                    if (member.IsHuman)
+                    {
+                        member.ReviveInPlace();
+                    }
+                    else
+                    {
+                        member.RespawnAtStart();
+                    }
+                }
+
+                Destructible.ResetAll();
+                BarricadePoint.ResetAll();
+                if (jammer != null)
+                {
+                    jammer.ResetForRound();
+                }
+                if (prep != null)
+                {
+                    prep.ResetForRound();
+                }
+            }
+
+            if (phase == previous && !newRound)
+            {
+                PhaseTimeRemaining = remaining;
+                return;
+            }
+
+            LastWinner = lastWinner;
+            LastEndReason = lastReason;
+            SetFreeze(phase == RoundPhase.PreRound);
+            SetPhase(phase, remaining);
+            if (phase == RoundPhase.RoundEnd)
+            {
+                RoundEnded?.Invoke(lastWinner, lastReason);
+            }
         }
 
         private void RestartMatch()
@@ -285,7 +385,7 @@ namespace ChokeHold.Gameplay
 
         private void OnMemberDied(TeamMember _)
         {
-            if (Phase != RoundPhase.Live && Phase != RoundPhase.JammerActive)
+            if (IsFollower || (Phase != RoundPhase.Live && Phase != RoundPhase.JammerActive))
             {
                 return;
             }

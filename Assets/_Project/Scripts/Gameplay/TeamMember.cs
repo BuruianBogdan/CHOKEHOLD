@@ -37,8 +37,21 @@ namespace ChokeHold.Gameplay
         public Health Health => health;
         public FpsController FpsController => fpsController;
         public bool IsAlive => health != null && !health.IsDead;
-        public bool IsLocalPlayer => fpsController != null;
+        /// <summary>Jucatorul care se joaca pe acest calculator (nu copia unui jucator din retea, nu o tinta).</summary>
+        public bool IsLocalPlayer => fpsController != null && !fpsController.IsRemote;
+
+        /// <summary>Un om (local sau din retea), nu o tinta de antrenament.</summary>
+        public bool IsHuman => fpsController != null;
         public bool RespawnsAtSpawnPoint => respawnAtSpawnPoint;
+
+        /// <summary>
+        /// Pe server, pentru copia unui jucator din retea: trimite respawn-ul proprietarului (el isi muta singur
+        /// pozitia). Intoarce true daca s-a ocupat de mutare.
+        /// </summary>
+        public Func<Vector3, Quaternion, bool> RemoteRespawn { get; set; }
+
+        /// <summary>Dupa ce jucatorul a fost mutat la respawn (reteaua trimite saltul fara interpolare).</summary>
+        public event Action Respawned;
 
         private void Awake()
         {
@@ -49,14 +62,17 @@ namespace ChokeHold.Gameplay
             weapon = GetComponentInChildren<HitscanWeapon>(true);
             characterController = GetComponent<CharacterController>();
 
-            if (!IsLocalPlayer)
-            {
-                renderers = GetComponentsInChildren<Renderer>(true);
-                colliders = GetComponentsInChildren<Collider>(true);
-            }
+            RefreshRole();
 
             startPosition = transform.position;
             startRotation = transform.rotation;
+        }
+
+        /// <summary>Dupa ce reteaua a stabilit cine controleaza jucatorul (sau dupa ce s-a schimbat modelul).</summary>
+        public void RefreshRole()
+        {
+            renderers = IsLocalPlayer ? null : GetComponentsInChildren<Renderer>(true);
+            colliders = IsLocalPlayer ? null : GetComponentsInChildren<Collider>(true);
         }
 
         private void OnEnable()
@@ -80,6 +96,14 @@ namespace ChokeHold.Gameplay
         {
             bool wasDead = health.IsDead;
 
+            // Copia unui jucator din retea: proprietarul se muta singur si isi reface inventarul.
+            if (RemoteRespawn != null && RemoteRespawn(position, rotation))
+            {
+                health.ResetHealth();
+                SetAliveState(true);
+                return;
+            }
+
             // CharacterController suprascrie pozitia daca e activ in timpul teleportarii.
             if (characterController != null)
             {
@@ -99,6 +123,7 @@ namespace ChokeHold.Gameplay
 
             health.ResetHealth();
             SetAliveState(true);
+            Respawned?.Invoke();
 
             // Jucatorul are inventar (arme pastrate intre runde, ca in CS); altfel doar incarcatorul se umple.
             PlayerLoadout loadout = GetComponent<PlayerLoadout>();
@@ -110,6 +135,16 @@ namespace ChokeHold.Gameplay
             {
                 weapon.RefillAmmo();
             }
+        }
+
+        /// <summary>
+        /// Pe client, la runda noua: copia unui jucator din retea revine la viata pe loc (pozitia o trimite
+        /// proprietarul lui).
+        /// </summary>
+        public void ReviveInPlace()
+        {
+            health.ResetHealth();
+            SetAliveState(true);
         }
 
         public void RespawnAtStart()

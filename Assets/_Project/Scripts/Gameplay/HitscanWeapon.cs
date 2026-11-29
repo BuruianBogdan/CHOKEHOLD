@@ -467,7 +467,12 @@ namespace ChokeHold.Gameplay
             if (FirstHit(ray, hitMask & ~(1 << 2) & ~PropLayers.BlockMask, range, out RaycastHit hit))
             {
                 SpawnImpactEffect(hit);
+                ShotTraced?.Invoke(ray.origin, hit.point, hit.normal, true);
                 ApplyDamage(hit, damage, false);
+            }
+            else
+            {
+                ShotTraced?.Invoke(ray.origin, ray.origin + ray.direction * range, Vector3.up, false);
             }
 
             // Lunetistele cu inchizator ies din luneta dupa foc si revin dupa armare (ca in CS).
@@ -536,6 +541,9 @@ namespace ChokeHold.Gameplay
             // Zona de lovire (cap x4, membre x0,75); cutitul nu tine cont de zona.
             HitZone zone = hit.collider.GetComponent<HitZone>();
             float total = melee ? amount : amount * (zone != null ? zone.Multiplier : 1f);
+            // in retea damage-ul il aplica serverul (vine inapoi peste cateva milisecunde): kill-ul se numara
+            // de pe acum daca lovitura e mortala, ca recompensa si mesajele sa nu astepte raspunsul
+            bool lethal = !targetHealth.Invulnerable && targetHealth.CurrentHealth - total <= 0f;
             targetHealth.TakeDamage(total);
 
             Ragdoll ragdoll = targetHealth.GetComponentInChildren<Ragdoll>();
@@ -549,9 +557,32 @@ namespace ChokeHold.Gameplay
                 hitMarker.Show();
             }
 
-            if (targetHealth.IsDead)
+            if (targetHealth.IsDead || lethal)
             {
                 TargetKilled?.Invoke(targetHealth, data);
+            }
+        }
+
+        /// <summary>Glontul tras de acest jucator: de unde, unde a ajuns, normala suprafetei, daca a lovit ceva.</summary>
+        public event System.Action<Vector3, Vector3, Vector3, bool> ShotTraced;
+
+        /// <summary>
+        /// Focul unui jucator din retea vazut aici: sunetul armei lui (3D, din pozitia lui) si impactul.
+        /// Copia nu are arma FP activa, deci nu trage singura.
+        /// </summary>
+        public void PlayRemoteShot(WeaponData weaponData, Vector3 origin, Vector3 point, Vector3 normal, bool hitSomething)
+        {
+            AudioClip clip = weaponData != null && weaponData.shootSound != null ? weaponData.shootSound : shootSound;
+            if (clip != null && (weaponData == null || weaponData.kind != WeaponKind.Knife))
+            {
+                AudioSource.PlayClipAtPoint(clip, origin, weaponData != null && weaponData.suppressed ? 0.35f : 1f);
+            }
+
+            if (hitSomething && impactEffectPrefab != null)
+            {
+                ParticleSystem impactEffect = Instantiate(impactEffectPrefab, point + normal * 0.01f, Quaternion.LookRotation(normal));
+                impactEffect.Play();
+                Destroy(impactEffect.gameObject, impactEffect.main.duration + impactEffect.main.startLifetime.constantMax);
             }
         }
 
@@ -784,7 +815,16 @@ namespace ChokeHold.Gameplay
         {
             if (crosshairUI == null)
             {
-                return;
+                // jucatorul e prefab (spawn-at de retea): crucea si hit marker-ul sunt in scena, nu in prefab
+                crosshairUI = FindAnyObjectByType<CrosshairUI>(FindObjectsInactive.Include);
+                if (hitMarker == null)
+                {
+                    hitMarker = FindAnyObjectByType<HitMarkerUI>(FindObjectsInactive.Include);
+                }
+                if (crosshairUI == null)
+                {
+                    return;
+                }
             }
 
             // Lunetistele n-au cruce fara luneta (ca in CS); cu luneta se vede reticulul lunetei.
