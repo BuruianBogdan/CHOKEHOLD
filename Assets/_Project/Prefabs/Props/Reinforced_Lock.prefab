@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 2262236310492121598}
   - component: {fileID: 7739116665399236457}
   - component: {fileID: 3720024449757008244}
-  m_Layer: 0
+  - component: {fileID: 4409318400569695757}
+  m_Layer: 11
   m_Name: Reinforced_Lock_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &4409318400569695757
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1479258983259407356}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1271183782581082221, guid: ad2a5f71bc251424bb9927a3ae25a14b, type: 3}
 --- !u!1 &2925251849814720622
 GameObject:
   m_ObjectHideFlags: 0
@@ -99,7 +122,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6231745801972477626}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Reinforced_Lock.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +158,7 @@ GameObject:
   - component: {fileID: 6032336676850590413}
   - component: {fileID: 6460269628414013665}
   - component: {fileID: 2904993659120625818}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Reinforced_Lock_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 720929649312346871}
   - component: {fileID: 7710195871396276712}
   - component: {fileID: 8020622191360517879}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Reinforced_Lock_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -315,7 +338,7 @@ GameObject:
   - component: {fileID: 7030858915863232394}
   - component: {fileID: 3983297498046195914}
   - component: {fileID: 2440853429854898909}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Reinforced_Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}

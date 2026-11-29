@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 5735271213925537342}
   - component: {fileID: 7944815620213912078}
   - component: {fileID: 6990439133311713954}
-  m_Layer: 0
+  - component: {fileID: 1221367509506720392}
+  m_Layer: 11
   m_Name: Locker_Row_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &1221367509506720392
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3874209231830565908}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8875236186339522829, guid: 00a0c208dfd97e24e9da901d69d5719b, type: 3}
 --- !u!1 &3933810308968985660
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +124,7 @@ GameObject:
   - component: {fileID: 5052296930824260345}
   - component: {fileID: 6778525787163990752}
   - component: {fileID: 2335082532005634951}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Locker_Row_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191,7 +214,7 @@ GameObject:
   - component: {fileID: 273612974128231192}
   - component: {fileID: 8467284299748863213}
   - component: {fileID: 7054551578908861279}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Locker_Row_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -279,7 +302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7867726449914010873}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Locker_Row.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -315,7 +338,7 @@ GameObject:
   - component: {fileID: 22549211226179633}
   - component: {fileID: 595221791691562145}
   - component: {fileID: 6983807371352846433}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Locker_Row
   m_TagString: Untagged
   m_Icon: {fileID: 0}

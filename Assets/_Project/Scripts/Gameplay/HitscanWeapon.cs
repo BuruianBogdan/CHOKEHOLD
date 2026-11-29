@@ -464,7 +464,7 @@ namespace ChokeHold.Gameplay
 
             // Stratul "Ignore Raycast" tine barierele invizibile pentru jucatori (marginea acoperisurilor):
             // gloantele trec prin ele.
-            if (FirstHit(ray, hitMask & ~(1 << 2), range, out RaycastHit hit))
+            if (FirstHit(ray, hitMask & ~(1 << 2) & ~PropLayers.BlockMask, range, out RaycastHit hit))
             {
                 SpawnImpactEffect(hit);
                 ApplyDamage(hit, damage, false);
@@ -502,7 +502,7 @@ namespace ChokeHold.Gameplay
             yield return new WaitForSeconds(delay);
 
             Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-            if (!FirstHit(ray, hitMask & ~(1 << 2), data.meleeRange, out RaycastHit hit, 0.18f))
+            if (!FirstHit(ray, hitMask & ~(1 << 2) & ~PropLayers.BlockMask, data.meleeRange, out RaycastHit hit, 0.18f))
             {
                 yield break;
             }

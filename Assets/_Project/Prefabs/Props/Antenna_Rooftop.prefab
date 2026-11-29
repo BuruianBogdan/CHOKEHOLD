@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 646139116814774863}
   - component: {fileID: 8368642184410140172}
   - component: {fileID: 8844590873165832539}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Antenna_Rooftop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92,7 +92,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2304433652004403311}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Antenna_Rooftop.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128,7 +128,8 @@ GameObject:
   - component: {fileID: 5761103094284635884}
   - component: {fileID: 7650134071882410982}
   - component: {fileID: 3272998635013764997}
-  m_Layer: 0
+  - component: {fileID: 6629244641835035433}
+  m_Layer: 11
   m_Name: Antenna_Rooftop_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -207,6 +208,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6629244641835035433
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4145930321495000457}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5671011975012829368, guid: c26ba33d586158a44bf425df2749b904, type: 3}
 --- !u!1 &7035504066858061989
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,7 +241,7 @@ GameObject:
   - component: {fileID: 2121783688595157617}
   - component: {fileID: 1204783824738261771}
   - component: {fileID: 7885488645854898370}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Antenna_Rooftop_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 7121837875198622501}
   - component: {fileID: 5800859584529125385}
   - component: {fileID: 220688993636262892}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Antenna_Rooftop_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8191228568507096557}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Hesco.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 3650301506549806499}
   - component: {fileID: 5760033311512671531}
   - component: {fileID: 1348599248603841607}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Hesco_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 7135391776923968124}
   - component: {fileID: 3077979714132230104}
   - component: {fileID: 3272022545587196152}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Hesco_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +225,7 @@ GameObject:
   - component: {fileID: 5249044146865637176}
   - component: {fileID: 8679053881879935614}
   - component: {fileID: 1545120280617019364}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Barrier_Hesco
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +308,8 @@ GameObject:
   - component: {fileID: 9186959383362171237}
   - component: {fileID: 4918279694242317202}
   - component: {fileID: 7761748249970648482}
-  m_Layer: 0
+  - component: {fileID: 3034484854996131778}
+  m_Layer: 11
   m_Name: Barrier_Hesco_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387,3 +388,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3034484854996131778
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4980518130637235934}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6381467436957317436, guid: 2f2d5f40fa64b3243800f1fea2afa174, type: 3}

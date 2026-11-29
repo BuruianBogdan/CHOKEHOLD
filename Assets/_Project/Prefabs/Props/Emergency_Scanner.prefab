@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7277870011717110011}
   - component: {fileID: 6740509297187336489}
   - component: {fileID: 6698189192272363233}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Emergency_Scanner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 7202701773699925654}
   - component: {fileID: 4622904449997660288}
   - component: {fileID: 7929126988170838237}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Emergency_Scanner_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +184,8 @@ GameObject:
   - component: {fileID: 5216638044476796240}
   - component: {fileID: 4139164189855503525}
   - component: {fileID: 7069266130843978857}
-  m_Layer: 0
+  - component: {fileID: 7888239559573879212}
+  m_Layer: 11
   m_Name: Emergency_Scanner_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -263,6 +264,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7888239559573879212
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4243301589979914604}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2279794866825936456, guid: 5c9083ddfb4fbfc409d1afe456c403ad, type: 3}
 --- !u!1 &6087420874952066270
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,7 +297,7 @@ GameObject:
   - component: {fileID: 4310441132808766664}
   - component: {fileID: 6979602044217543141}
   - component: {fileID: 5932284578839331106}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Emergency_Scanner_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -362,7 +385,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4204367470235287148}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Emergency_Scanner.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}

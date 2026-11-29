@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3111314264591458234}
   - component: {fileID: 921547513951040495}
   - component: {fileID: 1371048689645651409}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Workbench_Lab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92,7 +92,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5053126486789389404}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Workbench_Lab.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 8686768799446405314}
   - component: {fileID: 8595910728808906675}
   - component: {fileID: 6005534126145441488}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Workbench_Lab_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,8 @@ GameObject:
   - component: {fileID: 2529198023913338899}
   - component: {fileID: 5786095418059746076}
   - component: {fileID: 189224358186031914}
-  m_Layer: 0
+  - component: {fileID: 3820752485845194885}
+  m_Layer: 11
   m_Name: Workbench_Lab_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,6 +298,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3820752485845194885
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7447913135262046341}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1639722252391382662, guid: 320e176117f5dc24f9e968258f94093e, type: 3}
 --- !u!1 &8508698517102798498
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 2365546013154989002}
   - component: {fileID: 321203031504583022}
   - component: {fileID: 1230459435208906301}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Workbench_Lab_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

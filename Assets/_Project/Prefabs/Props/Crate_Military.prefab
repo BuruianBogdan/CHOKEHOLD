@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6177363676202401833}
   - component: {fileID: 3459055710025876140}
   - component: {fileID: 6981054201544743090}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Crate_Military
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,8 @@ GameObject:
   - component: {fileID: 6962964557374630036}
   - component: {fileID: 7583901142297853657}
   - component: {fileID: 3839281159582839915}
-  m_Layer: 0
+  - component: {fileID: 4260941244373167324}
+  m_Layer: 11
   m_Name: Crate_Military_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -173,6 +174,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &4260941244373167324
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 858056224566356231}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8894399813161236401, guid: 87ab1d4c38c72664bbc9558363635d28, type: 3}
 --- !u!1 &1742167171795480068
 GameObject:
   m_ObjectHideFlags: 0
@@ -182,7 +205,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2001068119185306648}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Crate_Military.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +241,7 @@ GameObject:
   - component: {fileID: 8640964207573665296}
   - component: {fileID: 8559772302770588426}
   - component: {fileID: 7596673944165432847}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Crate_Military_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 2548398509443615862}
   - component: {fileID: 5982176681157504978}
   - component: {fileID: 7944370710707164307}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Crate_Military_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 5858329539727833735}
   - component: {fileID: 3945999623426487598}
   - component: {fileID: 1760448794162937041}
-  m_Layer: 0
+  - component: {fileID: 672298025909259734}
+  m_Layer: 11
   m_Name: House_Terminal_Field_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &672298025909259734
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943634195344875622}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5430574237135443431, guid: 4d525c897b3b4ae44b187b7f298d7d05, type: 3}
 --- !u!1 &2875715070106039618
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +124,7 @@ GameObject:
   - component: {fileID: 2777010060864304869}
   - component: {fileID: 303880742982303309}
   - component: {fileID: 1348234631029215085}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: House_Terminal_Field
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +205,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6619333303704334240}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Field.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +241,7 @@ GameObject:
   - component: {fileID: 964630018245258055}
   - component: {fileID: 990659536919470312}
   - component: {fileID: 750151497436275990}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Field_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 9128423039787612499}
   - component: {fileID: 5676488927782779117}
   - component: {fileID: 3794378101237822368}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Field_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

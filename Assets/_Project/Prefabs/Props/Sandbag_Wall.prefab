@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7318627723950698865}
   - component: {fileID: 6207900220276478187}
   - component: {fileID: 7259113177692953254}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Sandbag_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 1034975181199868753}
   - component: {fileID: 2969667582307340973}
   - component: {fileID: 5267779595339641560}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sandbag_Wall_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +184,7 @@ GameObject:
   - component: {fileID: 6740550094613171141}
   - component: {fileID: 7485163263924204217}
   - component: {fileID: 2088237383710044783}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sandbag_Wall_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -274,7 +274,8 @@ GameObject:
   - component: {fileID: 801121072377956119}
   - component: {fileID: 5239612740554041367}
   - component: {fileID: 1984758902128765037}
-  m_Layer: 0
+  - component: {fileID: 5625425730043904989}
+  m_Layer: 11
   m_Name: Sandbag_Wall_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -353,6 +354,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5625425730043904989
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6191898420074480548}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8716734094818769221, guid: 8b8906cfcf1ca5e4a9495a7f68c57037, type: 3}
 --- !u!1 &7303653774429302625
 GameObject:
   m_ObjectHideFlags: 0
@@ -362,7 +385,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6565750958163730842}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sandbag_Wall.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}

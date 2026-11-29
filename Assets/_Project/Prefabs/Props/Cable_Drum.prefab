@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6593217201575652644}
   - component: {fileID: 7245962743331924383}
   - component: {fileID: 5321402304872099681}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cable_Drum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,8 @@ GameObject:
   - component: {fileID: 4259458967222185190}
   - component: {fileID: 9198941285706275212}
   - component: {fileID: 2480026635681877474}
-  m_Layer: 0
+  - component: {fileID: 2715833555206341062}
+  m_Layer: 11
   m_Name: Cable_Drum_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -173,6 +174,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &2715833555206341062
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5469654096691384975}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5101931209746796506, guid: 82ba20275741d6f48a240d002138ee8c, type: 3}
 --- !u!1 &6512629331659822173
 GameObject:
   m_ObjectHideFlags: 0
@@ -182,7 +205,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2980788077346419483}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cable_Drum.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +241,7 @@ GameObject:
   - component: {fileID: 8610349059842336137}
   - component: {fileID: 3439161050025126460}
   - component: {fileID: 8049072952953934950}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cable_Drum_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 7200255537835687438}
   - component: {fileID: 9032707734921716885}
   - component: {fileID: 6597962301165646579}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cable_Drum_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6743502143886762514}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Generator_Diesel.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,8 @@ GameObject:
   - component: {fileID: 1809313658024871784}
   - component: {fileID: 7995053740889297216}
   - component: {fileID: 5749148206744761283}
-  m_Layer: 0
+  - component: {fileID: 8763697036916336135}
+  m_Layer: 11
   m_Name: Generator_Diesel_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,6 +125,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8763697036916336135
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233379912279648555}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3783913149313556881, guid: cc940fc10f0c0bc409ec82630808640b, type: 3}
 --- !u!1 &3920775247282228607
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,7 +158,7 @@ GameObject:
   - component: {fileID: 5333031164400463667}
   - component: {fileID: 6853305190268991339}
   - component: {fileID: 4923333366109870802}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Generator_Diesel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +241,7 @@ GameObject:
   - component: {fileID: 6584109678822326813}
   - component: {fileID: 838945503920165939}
   - component: {fileID: 850050081943846149}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Generator_Diesel_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 8265192056563336212}
   - component: {fileID: 4249984696233218070}
   - component: {fileID: 4282719022020985631}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Generator_Diesel_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

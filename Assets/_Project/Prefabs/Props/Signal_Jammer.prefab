@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1913669337411829877}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Signal_Jammer.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,8 @@ GameObject:
   - component: {fileID: 5375311049405068800}
   - component: {fileID: 5840582917628815357}
   - component: {fileID: 821995379759223402}
-  m_Layer: 0
+  - component: {fileID: 8388429906757231739}
+  m_Layer: 11
   m_Name: Signal_Jammer_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,6 +125,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8388429906757231739
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2571944795917395538}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3055862983985640554, guid: 42689f9473f98ea44a52aca295425421, type: 3}
 --- !u!1 &4511585602012183860
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,7 +158,7 @@ GameObject:
   - component: {fileID: 8255908309015980050}
   - component: {fileID: 6137944243139134984}
   - component: {fileID: 3641090151257929993}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Signal_Jammer_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 9174823244181165155}
   - component: {fileID: 1366190202325684168}
   - component: {fileID: 5378491216220758328}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Signal_Jammer_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -315,7 +338,7 @@ GameObject:
   - component: {fileID: 302145656827618853}
   - component: {fileID: 2496842330110924451}
   - component: {fileID: 6749581540732289848}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Signal_Jammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}

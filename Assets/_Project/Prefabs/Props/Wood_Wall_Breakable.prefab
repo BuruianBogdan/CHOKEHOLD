@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8291170672583224618}
   - component: {fileID: 2207762820514316331}
   - component: {fileID: 8885171614617470524}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wood_Wall_Breakable_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 3338983518553362300}
   - component: {fileID: 6060218947059455070}
   - component: {fileID: 4451565679639077261}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wood_Wall_Breakable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +184,8 @@ GameObject:
   - component: {fileID: 4824628617019629046}
   - component: {fileID: 8058913291953939234}
   - component: {fileID: 879800122688396753}
-  m_Layer: 0
+  - component: {fileID: 5728487837161220847}
+  m_Layer: 11
   m_Name: Wood_Wall_Breakable_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -263,6 +264,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5728487837161220847
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7685937112935463120}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8796337356926921758, guid: d4e1c3c814f77be4cb358dafe827a508, type: 3}
 --- !u!1 &8098303516510142098
 GameObject:
   m_ObjectHideFlags: 0
@@ -272,7 +295,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4952545597088305576}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wood_Wall_Breakable.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 4420955511678859087}
   - component: {fileID: 8799523688362358221}
   - component: {fileID: 6580320306374454366}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wood_Wall_Breakable_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

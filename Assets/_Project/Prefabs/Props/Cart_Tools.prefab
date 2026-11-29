@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1678704560085768419}
   - component: {fileID: 2179287431548503768}
   - component: {fileID: 3226875786999154068}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cart_Tools_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,8 @@ GameObject:
   - component: {fileID: 9119122583329543052}
   - component: {fileID: 2188985085204919079}
   - component: {fileID: 4996524445460649559}
-  m_Layer: 0
+  - component: {fileID: 3854850018754462307}
+  m_Layer: 11
   m_Name: Cart_Tools_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180,6 +181,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3854850018754462307
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667875701341774567}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4568733731618087669, guid: 91e374dbfaac53240a066cc0110f5db5, type: 3}
 --- !u!1 &3708282186258900738
 GameObject:
   m_ObjectHideFlags: 0
@@ -191,7 +214,7 @@ GameObject:
   - component: {fileID: 4193225582969008908}
   - component: {fileID: 8627775956601998215}
   - component: {fileID: 8559475805263100643}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cart_Tools_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -279,7 +302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 760061554819687880}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cart_Tools.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -315,7 +338,7 @@ GameObject:
   - component: {fileID: 133326036092131116}
   - component: {fileID: 6712995643478244481}
   - component: {fileID: 5227646041662428714}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cart_Tools
   m_TagString: Untagged
   m_Icon: {fileID: 0}

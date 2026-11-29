@@ -15,7 +15,7 @@ namespace ChokeHold.Gameplay.Grenades
         public const int NeedleDamageCap = 5;
 
         /// <summary>Tot in afara de hitbox-uri, mainile FP si grenadele (Ignore Raycast).</summary>
-        public static int WorldMask => ~LayerMask.GetMask("Hitbox", "FirstPerson", "Ignore Raycast", "UI");
+        public static int WorldMask => ~LayerMask.GetMask("Hitbox", "FirstPerson", "Ignore Raycast", "UI", PropLayers.BlockName);
 
         public static void Detonate(GrenadeType type, Vector3 position, Vector3 normal, TeamMember owner)
         {

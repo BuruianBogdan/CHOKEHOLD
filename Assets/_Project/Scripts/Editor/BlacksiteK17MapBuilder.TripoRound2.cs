@@ -125,6 +125,8 @@ namespace ChokeHold.EditorTools
             float length = alongX ? b.size.x : b.size.z;
             float depth = alongX ? b.size.z : b.size.x;
             piece.transform.localScale = new Vector3(length / native.x, b.size.y / native.y, Mathf.Max(depth, 0.08f) / native.z);
+            // gloantele lovesc canatul usii (coliziunea lui), nu modelul
+            foreach (MeshCollider shape in piece.GetComponentsInChildren<MeshCollider>(true)) Object.DestroyImmediate(shape);
             // usa se misca: fara static batching (altfel modelul ar ramane pe loc cand canatul se roteste)
             foreach (Transform c in piece.GetComponentsInChildren<Transform>(true))
             {
@@ -168,6 +170,8 @@ namespace ChokeHold.EditorTools
                 float length = alongX ? b.size.x : b.size.z;
                 float depth = alongX ? b.size.z : b.size.x;
                 piece.transform.localScale = new Vector3(length / native.x, b.size.y / native.y, depth / native.z);
+                // gloantele trebuie sa loveasca cubul (are viata peretelui), nu modelul
+                foreach (MeshCollider shape in piece.GetComponentsInChildren<MeshCollider>(true)) Object.DestroyImmediate(shape);
                 // se sparge si se reface: fara static batching
                 foreach (Transform c in piece.GetComponentsInChildren<Transform>(true))
                 {
@@ -211,6 +215,71 @@ namespace ChokeHold.EditorTools
                 count++;
             }
             return count;
+        }
+
+        // ------------------------------------------------------------------
+        // Coliziunea dupa forma (PropLayers)
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Cutiile de gameplay cu model (copilul "Kit" sau modelul Tripo din "TripoKit"): cutia ramane doar pentru mers
+        /// (PropBlock), iar gloantele si grenadele lovesc forma modelului (PropShape). Peretii care se sparg, usile si
+        /// baricadele raman cu cutia lor pentru tot (viata, deschidere). Se poate rula de mai multe ori.
+        /// </summary>
+        private static int ApplyShapeCollision(GameObject root)
+        {
+            int count = 0;
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true).ToList())
+            {
+                BoxCollider box = t.GetComponent<BoxCollider>();
+                Transform kit = t.Find("Kit");
+                Transform tripo = t.Find(TripoKitName);
+                if (box == null || box.isTrigger || (kit == null && tripo == null) ||
+                    t.GetComponentInParent<Destructible>() != null || t.GetComponentInParent<SimpleDoor>() != null ||
+                    t.GetComponentInParent<BarricadePoint>() != null)
+                {
+                    continue;
+                }
+
+                if (tripo != null)
+                {
+                    // modelul Tripo are deja forma (mesh collider pe LOD1); daca nu, o luam din desenul lui
+                    if (tripo.GetComponentsInChildren<MeshCollider>(true).Length == 0)
+                    {
+                        AddShapes(tripo);
+                    }
+                }
+                else
+                {
+                    AddShapes(kit);
+                }
+
+                t.gameObject.layer = PropLayers.Block;
+                count++;
+            }
+            return count;
+        }
+
+        /// <summary>Mesh collider pe fiecare piesa desenata din grup (forma pentru gloante), o singura data.</summary>
+        private static void AddShapes(Transform visuals)
+        {
+            foreach (MeshFilter filter in visuals.GetComponentsInChildren<MeshFilter>(true))
+            {
+                Renderer r = filter.GetComponent<Renderer>();
+                if (filter.sharedMesh == null || r == null || filter.GetComponent<MeshCollider>() != null)
+                {
+                    continue;
+                }
+                // din modelele cu LOD-uri, doar LOD1 (destul de exact, de cateva ori mai ieftin)
+                if (filter.name.Contains("_LOD") && !filter.name.EndsWith("_LOD1"))
+                {
+                    continue;
+                }
+
+                MeshCollider shape = filter.gameObject.AddComponent<MeshCollider>();
+                shape.sharedMesh = filter.sharedMesh;
+                filter.gameObject.layer = PropLayers.Shape;
+            }
         }
 
         // ------------------------------------------------------------------

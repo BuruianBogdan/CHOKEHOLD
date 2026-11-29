@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5821976551096084365}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light_Floodlight.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 5065448605655731457}
   - component: {fileID: 2590308271618514794}
   - component: {fileID: 201654955640326848}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light_Floodlight_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,8 @@ GameObject:
   - component: {fileID: 2240132286268187936}
   - component: {fileID: 5353262004070272033}
   - component: {fileID: 2732036296930286129}
-  m_Layer: 0
+  - component: {fileID: 5944075688563656741}
+  m_Layer: 11
   m_Name: Light_Floodlight_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,6 +215,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5944075688563656741
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7748072196854904034}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7557082510632820996, guid: 68374faabd598be4294fdfef5d7a4993, type: 3}
 --- !u!1 &8034185749150546390
 GameObject:
   m_ObjectHideFlags: 0
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 4313528144843059719}
   - component: {fileID: 8405646312367692930}
   - component: {fileID: 7127749816850078177}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Light_Floodlight_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -315,7 +338,7 @@ GameObject:
   - component: {fileID: 1736971648558172783}
   - component: {fileID: 3465491170338100466}
   - component: {fileID: 801645261009852519}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Light_Floodlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}

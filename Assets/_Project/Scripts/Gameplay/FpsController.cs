@@ -168,6 +168,11 @@ namespace ChokeHold.Gameplay
         {
             controller = GetComponent<CharacterController>();
 
+            // pe recuzita stai pe cutia ei (PropBlock): conteaza ca podea, tavan si perete la lean
+            groundMask |= PropLayers.BlockMask;
+            ceilingMask |= PropLayers.BlockMask;
+            leanCollisionMask |= PropLayers.BlockMask;
+
             if (cameraPivot == null || groundCheck == null)
             {
                 Debug.LogError("CameraPivot sau GroundCheck nu este asignat în FpsController.", this);

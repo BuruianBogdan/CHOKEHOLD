@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5628271713234920961}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Escrow_Locker.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 3943975013080792681}
   - component: {fileID: 3107737565441203324}
   - component: {fileID: 4833032709424615065}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Escrow_Locker_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 9121019987626567198}
   - component: {fileID: 9019765800751996100}
   - component: {fileID: 2574056710105643087}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Escrow_Locker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,7 @@ GameObject:
   - component: {fileID: 314473789654928794}
   - component: {fileID: 3524742761384239485}
   - component: {fileID: 3836656292276478194}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Escrow_Locker_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +308,8 @@ GameObject:
   - component: {fileID: 522413125510833245}
   - component: {fileID: 2200569314868914001}
   - component: {fileID: 322608938716945920}
-  m_Layer: 0
+  - component: {fileID: 4662153077529332643}
+  m_Layer: 11
   m_Name: Escrow_Locker_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387,3 +388,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &4662153077529332643
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7014201303766434738}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3023944969844892818, guid: 4e9afee4779bf3048b001acf3c451b03, type: 3}

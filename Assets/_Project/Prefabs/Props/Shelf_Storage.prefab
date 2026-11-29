@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3109515144948698947}
   - component: {fileID: 1550593217476828048}
   - component: {fileID: 5503342194963293454}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shelf_Storage_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4424781981265855009}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shelf_Storage.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 909686595180802604}
   - component: {fileID: 561515836123356258}
   - component: {fileID: 8743467090699021098}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shelf_Storage_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +225,7 @@ GameObject:
   - component: {fileID: 8663439984133365754}
   - component: {fileID: 885711432159653150}
   - component: {fileID: 8805007389022026658}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Shelf_Storage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +308,8 @@ GameObject:
   - component: {fileID: 8064821145638388796}
   - component: {fileID: 8534593753711661980}
   - component: {fileID: 1126866785244790450}
-  m_Layer: 0
+  - component: {fileID: 6845195261771939906}
+  m_Layer: 11
   m_Name: Shelf_Storage_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387,3 +388,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6845195261771939906
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3711497193004561523}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4891959628736768769, guid: 0f94e1a0aa139e14caa0fea4e58ffc8f, type: 3}

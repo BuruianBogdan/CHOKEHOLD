@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 624438539887271327}
   - component: {fileID: 2804276292327536545}
   - component: {fileID: 8923440686066381638}
-  m_Layer: 0
+  - component: {fileID: 5915501943751092055}
+  m_Layer: 11
   m_Name: Pipe_Run_Wall_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5915501943751092055
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500551687065341564}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4655896537569338014, guid: 881bc1d7736c5ea439bf9df07daf6b1f, type: 3}
 --- !u!1 &5893559280837060958
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +124,7 @@ GameObject:
   - component: {fileID: 5187868255032913721}
   - component: {fileID: 184157416093449767}
   - component: {fileID: 492450627699655736}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pipe_Run_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +205,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8782677952820943120}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pipe_Run_Wall.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +241,7 @@ GameObject:
   - component: {fileID: 7955385756921492855}
   - component: {fileID: 1186140989837984371}
   - component: {fileID: 8632184420249556029}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pipe_Run_Wall_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 5195815949332311637}
   - component: {fileID: 8106339789505965859}
   - component: {fileID: 5723072735018553258}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pipe_Run_Wall_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

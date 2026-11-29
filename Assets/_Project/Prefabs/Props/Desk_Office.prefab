@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1073005425003431812}
   - component: {fileID: 193876213118995538}
   - component: {fileID: 5995609052342541039}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Desk_Office
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 8901650966126102678}
   - component: {fileID: 2792382585867833214}
   - component: {fileID: 8699292339851566835}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Desk_Office_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1669259224413208387}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Desk_Office.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,7 @@ GameObject:
   - component: {fileID: 2439515877918330587}
   - component: {fileID: 1118260823596299999}
   - component: {fileID: 2498185299890773331}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Desk_Office_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +308,8 @@ GameObject:
   - component: {fileID: 6476722245551461371}
   - component: {fileID: 1133186774823124510}
   - component: {fileID: 9165853042234432017}
-  m_Layer: 0
+  - component: {fileID: 3487754525714555813}
+  m_Layer: 11
   m_Name: Desk_Office_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387,3 +388,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3487754525714555813
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9140184628328457204}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3233257491670826764, guid: 3f849bd4e1f8b5e40a7b3be6444839a4, type: 3}

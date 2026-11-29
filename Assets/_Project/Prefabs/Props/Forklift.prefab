@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5257397412133062728}
   - component: {fileID: 5389240035329584006}
   - component: {fileID: 4869619673068380408}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Forklift_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224296615502890751}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Forklift.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,8 @@ GameObject:
   - component: {fileID: 435851735669697921}
   - component: {fileID: 5863602072547004977}
   - component: {fileID: 5451494719036841216}
-  m_Layer: 0
+  - component: {fileID: 5404434389662375513}
+  m_Layer: 11
   m_Name: Forklift_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,6 +215,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5404434389662375513
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5604561824106355565}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3119744478503672585, guid: 06f7270e029c2a04c9cb06c9c9921366, type: 3}
 --- !u!1 &7201397042183368481
 GameObject:
   m_ObjectHideFlags: 0
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 9115018004627533190}
   - component: {fileID: 579243829270486902}
   - component: {fileID: 2061728398684443654}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Forklift_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -315,7 +338,7 @@ GameObject:
   - component: {fileID: 59567095150724671}
   - component: {fileID: 8165330581615809741}
   - component: {fileID: 7703426768708288904}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Forklift
   m_TagString: Untagged
   m_Icon: {fileID: 0}

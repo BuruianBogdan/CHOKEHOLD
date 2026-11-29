@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 6708339239011972257}
   - component: {fileID: 3558927440326656295}
   - component: {fileID: 4466379123364988228}
-  m_Layer: 0
+  - component: {fileID: 7218944317048376346}
+  m_Layer: 11
   m_Name: Ventilation_Unit_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7218944317048376346
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079788455201072392}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6861301905531192356, guid: 71052dcdd24c16f42a1e23d076c3e36e, type: 3}
 --- !u!1 &4027696944053352549
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +124,7 @@ GameObject:
   - component: {fileID: 1009029587024650673}
   - component: {fileID: 3136250270055275716}
   - component: {fileID: 76014412165962765}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ventilation_Unit_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +212,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4165166636356046220}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ventilation_Unit.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 1984462809413183353}
   - component: {fileID: 1700454275579072726}
   - component: {fileID: 3908126501453331913}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ventilation_Unit_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -315,7 +338,7 @@ GameObject:
   - component: {fileID: 8894932111738024236}
   - component: {fileID: 3324634879021463727}
   - component: {fileID: 4133416413538638594}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ventilation_Unit
   m_TagString: Untagged
   m_Icon: {fileID: 0}

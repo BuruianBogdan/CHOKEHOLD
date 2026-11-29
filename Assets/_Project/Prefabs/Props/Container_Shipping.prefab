@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4187864347537404031}
   - component: {fileID: 6355927398402442640}
   - component: {fileID: 7486721119536371514}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Container_Shipping
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 2671807395088242175}
   - component: {fileID: 2402091624526185946}
   - component: {fileID: 690800862523165593}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Container_Shipping_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 237149553106016663}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Container_Shipping.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,8 @@ GameObject:
   - component: {fileID: 6239204469193942240}
   - component: {fileID: 7422212096027410991}
   - component: {fileID: 4717873510487527069}
-  m_Layer: 0
+  - component: {fileID: 1848492813078028531}
+  m_Layer: 11
   m_Name: Container_Shipping_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,6 +298,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &1848492813078028531
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8894034822616695534}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6079389382940885349, guid: d1d6d6639367b8943872ebb3fca8ec17, type: 3}
 --- !u!1 &9205673828648712575
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 4738611645504303596}
   - component: {fileID: 367762089258213622}
   - component: {fileID: 2482147284181995838}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Container_Shipping_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

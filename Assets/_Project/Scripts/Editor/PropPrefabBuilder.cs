@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using ChokeHold.Gameplay;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -90,17 +91,44 @@ namespace ChokeHold.EditorTools
             });
             group.RecalculateBounds();
 
-            // Collider: cutia LOD0 (simplu si previzibil pentru tragere si miscare)
+            // Mers: cutia LOD0 (PropBlock), simpla, fara goluri in care sa te blochezi
             Bounds bounds = levels[0] != null ? levels[0][0].bounds : new Bounds(Vector3.up * 0.5f, Vector3.one);
             BoxCollider box = instance.GetComponent<BoxCollider>();
             if (box == null) box = instance.AddComponent<BoxCollider>();
             box.center = bounds.center;
             box.size = bounds.size;
+            ApplyShapeLayers(instance, levels[1] != null ? levels[1][0] : levels[0]?[0]);
 
             string prefabPath = $"{PrefabFolder}/{name}.prefab";
             PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
             Debug.Log($"Prop prefab: {prefabPath} size={bounds.size}");
             Object.DestroyImmediate(instance);
+        }
+
+        /// <summary>
+        /// Cutia piesei pe PropBlock (doar mers) si forma ei reala, din mesh-ul dat (LOD1), pe PropShape (gloante,
+        /// grenade, linia de vedere). Restul copiilor, doar desen, pe Ground.
+        /// </summary>
+        public static void ApplyShapeLayers(GameObject root, Renderer shapeSource)
+        {
+            int ground = LayerMask.NameToLayer("Ground");
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+            {
+                t.gameObject.layer = ground;
+                foreach (MeshCollider old in t.GetComponents<MeshCollider>())
+                {
+                    Object.DestroyImmediate(old);
+                }
+            }
+            root.layer = PropLayers.Block;
+
+            MeshFilter filter = shapeSource != null ? shapeSource.GetComponent<MeshFilter>() : null;
+            if (filter != null && filter.sharedMesh != null)
+            {
+                MeshCollider shape = filter.gameObject.AddComponent<MeshCollider>();
+                shape.sharedMesh = filter.sharedMesh;
+                filter.gameObject.layer = PropLayers.Shape;
+            }
         }
     }
 }

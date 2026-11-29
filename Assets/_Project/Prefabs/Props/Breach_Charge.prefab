@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5471703822535498898}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Breach_Charge.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,8 @@ GameObject:
   - component: {fileID: 182091335708733300}
   - component: {fileID: 5224928099732368084}
   - component: {fileID: 3777077277166134771}
-  m_Layer: 0
+  - component: {fileID: 192485066489400418}
+  m_Layer: 11
   m_Name: Breach_Charge_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,6 +125,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &192485066489400418
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2752104833889938925}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8012055568998379535, guid: 37de3d9dce4d87a4e98163a1323870ef, type: 3}
 --- !u!1 &5698137674054672058
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,7 +158,7 @@ GameObject:
   - component: {fileID: 2682726326226852936}
   - component: {fileID: 1856957140361529442}
   - component: {fileID: 5241244067240166326}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Breach_Charge_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 5254873997604449614}
   - component: {fileID: 8325383906015465142}
   - component: {fileID: 2342817148890685067}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Breach_Charge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 7658939021286707489}
   - component: {fileID: 3579625824175592419}
   - component: {fileID: 1449837990352479555}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Breach_Charge_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

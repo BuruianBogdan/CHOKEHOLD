@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2702524148023239083}
   - component: {fileID: 1803184529948930002}
   - component: {fileID: 1396196558832986337}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cryo_Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 9148941158899698490}
   - component: {fileID: 8225948564844396241}
   - component: {fileID: 5086468708570018980}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cryo_Capsule_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +184,7 @@ GameObject:
   - component: {fileID: 1733218169960756755}
   - component: {fileID: 2966255460137915300}
   - component: {fileID: 8315909463464380424}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cryo_Capsule_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272,7 +272,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6856723504036743511}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cryo_Capsule.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +308,8 @@ GameObject:
   - component: {fileID: 7712646878938762024}
   - component: {fileID: 4339869148756346115}
   - component: {fileID: 7670199199979643173}
-  m_Layer: 0
+  - component: {fileID: 6054187124976917252}
+  m_Layer: 11
   m_Name: Cryo_Capsule_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387,3 +388,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6054187124976917252
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7379283786041395243}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6457096986909240967, guid: d1ea7286fa8690348851b7dd2d0ccd58, type: 3}

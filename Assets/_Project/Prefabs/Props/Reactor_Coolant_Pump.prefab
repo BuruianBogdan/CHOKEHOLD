@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4617190111971025565}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Reactor_Coolant_Pump.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 3705619115335103049}
   - component: {fileID: 5003205297527882466}
   - component: {fileID: 1887404863856505292}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Reactor_Coolant_Pump_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 2093272069691625039}
   - component: {fileID: 2083939922581841318}
   - component: {fileID: 8761669757368588402}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Reactor_Coolant_Pump_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +225,7 @@ GameObject:
   - component: {fileID: 8798936206773898985}
   - component: {fileID: 3307286293031704391}
   - component: {fileID: 4639964596770150996}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Reactor_Coolant_Pump
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +308,8 @@ GameObject:
   - component: {fileID: 3444311254990995058}
   - component: {fileID: 5854104003466091147}
   - component: {fileID: 7960449697881324737}
-  m_Layer: 0
+  - component: {fileID: 1098181329948979259}
+  m_Layer: 11
   m_Name: Reactor_Coolant_Pump_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387,3 +388,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &1098181329948979259
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8897827627975927050}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3387643010348566599, guid: 2e1ae99d4a0b3c04e96b83694494d812, type: 3}

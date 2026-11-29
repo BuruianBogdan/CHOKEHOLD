@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4699212936990781096}
   - component: {fileID: 1069672002830705988}
   - component: {fileID: 2057566179223660702}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Door_Security_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 982455211604862010}
   - component: {fileID: 5172800096745540160}
   - component: {fileID: 1922332276989397470}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Door_Security
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6430218831034101109}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Door_Security.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,8 @@ GameObject:
   - component: {fileID: 866830100628006112}
   - component: {fileID: 376492709158502598}
   - component: {fileID: 9049592645048491174}
-  m_Layer: 0
+  - component: {fileID: 622236396674050783}
+  m_Layer: 11
   m_Name: Door_Security_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,6 +298,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &622236396674050783
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6639338176191586727}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 143607644149690741, guid: 7a3872b9d14fbed488164f26604483c6, type: 3}
 --- !u!1 &7839617545010906284
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 4432780504264728481}
   - component: {fileID: 5248185960015252993}
   - component: {fileID: 814893912874207149}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Door_Security_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

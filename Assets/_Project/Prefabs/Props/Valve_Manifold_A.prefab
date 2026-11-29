@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4741471613753914854}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Valve_Manifold_A.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 2238734730102812891}
   - component: {fileID: 2742952168285727233}
   - component: {fileID: 5271426690089300530}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Valve_Manifold_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128,7 +128,8 @@ GameObject:
   - component: {fileID: 6885776674626269749}
   - component: {fileID: 2826852761469918547}
   - component: {fileID: 5844844153272929158}
-  m_Layer: 0
+  - component: {fileID: 5253933572010441829}
+  m_Layer: 11
   m_Name: Valve_Manifold_A_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -207,6 +208,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5253933572010441829
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3249328925767975692}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6815703898644346525, guid: 8ce8b558e5b7dfc4c81a30d1ba5fafca, type: 3}
 --- !u!1 &3741614228976841978
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,7 +241,7 @@ GameObject:
   - component: {fileID: 388443130467265513}
   - component: {fileID: 4781623292107112537}
   - component: {fileID: 7652122229261470803}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Valve_Manifold_A_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 3423814697123273728}
   - component: {fileID: 4246918914122497211}
   - component: {fileID: 7147444470700550618}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Valve_Manifold_A_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

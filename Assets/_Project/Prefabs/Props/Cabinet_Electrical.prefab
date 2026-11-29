@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 5844275148368989049}
   - component: {fileID: 5402472439530271361}
   - component: {fileID: 7120797812252659265}
-  m_Layer: 0
+  - component: {fileID: 6650643620972319053}
+  m_Layer: 11
   m_Name: Cabinet_Electrical_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6650643620972319053
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979390692304144856}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7739549722980090681, guid: b35c54df41a21904589b14460a60b1a8, type: 3}
 --- !u!1 &3969629733837673615
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +124,7 @@ GameObject:
   - component: {fileID: 2091938157072852004}
   - component: {fileID: 1789711642531772344}
   - component: {fileID: 8240612782085593921}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cabinet_Electrical_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +212,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8728959135716955491}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cabinet_Electrical.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 4002549043418839258}
   - component: {fileID: 1086255646334589380}
   - component: {fileID: 2820110826212048396}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cabinet_Electrical
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 4391221781735854568}
   - component: {fileID: 9094509084047645516}
   - component: {fileID: 8931971574121230293}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cabinet_Electrical_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

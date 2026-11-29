@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5907303727991645486}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rack_Server.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 7776336702612927404}
   - component: {fileID: 1026975682476081047}
   - component: {fileID: 1865467639615972972}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rack_Server_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 7147617182514017065}
   - component: {fileID: 1956378432586836226}
   - component: {fileID: 6355834865302726326}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Rack_Server
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,8 @@ GameObject:
   - component: {fileID: 461410070675140935}
   - component: {fileID: 7657519653781334289}
   - component: {fileID: 8430278145355198879}
-  m_Layer: 0
+  - component: {fileID: 209249794773125196}
+  m_Layer: 11
   m_Name: Rack_Server_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,6 +298,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &209249794773125196
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6305160599049838234}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8656403808043880966, guid: 5d646af4957e7b7458bab60113c50a5d, type: 3}
 --- !u!1 &8898034586129862782
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 8592342932821067907}
   - component: {fileID: 1233754280147301446}
   - component: {fileID: 3343579446980441557}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Rack_Server_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

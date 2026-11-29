@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6349590986095399025}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fusion_Station.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 2122101404471173454}
   - component: {fileID: 1152826913995925536}
   - component: {fileID: 7851047605879540786}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Fusion_Station
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 1943762982334142356}
   - component: {fileID: 3447763114644744698}
   - component: {fileID: 8189646017753409086}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fusion_Station_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,8 @@ GameObject:
   - component: {fileID: 6440369821199369406}
   - component: {fileID: 2315098310289524438}
   - component: {fileID: 7747382593442237265}
-  m_Layer: 0
+  - component: {fileID: 6452993436975992307}
+  m_Layer: 11
   m_Name: Fusion_Station_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,6 +298,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6452993436975992307
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8394812342574050762}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2897622141364697879, guid: 443c67899336c8744838d5aff1c0009b, type: 3}
 --- !u!1 &8800513712291692988
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 6092524184380528244}
   - component: {fileID: 2596516463507180779}
   - component: {fileID: 5116295074309250081}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fusion_Station_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

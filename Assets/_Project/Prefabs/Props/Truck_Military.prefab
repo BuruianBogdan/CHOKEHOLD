@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3116410423843839515}
   - component: {fileID: 5901516539094706235}
   - component: {fileID: 183026849140888127}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Truck_Military_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 198908005561069886}
   - component: {fileID: 7661733235850633028}
   - component: {fileID: 6464164985331229383}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Truck_Military_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7425533057043142423}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Truck_Military.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +225,7 @@ GameObject:
   - component: {fileID: 3915719757746383911}
   - component: {fileID: 5756248206482671796}
   - component: {fileID: 9172043750054444139}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Truck_Military
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +308,8 @@ GameObject:
   - component: {fileID: 6561159388241542599}
   - component: {fileID: 2119555330233334178}
   - component: {fileID: 8661481911101025324}
-  m_Layer: 0
+  - component: {fileID: 2539358982955597137}
+  m_Layer: 11
   m_Name: Truck_Military_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387,3 +388,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &2539358982955597137
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8489936773411715826}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3288603720975774717, guid: 3164527de0fa9dd4ba01e43441ffe990, type: 3}

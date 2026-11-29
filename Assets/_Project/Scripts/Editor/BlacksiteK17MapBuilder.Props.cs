@@ -178,6 +178,9 @@ namespace ChokeHold.EditorTools
                 }
             }
 
+            int shaped = ApplyShapeCollision(root);
+            Debug.Log($"Prop collision: {shaped} cutii de gameplay cu forma pentru gloante (PropShape) si cutie de mers (PropBlock)");
+
             Debug.Log($"Tripo props: {placed} piese puse, {swapped} cutii cu aspect nou, {missed} fara loc" +
                       (report.Count > 0 ? " (" + string.Join("; ", report) + ")" : ""));
         }
@@ -714,7 +717,10 @@ namespace ChokeHold.EditorTools
         {
             foreach (Transform t in go.GetComponentsInChildren<Transform>(true))
             {
-                t.gameObject.layer = groundLayer;
+                // cutia piesei doar pentru mers, forma ei (mesh collider) pentru gloante; restul e desen
+                t.gameObject.layer = t.GetComponent<MeshCollider>() != null ? PropLayers.Shape
+                    : t.GetComponent<BoxCollider>() != null ? PropLayers.Block
+                    : groundLayer;
                 // recuzita nu ascunde nimic in occlusion culling (piese mici, multe goluri)
                 GameObjectUtility.SetStaticEditorFlags(t.gameObject,
                     StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic);

@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 8954477469075734528}
   - component: {fileID: 6980703167289087282}
   - component: {fileID: 4730536375060843121}
-  m_Layer: 0
+  - component: {fileID: 6616675794464963153}
+  m_Layer: 11
   m_Name: Fuel_Drum_Pallet_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6616675794464963153
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2463166118178065569}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 658098286026294717, guid: 69bacb6d1e1bd414ca795ad4e6b4530e, type: 3}
 --- !u!1 &6951797499441163000
 GameObject:
   m_ObjectHideFlags: 0
@@ -99,7 +122,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1690079119902964062}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fuel_Drum_Pallet.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +158,7 @@ GameObject:
   - component: {fileID: 5535534566146132302}
   - component: {fileID: 4954005804827112035}
   - component: {fileID: 7936529509802328121}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Fuel_Drum_Pallet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +241,7 @@ GameObject:
   - component: {fileID: 3280174837188264225}
   - component: {fileID: 8409974361832222135}
   - component: {fileID: 5084502836778965149}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fuel_Drum_Pallet_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 954050217270754158}
   - component: {fileID: 4537596053980915812}
   - component: {fileID: 385112790338272260}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fuel_Drum_Pallet_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

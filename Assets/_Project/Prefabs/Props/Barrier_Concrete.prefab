@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 7195168231147525312}
   - component: {fileID: 5644433980023973856}
   - component: {fileID: 1182579603190318203}
-  m_Layer: 0
+  - component: {fileID: 9080156796317918551}
+  m_Layer: 11
   m_Name: Barrier_Concrete_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &9080156796317918551
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614259871249582853}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7091119416095396477, guid: a752f25af2aec2c4cad7e9fe4e300429, type: 3}
 --- !u!1 &1089264168507377453
 GameObject:
   m_ObjectHideFlags: 0
@@ -99,7 +122,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 604681853706508387}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Concrete.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +158,7 @@ GameObject:
   - component: {fileID: 8827032648405406597}
   - component: {fileID: 3906292504223901522}
   - component: {fileID: 768076342851554678}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Concrete_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 898947615261876160}
   - component: {fileID: 4387128565975940215}
   - component: {fileID: 1147908496665333456}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Barrier_Concrete
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 424889257685355608}
   - component: {fileID: 8683454194356708520}
   - component: {fileID: 2295051671927862074}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Concrete_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

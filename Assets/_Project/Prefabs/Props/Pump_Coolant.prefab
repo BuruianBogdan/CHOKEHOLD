@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4542870439473353703}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pump_Coolant.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 6887262553603582323}
   - component: {fileID: 7897556439350764736}
   - component: {fileID: 7905968259531745098}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pump_Coolant_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,8 @@ GameObject:
   - component: {fileID: 4573275750425241539}
   - component: {fileID: 2387111595556214228}
   - component: {fileID: 5187073945250965574}
-  m_Layer: 0
+  - component: {fileID: 4943301538818702453}
+  m_Layer: 11
   m_Name: Pump_Coolant_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,6 +215,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &4943301538818702453
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3553490199796336012}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6973746814612352799, guid: fcb38f3ef8b1d7841b532284001ef324, type: 3}
 --- !u!1 &6164087185483439055
 GameObject:
   m_ObjectHideFlags: 0
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 2560877107336868270}
   - component: {fileID: 3772947933747660800}
   - component: {fileID: 1218935168515061665}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pump_Coolant
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 6645779883971412558}
   - component: {fileID: 875911691341946588}
   - component: {fileID: 7625193815071408601}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pump_Coolant_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

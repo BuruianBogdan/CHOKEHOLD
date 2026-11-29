@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2158669027596538374}
   - component: {fileID: 5075505718387913345}
   - component: {fileID: 8297923061632638670}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Door_Rollup_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 7845335624346811404}
   - component: {fileID: 5205485076203956304}
   - component: {fileID: 4571022141595212630}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Door_Rollup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 608152447191391710}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Door_Rollup.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,8 @@ GameObject:
   - component: {fileID: 7974821715643626988}
   - component: {fileID: 912681485096358752}
   - component: {fileID: 3210699248763149468}
-  m_Layer: 0
+  - component: {fileID: 7405990875212848378}
+  m_Layer: 11
   m_Name: Door_Rollup_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,6 +298,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7405990875212848378
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6231250343999444184}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8808003958802370067, guid: b4b274006b35c514799880468ebe4a20, type: 3}
 --- !u!1 &8369626235820034752
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 8723417777282809214}
   - component: {fileID: 3581640277660256231}
   - component: {fileID: 2905536493703933298}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Door_Rollup_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

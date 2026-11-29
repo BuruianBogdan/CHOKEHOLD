@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 2013571943007407565}
   - component: {fileID: 7984804447393595786}
   - component: {fileID: 8725083053428787717}
-  m_Layer: 0
+  - component: {fileID: 8672735916988550882}
+  m_Layer: 11
   m_Name: Barrier_Concrete_High_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8672735916988550882
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2636931134744412644}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4789277822828665618, guid: 3ba0ddbc67388674aa29dd2c1129107b, type: 3}
 --- !u!1 &3837571440053961030
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +124,7 @@ GameObject:
   - component: {fileID: 213470571674565520}
   - component: {fileID: 2379190105361216092}
   - component: {fileID: 3087380089671518437}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Barrier_Concrete_High
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +207,7 @@ GameObject:
   - component: {fileID: 4402582130859134939}
   - component: {fileID: 2201619859762263664}
   - component: {fileID: 8257106340804067942}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Concrete_High_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -274,7 +297,7 @@ GameObject:
   - component: {fileID: 8595956828946294846}
   - component: {fileID: 5080894820545959789}
   - component: {fileID: 5179255939143616271}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Concrete_High_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -362,7 +385,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7257735124456349942}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Barrier_Concrete_High.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}

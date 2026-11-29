@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 4867245009305347337}
   - component: {fileID: 7004322426641433564}
   - component: {fileID: 7509953957556883254}
-  m_Layer: 0
+  - component: {fileID: 2562428997195146821}
+  m_Layer: 11
   m_Name: House_Terminal_Kiosk_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &2562428997195146821
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3675111447422771007}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3551739690970904163, guid: 7c1901aefa5e8db438e2ab5045354383, type: 3}
 --- !u!1 &4963782312632964809
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +124,7 @@ GameObject:
   - component: {fileID: 4314223481452458137}
   - component: {fileID: 6810546313373352526}
   - component: {fileID: 356169154301849162}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Kiosk_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +212,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5699108483818295846}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Kiosk.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 8099329571799076350}
   - component: {fileID: 5015437558518903716}
   - component: {fileID: 3513775646149149390}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: House_Terminal_Kiosk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 4290181447098314547}
   - component: {fileID: 5592876884576244860}
   - component: {fileID: 2062467843512586884}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Kiosk_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 9084955973285315968}
   - component: {fileID: 5129540164005250414}
   - component: {fileID: 6273661097483639520}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Wall_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,8 @@ GameObject:
   - component: {fileID: 7085633460648074441}
   - component: {fileID: 3213511209686192129}
   - component: {fileID: 2079217677607379120}
-  m_Layer: 0
+  - component: {fileID: 8041960719116578854}
+  m_Layer: 11
   m_Name: House_Terminal_Wall_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180,6 +181,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8041960719116578854
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6040795380417572212}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5011098271305822485, guid: 025522bd77cf7034997d44cc39a89b36, type: 3}
 --- !u!1 &6116019483340461082
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,7 +212,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2748927117969826300}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Wall.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 4654926814025051579}
   - component: {fileID: 788726281274522188}
   - component: {fileID: 3462741626936002598}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: House_Terminal_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 1849807649187728585}
   - component: {fileID: 2579745466061377642}
   - component: {fileID: 1467502248552926979}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: House_Terminal_Wall_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

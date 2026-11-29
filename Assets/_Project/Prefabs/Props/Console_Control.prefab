@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1226452062851437073}
   - component: {fileID: 4183994021069218972}
   - component: {fileID: 4634380204793064639}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Console_Control_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 5451919463814108439}
   - component: {fileID: 2728253599381553175}
   - component: {fileID: 1992023920662035581}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Console_Control
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +184,7 @@ GameObject:
   - component: {fileID: 2109231793349361022}
   - component: {fileID: 4952037186634485738}
   - component: {fileID: 4131346130982043827}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Console_Control_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -274,7 +274,8 @@ GameObject:
   - component: {fileID: 4163892344161258132}
   - component: {fileID: 8613841275212908844}
   - component: {fileID: 99589440418401603}
-  m_Layer: 0
+  - component: {fileID: 3419153802531148665}
+  m_Layer: 11
   m_Name: Console_Control_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -353,6 +354,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3419153802531148665
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6392573861034301485}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6946827870331798004, guid: 9aadde67728fbd449870e1bdd4b1febc, type: 3}
 --- !u!1 &6852629893366946904
 GameObject:
   m_ObjectHideFlags: 0
@@ -362,7 +385,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8679446448972667432}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Console_Control.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}

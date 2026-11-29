@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 7829861011589084894}
   - component: {fileID: 8439007879441835467}
   - component: {fileID: 8709212441105451793}
-  m_Layer: 0
+  - component: {fileID: 6981341410058357924}
+  m_Layer: 11
   m_Name: Alarm_Beacon_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6981341410058357924
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611700864120471419}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4288989542814346292, guid: 9c55c9f0340aabf408aa051b6d133ab0, type: 3}
 --- !u!1 &3314272364324698975
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +124,7 @@ GameObject:
   - component: {fileID: 8629280401060569405}
   - component: {fileID: 6096613877638718090}
   - component: {fileID: 4613215181031428791}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Alarm_Beacon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,7 +207,7 @@ GameObject:
   - component: {fileID: 8586409417531677648}
   - component: {fileID: 173741957978026591}
   - component: {fileID: 6351443878536010113}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Alarm_Beacon_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272,7 +295,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5505420723700668715}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Alarm_Beacon.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 6919334528942734666}
   - component: {fileID: 6380092267728947676}
   - component: {fileID: 1672733119497454057}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Alarm_Beacon_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

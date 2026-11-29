@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6330628680619547361}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Crate_Wood_Large.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,8 @@ GameObject:
   - component: {fileID: 7714664134008991038}
   - component: {fileID: 8018977315954098061}
   - component: {fileID: 9201375239196064850}
-  m_Layer: 0
+  - component: {fileID: 6302280313464673082}
+  m_Layer: 11
   m_Name: Crate_Wood_Large_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,6 +125,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6302280313464673082
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4807908027950192080}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5739233012484777099, guid: ae1990d39cfe0e8489d9a25c241d335b, type: 3}
 --- !u!1 &6322870472651076572
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,7 +158,7 @@ GameObject:
   - component: {fileID: 1314185072142576613}
   - component: {fileID: 1690621450912032993}
   - component: {fileID: 7092932303924004146}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Crate_Wood_Large_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +248,7 @@ GameObject:
   - component: {fileID: 2216630762698718050}
   - component: {fileID: 7170004961702204125}
   - component: {fileID: 4190191287023482827}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Crate_Wood_Large
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +331,7 @@ GameObject:
   - component: {fileID: 1015220419304126438}
   - component: {fileID: 452078343231430193}
   - component: {fileID: 1879937874957124202}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Crate_Wood_Large_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
