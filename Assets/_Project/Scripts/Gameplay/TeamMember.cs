@@ -87,6 +87,10 @@ namespace ChokeHold.Gameplay
             }
 
             transform.SetPositionAndRotation(position, rotation);
+            if (fpsController != null)
+            {
+                fpsController.ResetMotion();
+            }
 
             if (characterController != null)
             {

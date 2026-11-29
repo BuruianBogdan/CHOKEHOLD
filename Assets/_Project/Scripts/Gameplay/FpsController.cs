@@ -71,9 +71,16 @@ namespace ChokeHold.Gameplay
         [SerializeField] private float cameraClearance = 0.15f;
         [SerializeField] private LayerMask leanCollisionMask;
 
+        [Header("Cadere (fall damage)")]
+        [Tooltip("Viteza de impact (m/s) pana la care aterizarea nu doare: ~5,3 m de cadere libera (magazia, pasarelele).")]
+        [SerializeField] private float safeFallSpeed = 14.7f;
+        [Tooltip("Viteza de impact (m/s) la care aterizarea omoara: ~16,6 m de cadere libera. Intre ele damage-ul creste liniar.")]
+        [SerializeField] private float fatalFallSpeed = 26f;
+
         private const float YawPerCount = 0.022f;      // grade pe count la sensibilitate 1
 
         private CharacterController controller;
+        private Health health;
 
         private Vector3 velocity;
         private bool isGrounded;
@@ -174,6 +181,7 @@ namespace ChokeHold.Gameplay
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
+            health = GetComponent<Health>();
 
             // pe recuzita stai pe cutia ei (PropBlock): conteaza ca podea, tavan si perete la lean
             groundMask |= PropLayers.BlockMask;
@@ -220,7 +228,13 @@ namespace ChokeHold.Gameplay
                 return;
             }
 
+            bool wasGrounded = isGrounded;
+            float fallSpeed = -velocity.y;
             CheckGround();
+            if (!wasGrounded && isGrounded && !IsClimbing)
+            {
+                Land(fallSpeed);
+            }
             UpdateCrouch(dt);
             MovePlayer(dt);
             DecayPunch(dt);
@@ -370,6 +384,52 @@ namespace ChokeHold.Gameplay
             velocity.y = jumpVelocity;
             stamina = jumpStamina;
             isGrounded = false;
+        }
+
+        /// <summary>Damage-ul unei aterizari cu viteza verticala data (m/s): 0 pana la safeFallSpeed, toata viata la fatalFallSpeed.</summary>
+        public float FallDamage(float impactSpeed)
+        {
+            float maximum = health != null ? health.MaximumHealth : 100f;
+            return Mathf.Round(Mathf.Clamp01((impactSpeed - safeFallSpeed) / (fatalFallSpeed - safeFallSpeed)) * maximum);
+        }
+
+        /// <summary>Ultima aterizare: viteza de impact si damage-ul primit (pentru HUD si teste).</summary>
+        public float LastLandingSpeed { get; private set; }
+        public float LastFallDamage { get; private set; }
+
+        public event System.Action<float, float> Landed;
+
+        /// <summary>Teleportare (respawn): fara viteza ramasa, deci fara o "aterizare" falsa dupa.</summary>
+        public void ResetMotion()
+        {
+            velocity = Vector3.zero;
+            isGrounded = true;
+        }
+
+        /// <summary>
+        /// Aterizarea: caderile mari dor (ca in CS: 0 sub ~5 m, mort de la ~16,6 m). Privirea e trasa in jos dupa
+        /// cat de tare ai cazut, iar o cadere cu damage te si incetineste ca dupa o saritura.
+        /// </summary>
+        private void Land(float impactSpeed)
+        {
+            LastLandingSpeed = impactSpeed;
+            LastFallDamage = 0f;
+            float gentle = safeFallSpeed * 0.6f;
+            if (impactSpeed <= gentle)
+            {
+                return;
+            }
+
+            punch.x -= Mathf.Lerp(0.5f, 6f, Mathf.InverseLerp(gentle, fatalFallSpeed, impactSpeed));
+
+            float damage = FallDamage(impactSpeed);
+            if (damage > 0f && health != null && !health.IsDead)
+            {
+                LastFallDamage = damage;
+                stamina = Mathf.Max(stamina, jumpStamina);
+                health.TakeDamage(damage);
+            }
+            Landed?.Invoke(impactSpeed, LastFallDamage);
         }
 
         private void ApplyFriction(float dt)
