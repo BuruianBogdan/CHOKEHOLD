@@ -27,6 +27,16 @@ namespace ChokeHold.Gameplay
                 Quaternion.Euler(0f, openAngle, 0f);
         }
 
+        /// <summary>In retea usa o deschide / inchide serverul pentru toti (Route intoarce true daca s-a ocupat).</summary>
+        public interface IRelay
+        {
+            bool Route(SimpleDoor door, bool open);
+        }
+
+        public static IRelay Relay { get; set; }
+
+        public bool IsOpen => isOpen;
+
         public void Interact()
         {
             if (isMoving)
@@ -34,7 +44,23 @@ namespace ChokeHold.Gameplay
                 return;
             }
 
-            isOpen = !isOpen;
+            if (Relay != null && Relay.Route(this, !isOpen))
+            {
+                return;
+            }
+
+            SetOpen(!isOpen);
+        }
+
+        /// <summary>Deschide sau inchide usa (animat); fara efect daca e deja asa.</summary>
+        public void SetOpen(bool open)
+        {
+            if (open == isOpen)
+            {
+                return;
+            }
+
+            isOpen = open;
 
             StopAllCoroutines();
             StartCoroutine(RotateDoor());

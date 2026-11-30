@@ -19,7 +19,7 @@ namespace ChokeHold.Networking
     /// </summary>
     [RequireComponent(typeof(NetworkObject))]
     [RequireComponent(typeof(TeamMember))]
-    public class NetworkPlayer : NetworkBehaviour
+    public class NetworkPlayer : NetworkBehaviour, ChokeHold.UI.BuyMenu.IRelay
     {
         private struct Pose : INetworkSerializeByMemcpy
         {
@@ -38,6 +38,13 @@ namespace ChokeHold.Networking
             default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
         private readonly NetworkVariable<FixedString64Bytes> weaponId = new NetworkVariable<FixedString64Bytes>(
             default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+
+        // banii: ii calculeaza serverul pe copia lui (PlayerEconomy), proprietarul ii vede (doar el)
+        private readonly NetworkVariable<int> money = new NetworkVariable<int>(
+            0, NetworkVariableReadPermission.Owner, NetworkVariableWritePermission.Server);
+
+        private PlayerEconomy economy;
+        private ChokeHold.UI.BuyMenu buyMenu;
 
         private TeamMember member;
         private FpsController fps;
@@ -59,6 +66,8 @@ namespace ChokeHold.Networking
             loadout = GetComponent<PlayerLoadout>();
             netTransform = GetComponent<NetworkTransform>();
             weapon = GetComponentInChildren<HitscanWeapon>(true);
+            economy = GetComponent<PlayerEconomy>();
+            buyMenu = GetComponent<ChokeHold.UI.BuyMenu>();
         }
 
         public override void OnNetworkSpawn()
@@ -76,6 +85,14 @@ namespace ChokeHold.Networking
             {
                 weapon.Fired += OnFired;
                 weapon.ShotTraced += OnShotTraced;
+            }
+
+            if (IsOwner && !IsServer && economy != null)
+            {
+                economy.IsMirror = true;
+                money.OnValueChanged += OnMoneyChanged;
+                economy.SetFromServer(money.Value);
+                ChokeHold.UI.BuyMenu.Relay = this;
             }
 
             if (IsServer)
@@ -100,7 +117,66 @@ namespace ChokeHold.Networking
                 weapon.Fired -= OnFired;
                 weapon.ShotTraced -= OnShotTraced;
             }
+            money.OnValueChanged -= OnMoneyChanged;
+            if (ReferenceEquals(ChokeHold.UI.BuyMenu.Relay, this))
+            {
+                ChokeHold.UI.BuyMenu.Relay = null;
+            }
         }
+
+        // ------------------------------------------------------------------
+        // Bani si cumparare (serverul decide)
+        // ------------------------------------------------------------------
+
+        private void OnMoneyChanged(int previous, int current)
+        {
+            economy.SetFromServer(current);
+        }
+
+        public void BuyWeapon(WeaponData data) => BuyWeaponRpc(data.name);
+
+        public void BuyGrenade(ChokeHold.Gameplay.Grenades.GrenadeType type) => BuyGrenadeRpc((int)type);
+
+        [Rpc(SendTo.Server)]
+        private void BuyWeaponRpc(string id)
+        {
+            WeaponData data = FindWeapon(id);
+            if (data == null || !data.buyable || !data.AvailableTo(member.Team) || buyMenu == null ||
+                !buyMenu.CanBuyFor(member) || !economy.Spend(data.price))
+            {
+                Debug.LogWarning($"[Retea] Cumparare refuzata pentru {name}: {id}");
+                return;
+            }
+            GrantWeaponRpc(id);
+        }
+
+        [Rpc(SendTo.Server)]
+        private void BuyGrenadeRpc(int type)
+        {
+            var grenade = (ChokeHold.Gameplay.Grenades.GrenadeType)type;
+            if (buyMenu == null || !buyMenu.CanBuyFor(member) ||
+                !economy.Spend(ChokeHold.Gameplay.Grenades.GrenadeSpec.Of(grenade).Price))
+            {
+                Debug.LogWarning($"[Retea] Grenada refuzata pentru {name}: {grenade}");
+                return;
+            }
+            GrantGrenadeRpc(type);
+        }
+
+        [Rpc(SendTo.Owner)]
+        private void GrantWeaponRpc(string id)
+        {
+            buyMenu.GrantWeapon(FindWeapon(id));
+        }
+
+        [Rpc(SendTo.Owner)]
+        private void GrantGrenadeRpc(int type)
+        {
+            buyMenu.GrantGrenade((ChokeHold.Gameplay.Grenades.GrenadeType)type);
+        }
+
+        /// <summary>Arma din mana (pentru recompensa pe kill calculata de server).</summary>
+        public WeaponData CurrentWeapon => FindWeapon(WeaponId);
 
         // ------------------------------------------------------------------
         // Focul (ceilalti vad animatia, aud arma si vad impactul)
@@ -167,6 +243,11 @@ namespace ChokeHold.Networking
                 {
                     continue;
                 }
+                // pe server copia clientului isi tine banii (castig de runda, kill-uri, jammer)
+                if (IsServer && behaviour is PlayerEconomy)
+                {
+                    continue;
+                }
                 behaviour.enabled = false;
             }
 
@@ -193,6 +274,11 @@ namespace ChokeHold.Networking
             else
             {
                 ShowState();
+            }
+
+            if (IsServer && economy != null && money.Value != economy.Money)
+            {
+                money.Value = economy.Money;
             }
         }
 

@@ -35,6 +35,13 @@ Test pe același calculator: pornești un build ca host, apoi editorul cu `Play 
 | Moartea | Se întâmplă la fel pe toate calculatoarele. Eliminarea unei echipe (pe server) termină runda pentru toți |
 | Tinte și pereți | Țintele de antrenament și pereții care se sparg primesc damage tot prin server |
 | Focul celorlalți | Vezi animația de tragere, auzi arma din poziția lor și vezi impactul glonțului |
+| Signal Jammer | Cine ține [F] trimite serverului începutul, renunțarea și terminarea. Serverul verifică echipa, faza, distanța și durata, apoi trimite tuturor ce jammer e pornit și cine îl pornește sau oprește |
+| Bani | Îi calculează serverul pe copia fiecărui jucător: kill-uri, rundă câștigată sau pierdută, jammer. Fiecare își vede doar banii lui |
+| Cumpărare | Arma sau grenada se cere serverului. Serverul verifică timpul, zona de spawn, echipa și banii, scade banii și trimite arma |
+| Spectator | După moarte, la 2 s, camera urmărește un coechipier în viață. Click stânga sau dreapta trece la altul |
+| Uși | Serverul deschide sau închide ușa pentru toți (cine apasă trebuie să fie la cel mult 6 m) |
+| Pregătirea apărătorilor | Întăririle și baricadele apar la toți (serverul verifică că ești apărător și în viață). Fiecare apărător are bugetul lui |
+| Grenade | Aruncarea se trimite tuturor și fiecare calculator simulează grenada: fum, flash, foc, ace. Damage-ul îl dă doar grenada celui care a aruncat-o, prin server |
 
 Pe calculatorul tău, copia altui jucător nu are cameră, mâini FP sau UI. Are doar corpul, cu
 hitbox-urile și capsula, deci jucătorii se ciocnesc între ei.
@@ -51,24 +58,28 @@ bun-simț:
 E modelul „favor the shooter”: lovitura care ți se pare bună pe ecran chiar lovește. Nu e încă un
 anti-cheat: un client modificat ar putea trimite lovituri false.
 
-## Ce nu e încă în rețea (pasul următor)
+## Limite cunoscute
 
-- **Spectatorul.** După moarte rămâi pe loc și te uiți în jur, ca până acum.
-- **Economia și cumpărarea.** Banii se calculează încă local, pe fiecare calculator. Kill-ul se numără
-  imediat la cel care trage.
-- **Signal Jammer-ul și pregătirea apărătorilor** (baricade, întăriri).
-- **Grenadele ca obiecte.** O grenadă se vede doar la cel care o aruncă, dar damage-ul ei trece prin server.
-  Fumul și flash-ul nu se văd încă la ceilalți.
-- **Ușile** (deschis sau închis) și baricadele puse în pregătire.
-- **Ecranele de meniu, lobby și rezultate.**
+- **Intrarea în mijlocul meciului.** Cine intră după ce s-au deschis uși, s-au pus baricade sau s-au spart
+  pereți nu primește starea lor până la runda următoare (atunci harta se reface pentru toți).
+- **Grenadele.** Traiectoria e simulată pe fiecare calculator, deci poate diferi foarte puțin între ei.
+  Damage-ul vine numai din simularea celui care a aruncat.
+- **Muniția și reîncărcarea** rămân la client. Serverul verifică doar damage-ul, nu numărul de gloanțe.
+- **Ecranele de meniu, lobby, scoreboard și rezultate** nu există încă (pasul următor din plan).
 
 ## Fișiere
 
-- `Scripts/Networking/NetworkSession.cs`: pornirea host / client, linia de comandă, mesajele de stare,
-  camera de așteptare și jurnalul de test (`-netlog`).
+- `Scripts/Networking/NetworkSession.cs`: pornirea host / client, linia de comandă, mesajele de stare și
+  opțiunile de test (`-netlog`, `-testwalk`, `-testplant`).
 - `Scripts/Networking/NetworkPlayer.cs`: jucătorul în rețea (echipă, spawn, poza, arma, copia locală).
 - `Scripts/Networking/NetworkRoundState.cs`: starea rundei de pe server.
-- `Scripts/Networking/NetworkCombat.cs`: damage-ul prin server (`Health.Router`).
-  Stă pe prefab-ul `MatchState`, creat de server la pornire.
+- `Scripts/Networking/NetworkCombat.cs`: damage-ul prin server (`Health.Router`) și recompensa pe kill.
+- `Scripts/Networking/NetworkJammer.cs`: obiectivul.
+- `Scripts/Networking/NetworkWorld.cs`: uși, întăriri, baricade, grenade.
+- `Scripts/Networking/NetworkIds.cs`: numerotarea obiectelor din scenă, la fel pe toate calculatoarele.
+- `Scripts/Gameplay/SpectatorCamera.cs`: vederea de sus până te conectezi și spectatorul după moarte.
+
+`NetworkRoundState`, `NetworkCombat`, `NetworkJammer` și `NetworkWorld` stau pe prefab-ul `MatchState`,
+creat de server la pornire.
 - `Scripts/Editor/NetworkSetup.cs`: pregătește scena (**CHOKEHOLD → Network → Setup Multiplayer**).
   Generatorul hărții îl apelează la final.

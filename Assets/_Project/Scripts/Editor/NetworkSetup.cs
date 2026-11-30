@@ -81,6 +81,8 @@ namespace ChokeHold.EditorTools
             EnsureComponent<NetworkObject>(go);
             EnsureComponent<NetworkRoundState>(go);       // faza, timpul, scorul
             EnsureComponent<NetworkCombat>(go);           // damage-ul prin server
+            EnsureComponent<NetworkJammer>(go);           // obiectivul
+            EnsureComponent<NetworkWorld>(go);            // usi, baricade, intariri, grenade
             GameObject saved = PrefabUtility.SaveAsPrefabAsset(go, MatchStatePrefabPath);
             if (loaded)
             {
@@ -231,8 +233,10 @@ namespace ChokeHold.EditorTools
                 cam.AddComponent<AudioListener>();
                 waiting = cam.transform;
             }
-            so = new SerializedObject(session);
-            so.FindProperty("waitingCamera").objectReferenceValue = waiting.gameObject;
+            // vederea de sus pana te conectezi si spectatorul dupa moarte
+            SpectatorCamera spectator = EnsureComponent<SpectatorCamera>(root);
+            so = new SerializedObject(spectator);
+            so.FindProperty("cameraObject").objectReferenceValue = waiting.gameObject;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

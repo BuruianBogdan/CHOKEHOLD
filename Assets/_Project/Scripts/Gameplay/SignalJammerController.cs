@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,9 +10,25 @@ namespace ChokeHold.Gameplay
     ///  - Aparatorii il opresc: tin apasat [F] langa jammer-ul pornit (7 s).
     ///  - Actiunea se intrerupe la moarte, la o lovitura puternica, daca te departezi sau daca lasi tasta.
     /// Starea: Idle -> Activating -> Active -> Disabling -> Disabled / Overloaded (vezi SignalJammerNode).
+    ///
+    /// Doua straturi:
+    ///  - starea oficiala (cine porneste / opreste, ce jammer e pornit), tinuta de server (sau local, fara retea);
+    ///  - actiunea jucatorului local: tasta tinuta, bara de progres si blocarea miscarii.
+    /// Pe un client din retea actiunea locala trimite serverului inceputul, renuntarea si terminarea (Relay), iar
+    /// starea oficiala vine inapoi de la server (ApplyServerState).
     /// </summary>
     public class SignalJammerController : MonoBehaviour
     {
+        /// <summary>Legatura cu serverul pentru un client din retea (null fara retea sau pe server).</summary>
+        public interface IRelay
+        {
+            void Begin(int node, bool activating);
+            void Cancel();
+            void Complete(int node, bool activating);
+        }
+
+        public static IRelay Relay { get; set; }
+
         [Header("Interactiune")]
         [SerializeField] private float activateDuration = 4f;
         [SerializeField] private float disableDuration = 7f;
@@ -20,18 +37,34 @@ namespace ChokeHold.Gameplay
         [Tooltip("O lovitura de cel putin atatia HP opreste pornirea sau oprirea (o ia de la capat).")]
         [SerializeField] private float interruptDamage = 15f;
 
+        /// <summary>Cat de devreme poate ajunge terminarea fata de durata (intarzierea retelei).</summary>
+        private const float CompleteTolerance = 0.6f;
+
         private RoundManager roundManager;
         private SignalJammerNode[] nodes = new SignalJammerNode[0];
+
+        // starea oficiala
         private SignalJammerNode actionNode;
+        private float actionStart;
+
+        // actiunea jucatorului local
+        private SignalJammerNode localNode;
+        private float localProgress;
         private FpsController lockedPlayer;
         private Health watchedHealth;
         private float blockedUntil;
 
         public SignalJammerNode ActiveNode { get; private set; }
         public bool IsActive => ActiveNode != null;
+
+        /// <summary>Cineva (oricine) porneste un jammer acum (pentru animatia de la persoana a treia).</summary>
         public bool IsActivating { get; private set; }
+
+        /// <summary>Cineva (oricine) opreste jammer-ul acum.</summary>
         public bool IsDisabling { get; private set; }
-        public bool IsActing => IsActivating || IsDisabling;
+
+        /// <summary>Jucatorul local tine [F] la un jammer (bara de progres, arma lasata jos).</summary>
+        public bool IsActing => localNode != null;
 
         /// <summary>Jucatorul care porneste sau opreste acum jammer-ul.</summary>
         public TeamMember ActingMember { get; private set; }
@@ -39,8 +72,8 @@ namespace ChokeHold.Gameplay
         /// <summary>Atacatorul care a pornit jammer-ul runda asta (recompensa personala).</summary>
         public TeamMember LastActivator { get; private set; }
 
-        /// <summary>0..1 - progresul actiunii curente.</summary>
-        public float ActionProgress { get; private set; }
+        /// <summary>0..1 - progresul actiunii jucatorului local.</summary>
+        public float ActionProgress => localNode != null ? Mathf.Clamp01(localProgress) : 0f;
 
         /// <summary>Mesaj pentru HUD, gol daca nu e nimic de facut.</summary>
         public string Hint { get; private set; } = string.Empty;
@@ -50,10 +83,14 @@ namespace ChokeHold.Gameplay
         /// <summary>Tasta [F] tinuta din cod (teste automate si capturi).</summary>
         public bool ForceHold { get; set; }
 
+        private static bool IsRemoteClient => Relay != null;
+
         private void Awake()
         {
             roundManager = GetComponent<RoundManager>();
             nodes = FindObjectsByType<SignalJammerNode>();
+            // aceeasi ordine pe toate calculatoarele (indicele nodului circula prin retea)
+            Array.Sort(nodes, (a, b) => string.CompareOrdinal(a.SiteId + a.name, b.SiteId + b.name));
         }
 
         private void Start()
@@ -69,9 +106,14 @@ namespace ChokeHold.Gameplay
             WatchHealth(null);
         }
 
+        public int IndexOf(SignalJammerNode node) => Array.IndexOf(nodes, node);
+
+        public SignalJammerNode NodeAt(int index) => index >= 0 && index < nodes.Length ? nodes[index] : null;
+
         public void ResetForRound()
         {
-            CancelAction();
+            StopLocal(false);
+            ClearAction();
             ActiveNode = null;
             LastActivator = null;
             Hint = string.Empty;
@@ -85,7 +127,8 @@ namespace ChokeHold.Gameplay
         /// <summary>Timerul a expirat cu jammer-ul pornit: atacatorii castiga, jammer-ul ramane rosu.</summary>
         public void Complete()
         {
-            CancelAction();
+            StopLocal(false);
+            ClearAction();
 
             if (ActiveNode != null)
             {
@@ -111,7 +154,11 @@ namespace ChokeHold.Gameplay
 
             if (phase != RoundPhase.Live && phase != RoundPhase.JammerActive)
             {
-                CancelAction();
+                StopLocal(false);
+                if (!IsRemoteClient)
+                {
+                    ClearAction();
+                }
                 return;
             }
 
@@ -125,22 +172,27 @@ namespace ChokeHold.Gameplay
             if (player != null && player.IsAlive && player.FpsController != null)
             {
                 acting = phase == RoundPhase.Live
-                    ? UpdateActivating(player, holding)
-                    : UpdateDisabling(player, holding);
+                    ? LocalActivate(player, holding)
+                    : LocalDisable(player, holding);
             }
 
             if (!acting)
             {
-                CancelAction();
+                StopLocal(true);
+            }
+
+            if (!IsRemoteClient)
+            {
+                WatchRemoteActor();
             }
         }
 
         // ------------------------------------------------------------------
-        // Pornire (atacatori)
+        // Actiunea jucatorului local
         // ------------------------------------------------------------------
-        private bool UpdateActivating(TeamMember player, bool holding)
+        private bool LocalActivate(TeamMember player, bool holding)
         {
-            if (player.Team != Team.Attackers)
+            if (player.Team != Team.Attackers || ActiveNode != null)
             {
                 return false;
             }
@@ -158,29 +210,12 @@ namespace ChokeHold.Gameplay
                 return false;
             }
 
-            Begin(player, node, activating: true);
-            ActionProgress += Time.deltaTime / activateDuration;
-            Hint = $"Pornesti jammer-ul {node.SiteId}...";
-
-            if (ActionProgress >= 1f)
-            {
-                CancelAction();
-                ActiveNode = node;
-                LastActivator = player;
-                node.Urgency = 0f;
-                node.SetState(JammerState.Active);
-                roundManager.NotifyJammerActivated();
-            }
-
-            return true;
+            return Progress(player, node, true, activateDuration, $"Pornesti jammer-ul {node.SiteId}...");
         }
 
-        // ------------------------------------------------------------------
-        // Oprire (aparatori)
-        // ------------------------------------------------------------------
-        private bool UpdateDisabling(TeamMember player, bool holding)
+        private bool LocalDisable(TeamMember player, bool holding)
         {
-            if (player.Team != Team.Defenders || ActiveNode == null || !InRange(player, ActiveNode))
+            if (player.Team != Team.Defenders || ActiveNode == null || !InRange(player, ActiveNode, 0f))
             {
                 return false;
             }
@@ -191,45 +226,169 @@ namespace ChokeHold.Gameplay
                 return false;
             }
 
-            Begin(player, ActiveNode, activating: false);
-            ActionProgress += Time.deltaTime / disableDuration;
-            Hint = $"Opresti jammer-ul {ActiveNode.SiteId}...";
+            return Progress(player, ActiveNode, false, disableDuration, $"Opresti jammer-ul {ActiveNode.SiteId}...");
+        }
 
-            if (ActionProgress >= 1f)
+        private bool Progress(TeamMember player, SignalJammerNode node, bool activating, float duration, string hint)
+        {
+            if (localNode != node)
             {
-                SignalJammerNode node = ActiveNode;
-                CancelAction();
-                ActiveNode = null;
-                node.SetState(JammerState.Disabled);
-                roundManager.NotifyJammerDisabled();
+                StopLocal(true);
+                if (IsRemoteClient)
+                {
+                    Relay.Begin(IndexOf(node), activating);
+                }
+                else if (!ServerBegin(player, node, activating))
+                {
+                    Hint = "Altcineva foloseste deja jammer-ul";
+                    return false;
+                }
+
+                localNode = node;
+                localProgress = 0f;
+                lockedPlayer = player.FpsController;
+                lockedPlayer.SetInputLock(this, true);
+            }
+
+            localProgress += Time.deltaTime / duration;
+            Hint = hint;
+
+            if (localProgress >= 1f)
+            {
+                SignalJammerNode done = localNode;
+                StopLocal(false);
+                if (IsRemoteClient)
+                {
+                    Relay.Complete(IndexOf(done), activating);
+                }
+                else
+                {
+                    ServerComplete(player, done, activating);
+                }
             }
 
             return true;
         }
 
-        // ------------------------------------------------------------------
-        // Helpers
-        // ------------------------------------------------------------------
-        private void Begin(TeamMember player, SignalJammerNode node, bool activating)
+        /// <summary>Jucatorul local nu mai tine [F] (sau a fost lovit, s-a departat, runda s-a terminat).</summary>
+        private void StopLocal(bool notify)
         {
-            if (actionNode != node)
+            if (localNode != null && notify)
             {
-                actionNode = node;
-                node.SetState(activating ? JammerState.Activating : JammerState.Disabling);
+                if (IsRemoteClient)
+                {
+                    Relay.Cancel();
+                }
+                else if (roundManager != null && roundManager.LocalPlayer != null)
+                {
+                    ServerCancel(roundManager.LocalPlayer);
+                }
             }
 
-            IsActivating = activating;
-            IsDisabling = !activating;
-            ActingMember = player;
+            localNode = null;
+            localProgress = 0f;
 
-            if (lockedPlayer != player.FpsController)
+            if (lockedPlayer != null)
             {
-                lockedPlayer = player.FpsController;
-                lockedPlayer.SetInputLock(this, true);
+                lockedPlayer.SetInputLock(this, false);
+                lockedPlayer = null;
             }
         }
 
-        private void CancelAction()
+        // ------------------------------------------------------------------
+        // Starea oficiala (server sau fara retea)
+        // ------------------------------------------------------------------
+
+        /// <summary>Incepe pornirea / oprirea; refuza daca altcineva o face deja sau daca nu se poate acum.</summary>
+        public bool ServerBegin(TeamMember actor, SignalJammerNode node, bool activating)
+        {
+            if (actor == null || node == null || !actor.IsAlive || roundManager == null)
+            {
+                return false;
+            }
+
+            if (ActingMember != null && ActingMember != actor)
+            {
+                return false;
+            }
+
+            bool allowed = activating
+                ? roundManager.Phase == RoundPhase.Live && actor.Team == Team.Attackers && ActiveNode == null
+                : roundManager.Phase == RoundPhase.JammerActive && actor.Team == Team.Defenders && node == ActiveNode;
+            if (!allowed || !InRange(actor, node, 1f))
+            {
+                return false;
+            }
+
+            if (actionNode != node || ActingMember != actor)
+            {
+                ClearAction();
+                actionNode = node;
+                actionStart = Time.time;
+                node.SetState(activating ? JammerState.Activating : JammerState.Disabling);
+            }
+
+            ActingMember = actor;
+            IsActivating = activating;
+            IsDisabling = !activating;
+            return true;
+        }
+
+        public void ServerCancel(TeamMember actor)
+        {
+            if (ActingMember == actor)
+            {
+                ClearAction();
+            }
+        }
+
+        /// <summary>Terminarea: doar daca a inceput la serverul acesta si a trecut destul timp.</summary>
+        public void ServerComplete(TeamMember actor, SignalJammerNode node, bool activating)
+        {
+            if (ActingMember != actor || actionNode != node || IsActivating != activating || !actor.IsAlive)
+            {
+                return;
+            }
+
+            float duration = activating ? activateDuration : disableDuration;
+            if (Time.time - actionStart < duration - CompleteTolerance)
+            {
+                return;
+            }
+
+            ClearAction();
+
+            if (activating)
+            {
+                ActiveNode = node;
+                LastActivator = actor;
+                node.Urgency = 0f;
+                node.SetState(JammerState.Active);
+                roundManager.NotifyJammerActivated();
+            }
+            else
+            {
+                ActiveNode = null;
+                node.SetState(JammerState.Disabled);
+                roundManager.NotifyJammerDisabled();
+            }
+        }
+
+        /// <summary>Pe server: cel care porneste / opreste din retea a murit sau s-a departat.</summary>
+        private void WatchRemoteActor()
+        {
+            if (ActingMember == null || (roundManager != null && ActingMember == roundManager.LocalPlayer))
+            {
+                return;
+            }
+
+            if (!ActingMember.IsAlive || actionNode == null || !InRange(ActingMember, actionNode, 1.5f))
+            {
+                ClearAction();
+            }
+        }
+
+        private void ClearAction()
         {
             if (actionNode != null)
             {
@@ -241,15 +400,29 @@ namespace ChokeHold.Gameplay
             IsActivating = false;
             IsDisabling = false;
             ActingMember = null;
-            ActionProgress = 0f;
+        }
 
-            if (lockedPlayer != null)
+        /// <summary>Client din retea: starea oficiala primita de la server.</summary>
+        public void ApplyServerState(int activeIndex, TeamMember actor, bool activating, TeamMember lastActivator, JammerState[] states)
+        {
+            ActiveNode = NodeAt(activeIndex);
+            ActingMember = actor;
+            IsActivating = actor != null && activating;
+            IsDisabling = actor != null && !activating;
+            LastActivator = lastActivator;
+
+            for (int i = 0; i < nodes.Length && i < states.Length; i++)
             {
-                lockedPlayer.SetInputLock(this, false);
-                lockedPlayer = null;
+                if (nodes[i].State != states[i])
+                {
+                    nodes[i].SetState(states[i]);
+                }
             }
         }
 
+        // ------------------------------------------------------------------
+        // Helpers
+        // ------------------------------------------------------------------
         private SignalJammerNode NearestInRange(TeamMember player)
         {
             SignalJammerNode best = null;
@@ -268,9 +441,9 @@ namespace ChokeHold.Gameplay
             return best;
         }
 
-        private bool InRange(TeamMember player, SignalJammerNode node)
+        private bool InRange(TeamMember player, SignalJammerNode node, float tolerance)
         {
-            return HorizontalDistance(player, node) <= interactRange &&
+            return HorizontalDistance(player, node) <= interactRange + tolerance &&
                    Mathf.Abs(player.transform.position.y - node.Position.y) < 1.5f;
         }
 
@@ -305,7 +478,7 @@ namespace ChokeHold.Gameplay
             if (IsActing && damage >= interruptDamage)
             {
                 // trebuie sa lase tasta o clipa: progresul o ia de la capat
-                CancelAction();
+                StopLocal(true);
                 blockedUntil = Time.time + 0.4f;
             }
         }

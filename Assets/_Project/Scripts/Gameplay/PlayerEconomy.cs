@@ -29,6 +29,22 @@ namespace ChokeHold.Gameplay
 
         public int Money { get; private set; }
 
+        /// <summary>
+        /// Client din retea: banii ii calculeaza serverul (pe copia lui) si vin aici prin SetFromServer;
+        /// recompensele locale (kill, runda, jammer) nu se mai aplica.
+        /// </summary>
+        public bool IsMirror { get; set; }
+
+        public void SetFromServer(int money)
+        {
+            int before = Money;
+            Money = money;
+            if (Money != before)
+            {
+                MoneyChanged?.Invoke(Money, Money - before);
+            }
+        }
+
         /// <summary>Suma noua si diferenta (pozitiva la castig, negativa la cumparare).</summary>
         public event Action<int, int> MoneyChanged;
 
@@ -103,6 +119,15 @@ namespace ChokeHold.Gameplay
 
         private void OnTargetKilled(Health target, WeaponData data)
         {
+            if (!IsMirror)
+            {
+                CreditKill(target, data);
+            }
+        }
+
+        /// <summary>Recompensa pe kill (pe server o da NetworkCombat cand moare cineva lovit de un client).</summary>
+        public void CreditKill(Health target, WeaponData data)
+        {
             TeamMember victim = target != null ? target.GetComponent<TeamMember>() : null;
             if (victim != null && victim.Team == member.Team)
             {
@@ -114,6 +139,11 @@ namespace ChokeHold.Gameplay
 
         private void OnRoundEnded(Team winner, RoundEndReason reason)
         {
+            if (IsMirror)
+            {
+                return;
+            }
+
             if (winner == member.Team)
             {
                 lossStreak = 0;
@@ -128,7 +158,7 @@ namespace ChokeHold.Gameplay
 
         private void OnPhaseChanged(RoundPhase phase)
         {
-            if (rounds == null)
+            if (rounds == null || IsMirror)
             {
                 return;
             }

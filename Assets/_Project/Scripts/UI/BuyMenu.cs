@@ -79,18 +79,48 @@ namespace ChokeHold.UI
         // Reguli
         // ------------------------------------------------------------------
 
-        public bool CanBuyNow
-        {
-            get
-            {
-                RoundManager rounds = RoundManager.Instance;
-                if (member == null || !member.IsAlive || rounds == null)
-                {
-                    return false;
-                }
+        public bool CanBuyNow => member != null && CanBuyFor(member);
 
-                bool time = rounds.Phase == RoundPhase.PreRound || (rounds.Phase == RoundPhase.Live && rounds.LiveElapsed < buyTime);
-                return time && InBuyZone();
+        /// <summary>
+        /// Regula de cumparare pentru orice jucator (si pe server, pentru copia unui client): viu, in pregatire
+        /// sau in primele secunde ale rundei, aproape de spawn-ul echipei.
+        /// </summary>
+        public bool CanBuyFor(TeamMember who)
+        {
+            RoundManager rounds = RoundManager.Instance;
+            if (who == null || !who.IsAlive || rounds == null)
+            {
+                return false;
+            }
+
+            bool time = rounds.Phase == RoundPhase.PreRound || (rounds.Phase == RoundPhase.Live && rounds.LiveElapsed < buyTime);
+            return time && InBuyZone(who);
+        }
+
+        /// <summary>Client din retea: cumpararea o face serverul (verifica si scade banii), arma vine inapoi.</summary>
+        public interface IRelay
+        {
+            void BuyWeapon(WeaponData data);
+            void BuyGrenade(Gameplay.Grenades.GrenadeType type);
+        }
+
+        public static IRelay Relay { get; set; }
+
+        /// <summary>Serverul a aprobat cumpararea: arma intra in inventar (si in mana).</summary>
+        public void GrantWeapon(WeaponData data)
+        {
+            if (data != null && loadout != null && !loadout.Owns(data))
+            {
+                loadout.Give(data);
+            }
+        }
+
+        public void GrantGrenade(Gameplay.Grenades.GrenadeType type)
+        {
+            grenades ??= GetComponent<Gameplay.Grenades.GrenadeInventory>();
+            if (grenades != null)
+            {
+                grenades.Give(type);
             }
         }
 
@@ -104,11 +134,11 @@ namespace ChokeHold.UI
             }
         }
 
-        private bool InBuyZone()
+        private bool InBuyZone(TeamMember who)
         {
             foreach (SpawnPoint spawn in FindObjectsByType<SpawnPoint>())
             {
-                if (spawn.Team == member.Team && (spawn.transform.position - transform.position).sqrMagnitude < buyZoneRadius * buyZoneRadius)
+                if (spawn.Team == who.Team && (spawn.transform.position - who.transform.position).sqrMagnitude < buyZoneRadius * buyZoneRadius)
                 {
                     return true;
                 }
@@ -192,6 +222,15 @@ namespace ChokeHold.UI
                 return;
             }
 
+            if (Relay != null)
+            {
+                if (economy.CanAfford(Gameplay.Grenades.GrenadeSpec.Of(type).Price))
+                {
+                    Relay.BuyGrenade(type);
+                }
+                return;
+            }
+
             if (economy.Spend(Gameplay.Grenades.GrenadeSpec.Of(type).Price))
             {
                 grenades.Give(type);
@@ -202,6 +241,15 @@ namespace ChokeHold.UI
         {
             if (!open || data == null || loadout.Owns(data) || !CanBuyNow)
             {
+                return;
+            }
+
+            if (Relay != null)
+            {
+                if (economy.CanAfford(data.price))
+                {
+                    Relay.BuyWeapon(data);
+                }
                 return;
             }
 

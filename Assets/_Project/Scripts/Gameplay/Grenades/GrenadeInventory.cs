@@ -38,6 +38,9 @@ namespace ChokeHold.Gameplay.Grenades
 
         public event Action Changed;
 
+        /// <summary>Orice grenada aruncata de un jucator local: cine, ce, de unde, cu ce viteza (pentru retea).</summary>
+        public static event Action<TeamMember, GrenadeType, Vector3, Vector3> Thrown;
+
         public int Count(GrenadeType type) => counts[(int)type];
 
         public int Total
@@ -248,6 +251,7 @@ namespace ChokeHold.Gameplay.Grenades
             }
 
             GrenadeProjectile.Spawn(inHand, start, velocity, member);
+            Thrown?.Invoke(member, inHand, start, velocity);     // reteaua o arata si celorlalti
 
             counts[(int)inHand] = Mathf.Max(0, counts[(int)inHand] - 1);
             if (counts[(int)inHand] == 0)

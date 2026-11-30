@@ -17,28 +17,32 @@ namespace ChokeHold.Gameplay.Grenades
         /// <summary>Tot in afara de hitbox-uri, mainile FP si grenadele (Ignore Raycast).</summary>
         public static int WorldMask => ~LayerMask.GetMask("Hitbox", "FirstPerson", "Ignore Raycast", "UI", PropLayers.BlockName);
 
-        public static void Detonate(GrenadeType type, Vector3 position, Vector3 normal, TeamMember owner)
+        /// <summary>
+        /// Efectul grenadei. In retea fiecare calculator simuleaza grenada (fum, flash, orbirea cu ace a jucatorului
+        /// lui), dar damage-ul il da doar simularea celui care a aruncat-o (dealsDamage), prin server.
+        /// </summary>
+        public static void Detonate(GrenadeType type, Vector3 position, Vector3 normal, TeamMember owner, bool dealsDamage = true)
         {
             switch (type)
             {
-                case GrenadeType.Frag: Frag(position); break;
+                case GrenadeType.Frag: Frag(position, dealsDamage); break;
                 case GrenadeType.Smoke: SmokeCloud.Create(position); break;
                 case GrenadeType.Flash: Flash(position); break;
-                case GrenadeType.Molotov: FireArea.Create(position, normal, owner); break;
-                case GrenadeType.Needle: Needle(position); break;
+                case GrenadeType.Molotov: FireArea.Create(position, normal, owner, dealsDamage); break;
+                case GrenadeType.Needle: Needle(position, dealsDamage); break;
             }
         }
 
         // ------------------------------------------------------------------
 
-        private static void Frag(Vector3 position)
+        private static void Frag(Vector3 position, bool dealsDamage)
         {
             GrenadeFx.Explosion(position, 1f);
             foreach (TeamMember member in Snapshot())
             {
                 Vector3 body = member.transform.position + Vector3.up * 1f;
                 float distance = Vector3.Distance(position, body);
-                if (distance < FragRadius && Visible(position, body, member))
+                if (dealsDamage && distance < FragRadius && Visible(position, body, member))
                 {
                     float falloff = 1f - distance / FragRadius;
                     member.Health.TakeDamage(FragDamage * falloff);
@@ -85,7 +89,7 @@ namespace ChokeHold.Gameplay.Grenades
             }
         }
 
-        private static void Needle(Vector3 position)
+        private static void Needle(Vector3 position, bool dealsDamage)
         {
             // acele: linii scurte care ies in toate partile si se opresc in pereti
             GameObject root = new GameObject("FX_Needles");
@@ -126,7 +130,10 @@ namespace ChokeHold.Gameplay.Grenades
 
                 // mai aproape = mai multe ace (8 la cativa centimetri, 1-2 la marginea razei)
                 int needles = Mathf.Clamp(Mathf.RoundToInt(Mathf.Lerp(8f, 1f, distance / NeedleRange)), 1, 8);
-                member.Health.TakeDamage(NeedleDamage * Mathf.Min(needles, NeedleDamageCap));
+                if (dealsDamage)
+                {
+                    member.Health.TakeDamage(NeedleDamage * Mathf.Min(needles, NeedleDamageCap));
+                }
 
                 GrenadeScreenEffects screen = member.GetComponent<GrenadeScreenEffects>();
                 if (screen == null || eye == null)
@@ -333,12 +340,16 @@ namespace ChokeHold.Gameplay.Grenades
         private float nextTick;
         private bool dying;
 
-        public static FireArea Create(Vector3 position, Vector3 normal, TeamMember owner)
+        /// <summary>False pe copia din retea a focului (damage-ul il da doar focul celui care a aruncat).</summary>
+        private bool dealsDamage = true;
+
+        public static FireArea Create(Vector3 position, Vector3 normal, TeamMember owner, bool dealsDamage = true)
         {
             GameObject root = new GameObject("FX_Fire");
             root.transform.position = position;
             FireArea fire = root.AddComponent<FireArea>();
             fire.born = Time.time;
+            fire.dealsDamage = dealsDamage;
 
             // stropi de sticla si o flacara mare la impact
             GrenadeFx.Explosion(position, 0.45f);
@@ -456,6 +467,10 @@ namespace ChokeHold.Gameplay.Grenades
                 {
                     burning.Add(m);
                 }
+            }
+            if (!dealsDamage)
+            {
+                return;
             }
             foreach (TeamMember m in burning)
             {

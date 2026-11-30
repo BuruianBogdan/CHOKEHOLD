@@ -559842,6 +559842,7 @@ GameObject:
   - component: {fileID: 1717375305}
   - component: {fileID: 1717375304}
   - component: {fileID: 1717375303}
+  - component: {fileID: 1717375307}
   m_Layer: 0
   m_Name: Network
   m_TagString: Untagged
@@ -559864,7 +559865,6 @@ MonoBehaviour:
   playerPrefab: {fileID: 724447362467926558, guid: cf9830268a343ec469436e4ba91c4e09, type: 3}
   matchStatePrefab: {fileID: 565579093927467499, guid: e914af6df8e821e4696c659c4dad184f, type: 3}
   port: 7777
-  waitingCamera: {fileID: 433107753}
 --- !u!114 &1717375304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -559954,6 +559954,22 @@ Transform:
   - {fileID: 433107756}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1717375307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717375302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f52a91f066a459945b4fcebec38b2384, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.Gameplay.SpectatorCamera
+  cameraObject: {fileID: 433107753}
+  deathDelay: 2
+  shoulderOffset: {x: 0.45, y: 1.75, z: -2.6}
+  follow: 10
 --- !u!1 &1717471394
 GameObject:
   m_ObjectHideFlags: 0

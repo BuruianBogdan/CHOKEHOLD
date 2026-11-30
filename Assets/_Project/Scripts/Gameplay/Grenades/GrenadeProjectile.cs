@@ -21,7 +21,10 @@ namespace ChokeHold.Gameplay.Grenades
 
         public GrenadeType Type => type;
 
-        public static GrenadeProjectile Spawn(GrenadeType type, Vector3 position, Vector3 velocity, TeamMember owner)
+        /// <summary>Copia din retea a grenadei altui jucator: aceleasi efecte, fara damage.</summary>
+        private bool replica;
+
+        public static GrenadeProjectile Spawn(GrenadeType type, Vector3 position, Vector3 velocity, TeamMember owner, bool replica = false)
         {
             GameObject go = GrenadeFx.CreateModel(type);
             go.name = $"Thrown_{GrenadeSpec.Of(type).Prefab}";
@@ -60,6 +63,7 @@ namespace ChokeHold.Gameplay.Grenades
             GrenadeProjectile projectile = go.AddComponent<GrenadeProjectile>();
             projectile.type = type;
             projectile.owner = owner;
+            projectile.replica = replica;
             projectile.body = body;
             return projectile;
         }
@@ -130,7 +134,7 @@ namespace ChokeHold.Gameplay.Grenades
         private void Detonate(Vector3 position, Vector3 normal)
         {
             detonated = true;
-            GrenadeEffects.Detonate(type, position + Vector3.up * 0.06f, normal, owner);
+            GrenadeEffects.Detonate(type, position + Vector3.up * 0.06f, normal, owner, !replica);
 
             if (type == GrenadeType.Smoke)
             {

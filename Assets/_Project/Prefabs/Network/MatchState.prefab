@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 6326844229874883613}
   - component: {fileID: 4263204353508799038}
   - component: {fileID: 2101368176896295706}
+  - component: {fileID: 3898012964337282022}
+  - component: {fileID: 2287776725572579936}
   m_Layer: 0
   m_Name: MatchState
   m_TagString: Untagged
@@ -86,4 +88,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ba56f42ac03a0540b57d7c3c94f216b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.Networking.NetworkCombat
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &3898012964337282022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565579093927467499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bd94c2cb800b02458ddff9cd05624cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.Networking.NetworkJammer
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &2287776725572579936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565579093927467499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6712cb5a1dcfbd4c9ac930000e389cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.Networking.NetworkWorld
   ShowTopMostFoldoutHeaderGroup: 1

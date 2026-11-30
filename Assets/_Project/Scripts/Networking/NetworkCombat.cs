@@ -88,6 +88,18 @@ namespace ChokeHold.Networking
             }
 
             ApplyAndBroadcast(target, kind, id, damage);
+
+            // kill facut de un client: recompensa o da serverul (banii clientului sunt pe copia lui de aici)
+            if (target.IsDead)
+            {
+                NetworkObject shooter = NetworkManager.SpawnManager.GetPlayerNetworkObject(sender);
+                PlayerEconomy shooterEconomy = shooter != null ? shooter.GetComponent<PlayerEconomy>() : null;
+                NetworkPlayer shooterPlayer = shooter != null ? shooter.GetComponent<NetworkPlayer>() : null;
+                if (shooterEconomy != null && shooterEconomy.GetComponent<Health>() != target)
+                {
+                    shooterEconomy.CreditKill(target, shooterPlayer != null ? shooterPlayer.CurrentWeapon : null);
+                }
+            }
         }
 
         /// <summary>Verificari de baza: cel care loveste e in joc si viu, runda nu s-a terminat, valori normale.</summary>
@@ -193,34 +205,11 @@ namespace ChokeHold.Networking
         {
             sceneTargets.Clear();
             sceneIndex.Clear();
-            List<(string path, Health health)> found = new List<(string, Health)>();
-            foreach (Health health in FindObjectsByType<Health>(FindObjectsInactive.Include))
-            {
-                if (!health.gameObject.scene.IsValid() || health.GetComponentInParent<NetworkObject>(true) != null)
-                {
-                    continue;
-                }
-                found.Add((HierarchyKey(health.transform), health));
-            }
-
-            found.Sort((a, b) => string.CompareOrdinal(a.path, b.path));
-            foreach ((string _, Health health) in found)
+            foreach (Health health in NetworkIds.Ordered<Health>(h => h.GetComponentInParent<NetworkObject>(true) == null))
             {
                 sceneIndex[health] = sceneTargets.Count;
                 sceneTargets.Add(health);
             }
-        }
-
-        private static string HierarchyKey(Transform t)
-        {
-            List<string> parts = new List<string>();
-            for (Transform current = t; current != null; current = current.parent)
-            {
-                parts.Add(current.GetSiblingIndex().ToString("D5"));
-            }
-            parts.Add(t.gameObject.scene.buildIndex.ToString("D3"));
-            parts.Reverse();
-            return string.Join("/", parts);
         }
     }
 }

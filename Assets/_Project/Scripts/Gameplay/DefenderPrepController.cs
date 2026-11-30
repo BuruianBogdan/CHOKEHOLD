@@ -31,6 +31,15 @@ namespace ChokeHold.Gameplay
 
         private readonly RaycastHit[] hits = new RaycastHit[16];
 
+        /// <summary>Reteaua afla de fiecare intarire si baricada facuta aici si o arata tuturor.</summary>
+        public interface INetwork
+        {
+            void Reinforced(Destructible wall);
+            void Built(BarricadePoint point);
+        }
+
+        public static INetwork Network { get; set; }
+
         public int ReinforcementsLeft { get; private set; }
         public int BarricadesLeft { get; private set; }
         public bool IsActing { get; private set; }
@@ -124,11 +133,13 @@ namespace ChokeHold.Gameplay
             {
                 wall.Reinforce();
                 ReinforcementsLeft--;
+                Network?.Reinforced(wall);
             }
             else if (target is BarricadePoint point)
             {
                 point.Build();
                 BarricadesLeft--;
+                Network?.Built(point);
             }
 
             CancelAction();
@@ -144,7 +155,7 @@ namespace ChokeHold.Gameplay
             }
 
             // Oprirea jammer-ului foloseste aceeasi tasta si are prioritate.
-            if (jammer != null && jammer.IsDisabling)
+            if (jammer != null && jammer.IsActing)
             {
                 return false;
             }

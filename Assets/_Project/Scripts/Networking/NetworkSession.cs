@@ -27,13 +27,13 @@ namespace ChokeHold.Networking
         [Tooltip("Starea rundei trimisa clientilor (NetworkRoundState); o creeaza serverul.")]
         [SerializeField] private GameObject matchStatePrefab;
         [SerializeField] private ushort port = DefaultPort;
-        [Tooltip("Camera de deasupra hartii, cat timp nu exista jucator local (conectare, deconectare).")]
-        [SerializeField] private GameObject waitingCamera;
 
         private NetworkManager manager;
         private string joinAddress;
         private string netLogPath;
         private bool testWalk;
+        private bool testPlant;
+        private int testPlantRound;
         private float nextLog;
         private string status = string.Empty;
         private float statusUntil;
@@ -125,6 +125,9 @@ namespace ChokeHold.Networking
                     case "-testwalk":
                         testWalk = true;
                         break;
+                    case "-testplant":
+                        testPlant = true;
+                        break;
                 }
             }
 #if UNITY_EDITOR
@@ -183,16 +186,6 @@ namespace ChokeHold.Networking
 
         private void Update()
         {
-            if (waitingCamera != null)
-            {
-                RoundManager rounds = RoundManager.Instance;
-                bool noPlayer = rounds == null || rounds.LocalPlayer == null;
-                if (waitingCamera.activeSelf != noPlayer)
-                {
-                    waitingCamera.SetActive(noPlayer);
-                }
-            }
-
             if (netLogPath != null && Time.unscaledTime >= nextLog)
             {
                 nextLog = Time.unscaledTime + 1f;
@@ -202,6 +195,39 @@ namespace ChokeHold.Networking
             if (testWalk)
             {
                 TestWalk();
+            }
+
+            if (testPlant)
+            {
+                TestPlant();
+            }
+        }
+
+        /// <summary>
+        /// Doar pentru teste (-testplant): cand incepe o runda in care sunt doi oameni, atacatorul local merge la
+        /// jammer-ul A si il porneste (tasta [F] tinuta din cod).
+        /// </summary>
+        private void TestPlant()
+        {
+            RoundManager rounds = RoundManager.Instance;
+            TeamMember local = rounds != null ? rounds.LocalPlayer : null;
+            SignalJammerController jammer = rounds != null ? rounds.Jammer : null;
+            if (local == null || jammer == null || local.Team != Team.Attackers || manager.ConnectedClientsIds.Count < 2)
+            {
+                return;
+            }
+
+            if (rounds.Phase == RoundPhase.Live && testPlantRound != rounds.RoundNumber && !jammer.IsActive)
+            {
+                testPlantRound = rounds.RoundNumber;
+                SignalJammerNode node = jammer.NodeAt(0);
+                local.Respawn(node.Position + node.transform.forward * 1.4f + Vector3.up * 0.05f, Quaternion.LookRotation(-node.transform.forward));
+                jammer.ForceHold = true;
+            }
+
+            if (jammer.IsActive || rounds.Phase != RoundPhase.Live)
+            {
+                jammer.ForceHold = false;
             }
         }
 
@@ -225,13 +251,25 @@ namespace ChokeHold.Networking
             if (rounds != null)
             {
                 sb.Append($" phase={rounds.Phase} left={rounds.PhaseTimeRemaining:F1} round={rounds.RoundNumber} score={rounds.AttackerScore}-{rounds.DefenderScore}");
+                SignalJammerController jammer = rounds.Jammer;
+                if (jammer != null)
+                {
+                    sb.Append($" jammer={(jammer.ActiveNode != null ? jammer.ActiveNode.SiteId : "-")} acting={(jammer.ActingMember != null ? jammer.ActingMember.name : "-")}");
+                }
             }
+            int doorsOpen = 0;
+            foreach (SimpleDoor door in FindObjectsByType<SimpleDoor>())
+            {
+                if (door.IsOpen) doorsOpen++;
+            }
+            sb.Append($" doorsOpen={doorsOpen} grenades={FindObjectsByType<Gameplay.Grenades.GrenadeProjectile>().Length}");
             sb.AppendLine();
             foreach (NetworkPlayer player in FindObjectsByType<NetworkPlayer>())
             {
                 Transform t = player.transform;
                 Health hp = player.GetComponent<Health>();
-                sb.AppendLine($"  {player.name} owner={player.OwnerClientId} mine={player.IsOwner} team={player.Team} hp={hp.CurrentHealth:F0}{(hp.IsDead ? " MORT" : "")} pos=({t.position.x:F2},{t.position.y:F2},{t.position.z:F2}) yaw={t.eulerAngles.y:F0} weapon={player.WeaponId}");
+                PlayerEconomy cash = player.GetComponent<PlayerEconomy>();
+                sb.AppendLine($"  {player.name} owner={player.OwnerClientId} mine={player.IsOwner} team={player.Team} hp={hp.CurrentHealth:F0}{(hp.IsDead ? " MORT" : "")} money={(cash != null ? cash.Money : -1)} pos=({t.position.x:F2},{t.position.y:F2},{t.position.z:F2}) yaw={t.eulerAngles.y:F0} weapon={player.WeaponId}");
             }
             foreach (TeamMember member in TeamMember.All)
             {
