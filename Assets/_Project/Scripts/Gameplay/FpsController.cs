@@ -457,7 +457,9 @@ namespace ChokeHold.Gameplay
             {
                 LastFallDamage = damage;
                 stamina = Mathf.Max(stamina, jumpStamina);
+                Health.Attribute(GetComponent<TeamMember>(), "cadere");
                 health.TakeDamage(damage);
+                Health.ClearAttribution();
             }
             Landed?.Invoke(impactSpeed, LastFallDamage);
         }

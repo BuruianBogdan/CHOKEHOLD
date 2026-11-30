@@ -25,11 +25,11 @@ namespace ChokeHold.Gameplay.Grenades
         {
             switch (type)
             {
-                case GrenadeType.Frag: Frag(position, dealsDamage); break;
+                case GrenadeType.Frag: Health.Attribute(owner, "grenada"); Frag(position, dealsDamage); Health.ClearAttribution(); break;
                 case GrenadeType.Smoke: SmokeCloud.Create(position); break;
                 case GrenadeType.Flash: Flash(position); break;
                 case GrenadeType.Molotov: FireArea.Create(position, normal, owner, dealsDamage); break;
-                case GrenadeType.Needle: Needle(position, dealsDamage); break;
+                case GrenadeType.Needle: Health.Attribute(owner, "Acepini"); Needle(position, dealsDamage); Health.ClearAttribution(); break;
             }
         }
 
@@ -342,6 +342,7 @@ namespace ChokeHold.Gameplay.Grenades
 
         /// <summary>False pe copia din retea a focului (damage-ul il da doar focul celui care a aruncat).</summary>
         private bool dealsDamage = true;
+        private TeamMember owner;
 
         public static FireArea Create(Vector3 position, Vector3 normal, TeamMember owner, bool dealsDamage = true)
         {
@@ -350,6 +351,7 @@ namespace ChokeHold.Gameplay.Grenades
             FireArea fire = root.AddComponent<FireArea>();
             fire.born = Time.time;
             fire.dealsDamage = dealsDamage;
+            fire.owner = owner;
 
             // stropi de sticla si o flacara mare la impact
             GrenadeFx.Explosion(position, 0.45f);
@@ -474,7 +476,9 @@ namespace ChokeHold.Gameplay.Grenades
             }
             foreach (TeamMember m in burning)
             {
+                Health.Attribute(owner, "molotov");
                 m.Health.TakeDamage(DamagePerSecond * Tick);
+                Health.ClearAttribution();
             }
         }
 

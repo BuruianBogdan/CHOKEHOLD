@@ -30,6 +30,11 @@ namespace ChokeHold.Networking
         {
             IndexSceneTargets();
             Health.Router = this;
+            if (IsServer && MatchStats.Instance != null)
+            {
+                stats = MatchStats.Instance;
+                stats.Killed += OnServerKill;
+            }
         }
 
         public override void OnNetworkDespawn()
@@ -38,6 +43,50 @@ namespace ChokeHold.Networking
             {
                 Health.Router = null;
             }
+            if (stats != null)
+            {
+                stats.Killed -= OnServerKill;
+                stats = null;
+            }
+        }
+
+        private MatchStats stats;
+
+        // ------------------------------------------------------------------
+        // Kill feed: serverul numara kill-ul si il trimite clientilor
+        // ------------------------------------------------------------------
+
+        private void OnServerKill(KillInfo info)
+        {
+            byte killerKind = 255;
+            ulong killerId = 0;
+            if (info.Killer != null)
+            {
+                TryGetKey(info.Killer.Health, out killerKind, out killerId);
+            }
+            if (info.Victim == null || !TryGetKey(info.Victim.Health, out byte victimKind, out ulong victimId))
+            {
+                return;
+            }
+            KillRpc(killerKind, killerId, victimKind, victimId, info.Weapon ?? string.Empty, info.Headshot);
+        }
+
+        [Rpc(SendTo.NotServer)]
+        private void KillRpc(byte killerKind, ulong killerId, byte victimKind, ulong victimId, string weapon, bool headshot)
+        {
+            if (MatchStats.Instance == null)
+            {
+                return;
+            }
+            Health killer = killerKind == 255 ? null : Resolve(killerKind, killerId);
+            Health victim = Resolve(victimKind, victimId);
+            MatchStats.Instance.ApplyKill(new KillInfo
+            {
+                Killer = killer != null ? killer.GetComponent<TeamMember>() : null,
+                Victim = victim != null ? victim.GetComponent<TeamMember>() : null,
+                Weapon = weapon,
+                Headshot = headshot,
+            });
         }
 
         public override void OnDestroy()
@@ -62,17 +111,20 @@ namespace ChokeHold.Networking
 
             if (IsServer)
             {
+                target.NoteAttacker(Health.PendingAttacker, Health.PendingWeapon, Health.PendingHeadshot);
                 ApplyAndBroadcast(target, kind, id, damage);
             }
             else
             {
-                DamageRequestRpc(kind, id, damage);
+                DamageRequestRpc(kind, id, damage, Health.PendingWeapon ?? string.Empty, Health.PendingHeadshot,
+                    Health.PendingAttacker != null && Health.PendingAttacker.IsLocalPlayer);
             }
             return true;
         }
 
         [Rpc(SendTo.Server)]
-        private void DamageRequestRpc(byte kind, ulong id, float damage, RpcParams rpcParams = default)
+        private void DamageRequestRpc(byte kind, ulong id, float damage, string weapon, bool headshot, bool byMe,
+            RpcParams rpcParams = default)
         {
             ulong sender = rpcParams.Receive.SenderClientId;
             Health target = Resolve(kind, id);
@@ -87,6 +139,8 @@ namespace ChokeHold.Networking
                 return;
             }
 
+            NetworkObject attacker = byMe ? NetworkManager.SpawnManager.GetPlayerNetworkObject(sender) : null;
+            target.NoteAttacker(attacker != null ? attacker.GetComponent<TeamMember>() : null, weapon, headshot);
             ApplyAndBroadcast(target, kind, id, damage);
 
             // kill facut de un client: recompensa o da serverul (banii clientului sunt pe copia lui de aici)

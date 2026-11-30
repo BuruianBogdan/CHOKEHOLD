@@ -533631,6 +533631,8 @@ GameObject:
   - component: {fileID: 1635451121}
   - component: {fileID: 1635451120}
   - component: {fileID: 1635451124}
+  - component: {fileID: 1635451126}
+  - component: {fileID: 1635451125}
   m_Layer: 0
   m_Name: GameMode
   m_TagString: Untagged
@@ -533735,6 +533737,30 @@ MonoBehaviour:
   overloadDelay: 10
   releaseDelay: 2.5
   beaconReach: 4
+--- !u!114 &1635451125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635451118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfdb5c710f34df1458564fab6ba4ce5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.UI.MatchScreens
+--- !u!114 &1635451126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635451118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7c2c2e2934202e46abc59276b0c1767, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChokeHold.Gameplay.MatchStats
 --- !u!1 &1635522000
 GameObject:
   m_ObjectHideFlags: 0

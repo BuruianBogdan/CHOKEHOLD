@@ -544,7 +544,10 @@ namespace ChokeHold.Gameplay
             // in retea damage-ul il aplica serverul (vine inapoi peste cateva milisecunde): kill-ul se numara
             // de pe acum daca lovitura e mortala, ca recompensa si mesajele sa nu astepte raspunsul
             bool lethal = !targetHealth.Invulnerable && targetHealth.CurrentHealth - total <= 0f;
+            Health.Attribute(GetComponentInParent<TeamMember>(), data != null ? data.displayName : "arma",
+                !melee && zone != null && zone.Multiplier > 1.5f);
             targetHealth.TakeDamage(total);
+            Health.ClearAttribution();
 
             Ragdoll ragdoll = targetHealth.GetComponentInChildren<Ragdoll>();
             if (ragdoll != null)

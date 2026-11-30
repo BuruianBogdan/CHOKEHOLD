@@ -6,13 +6,38 @@ compensation și fără validarea mișcării pe server.
 
 ## Cum pornești
 
+Jocul pornește în **meniul principal**. Acolo îți scrii numele (se ține minte) și alegi:
+
+| Buton | Ce face |
+|---|---|
+| Joc singur (cu ținte) | Meciul pornește direct, doar cu țintele de antrenament |
+| Găzduiește un meci | Intri în **lobby** (încălzire). Meniul îți arată adresa ta din rețeaua locală, pe care o dai prietenilor |
+| Intră | Te conectezi la adresa scrisă (ultima adresă se ține minte) |
+| Ieșire | Închide jocul |
+
+Din linia de comandă (servere, teste), fără meniu:
+
 | Ce | Cum |
 |---|---|
-| Joc singur | Pornești normal. Ești host-ul și singurul jucător, totul merge ca înainte |
-| Host | `CHOKEHOLD.exe -host` (implicit). Ascultă pe portul UDP **7777** |
-| Client | `CHOKEHOLD.exe -join 192.168.1.20` (adresa host-ului) |
+| Host cu lobby | `CHOKEHOLD.exe -host` (portul UDP **7777**) |
+| Client | `CHOKEHOLD.exe -join 192.168.1.20` |
 | Alt port | `-port 7800`, la host și la client |
-| În editor | Meniul **CHOKEHOLD → Network**: `Play As Host` sau `Play As Client (127.0.0.1)` |
+| În editor, pe hartă | Meniul **CHOKEHOLD → Network**: `Play As Host` (fără lobby) sau `Play As Client (127.0.0.1)` |
+
+## Meciul
+
+- **Lobby (încălzire).** Prietenii intră pe rând, fiecare se poate mișca și trage. Cine moare revine
+  după 3 s. **[M]** schimbă echipa (maximum 5 pe echipă). Host-ul pornește meciul cu **[Enter]**.
+- **Pregătirea.** La începutul fiecărei runde nimeni nu poate răni un jucător, ca în freeze time-ul din
+  CS: fără spawn-kill pe atacatorii înghețați. Pereții, baricadele și țintele se pot lovi.
+- **Scoreboard (ține apăsat Tab).** Pentru fiecare echipă arată numele, kill-urile, morțile, ping-ul și
+  banii coechipierilor.
+- **Kill feed (dreapta sus).** Cine pe cine, cu ce armă, dacă a fost în cap. Arată și căderile, grenadele
+  și focul.
+- **Rezultate.** La final apar câștigătorul, scorul, istoria rundelor și cei mai buni jucători. Host-ul
+  poate porni un meci nou (**[Enter]**), iar oricine se poate întoarce în meniul principal.
+- **Ieșirea.** Din **Esc → Meniu principal**. Dacă host-ul iese, clienții văd mesajul și revin în meniu
+  după 4 s.
 
 Ca să joci cu un prieten prin internet, host-ul trebuie să deschidă portul UDP 7777 în router și în
 Windows Firewall. În rețeaua locală (LAN) e suficientă adresa IP locală a host-ului.
@@ -65,7 +90,8 @@ anti-cheat: un client modificat ar putea trimite lovituri false.
 - **Grenadele.** Traiectoria e simulată pe fiecare calculator, deci poate diferi foarte puțin între ei.
   Damage-ul vine numai din simularea celui care a aruncat.
 - **Muniția și reîncărcarea** rămân la client. Serverul verifică doar damage-ul, nu numărul de gloanțe.
-- **Ecranele de meniu, lobby, scoreboard și rezultate** nu există încă (pasul următor din plan).
+- **Statisticile** (kill-uri, morți) vin kill cu kill. Cine intră în mijlocul meciului vede doar
+  kill-urile de după intrarea lui.
 
 ## Fișiere
 
@@ -78,6 +104,11 @@ anti-cheat: un client modificat ar putea trimite lovituri false.
 - `Scripts/Networking/NetworkWorld.cs`: uși, întăriri, baricade, grenade.
 - `Scripts/Networking/NetworkIds.cs`: numerotarea obiectelor din scenă, la fel pe toate calculatoarele.
 - `Scripts/Gameplay/SpectatorCamera.cs`: vederea de sus până te conectezi și spectatorul după moarte.
+- `Scripts/Gameplay/MatchStats.cs`: kill-urile și morțile din meci.
+- `Scripts/UI/MatchScreens.cs`: kill feed, scoreboard, lobby, rezultate.
+- `Scripts/UI/MainMenu.cs` și `Scenes/MainMenu.unity`: meniul principal. Scena se creează și Build
+  Settings se configurează din **CHOKEHOLD → Menu → Setup Main Menu And Build Scenes**.
+- `Scripts/Networking/GameFlow.cs`: trecerea între meniu și hartă.
 
 `NetworkRoundState`, `NetworkCombat`, `NetworkJammer` și `NetworkWorld` stau pe prefab-ul `MatchState`,
 creat de server la pornire.

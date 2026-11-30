@@ -87,7 +87,7 @@ namespace ChokeHold.Networking
 
         private void Apply(Snapshot s)
         {
-            if (s.Round <= 0 || rounds == null)
+            if (rounds == null || (s.Round <= 0 && (RoundPhase)s.Phase != RoundPhase.Warmup))
             {
                 return;     // serverul n-a pornit inca prima runda
             }

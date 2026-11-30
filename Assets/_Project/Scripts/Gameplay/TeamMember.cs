@@ -42,6 +42,28 @@ namespace ChokeHold.Gameplay
 
         /// <summary>Un om (local sau din retea), nu o tinta de antrenament.</summary>
         public bool IsHuman => fpsController != null;
+
+        private string displayName;
+
+        /// <summary>Numele din scoreboard si kill feed (al jucatorului din meniu; tintele: "Tinta ...").</summary>
+        public string DisplayName
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(displayName))
+                {
+                    return displayName;
+                }
+                if (!name.StartsWith("Dummy_"))
+                {
+                    return name.Replace('_', ' ');
+                }
+                // tintele: "Dummy_Defender_SiteA" -> "Tinta SiteA" (echipa se vede din culoare si tabel)
+                string rest = name.Substring(6).Replace("Defender_", string.Empty).Replace("Attacker_", string.Empty);
+                return "Tinta " + rest.Replace('_', ' ');
+            }
+            set => displayName = value;
+        }
         public bool RespawnsAtSpawnPoint => respawnAtSpawnPoint;
 
         /// <summary>

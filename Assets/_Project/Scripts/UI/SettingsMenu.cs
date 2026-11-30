@@ -146,7 +146,8 @@ namespace ChokeHold.UI
             hint.color = new Color(0.7f, 0.72f, 0.75f);
             hint.text = "Pas: click 0,05  ·  Shift + click 0,5  ·  Ctrl + click 0,01  ·  scara clasica: 0,022° pe count";
 
-            MakeButton(panelRect, "Close", new Vector2(0f, -215f), new Vector2(300f, 56f), () => SetOpen(false)).text = "Inapoi  [Esc]";
+            MakeButton(panelRect, "Close", new Vector2(-180f, -215f), new Vector2(320f, 56f), () => SetOpen(false)).text = "Inapoi  [Esc]";
+            MakeButton(panelRect, "Menu", new Vector2(180f, -215f), new Vector2(320f, 56f), Networking.GameFlow.ReturnToMenu).text = "Meniu principal";
 
             panel.SetActive(false);
         }

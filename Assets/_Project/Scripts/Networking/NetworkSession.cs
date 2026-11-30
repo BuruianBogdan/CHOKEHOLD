@@ -34,6 +34,10 @@ namespace ChokeHold.Networking
         private bool testWalk;
         private bool testPlant;
         private int testPlantRound;
+        private bool hostWithLobby;
+        private bool autoStart;
+        private bool fromMenu;
+        private float returnToMenuAt = -1f;
         private float nextLog;
         private string status = string.Empty;
         private float statusUntil;
@@ -53,6 +57,8 @@ namespace ChokeHold.Networking
 
             IsClientOnly = !string.IsNullOrEmpty(joinAddress);
             RoundManager.IsFollower = IsClientOnly;
+            // meci gazduit (din meniu sau -host): lobby de incalzire pana porneste host-ul meciul
+            RoundManager.UseWarmup = !IsClientOnly && hostWithLobby;
 
             // MatchState e inregistrat in lista DefaultNetworkPrefabs (o tine la zi Netcode in editor)
             manager.NetworkConfig.PlayerPrefab = playerPrefab;
@@ -115,6 +121,10 @@ namespace ChokeHold.Networking
                         break;
                     case "-host":
                         joinAddress = null;
+                        hostWithLobby = true;
+                        break;
+                    case "-autostart":
+                        autoStart = true;
                         break;
                     case "-port" when ushort.TryParse(next, out ushort p):
                         port = p;
@@ -130,8 +140,18 @@ namespace ChokeHold.Networking
                         break;
                 }
             }
+            bool fromCommandLine = Array.IndexOf(args, "-join") >= 0 || Array.IndexOf(args, "-host") >= 0;
+            if (!fromCommandLine && LaunchOptions.Mode != LaunchOptions.LaunchMode.None)
+            {
+                // ales in meniul principal
+                fromCommandLine = true;
+                joinAddress = LaunchOptions.Mode == LaunchOptions.LaunchMode.Join ? LaunchOptions.Address : null;
+                hostWithLobby = LaunchOptions.Mode == LaunchOptions.LaunchMode.Host;
+                port = LaunchOptions.Port;
+                fromMenu = true;
+            }
 #if UNITY_EDITOR
-            if (Array.IndexOf(args, "-join") < 0 && Array.IndexOf(args, "-host") < 0)
+            if (!fromCommandLine)
             {
                 joinAddress = UnityEditor.EditorPrefs.GetString(EditorJoinKey, string.Empty);
             }
@@ -175,6 +195,10 @@ namespace ChokeHold.Networking
 
             string reason = manager.DisconnectReason;
             Show(string.IsNullOrEmpty(reason) ? "Conexiunea cu host-ul s-a pierdut." : reason, 3600f);
+            if (fromMenu)
+            {
+                returnToMenuAt = Time.unscaledTime + 4f;     // mesajul ramane cateva secunde, apoi meniul
+            }
         }
 
         private void Show(string text, float seconds)
@@ -200,6 +224,19 @@ namespace ChokeHold.Networking
             if (testPlant)
             {
                 TestPlant();
+            }
+
+            // doar pentru teste (-autostart): meciul porneste singur cand intra al doilea jucator
+            if (autoStart && manager.IsServer && manager.ConnectedClientsIds.Count >= 2 &&
+                RoundManager.Instance != null && RoundManager.Instance.Phase == RoundPhase.Warmup)
+            {
+                RoundManager.Instance.StartMatch();
+            }
+
+            if (returnToMenuAt > 0f && Time.unscaledTime >= returnToMenuAt)
+            {
+                returnToMenuAt = -1f;
+                GameFlow.ReturnToMenu();
             }
         }
 

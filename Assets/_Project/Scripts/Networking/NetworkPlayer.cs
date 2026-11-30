@@ -39,9 +39,21 @@ namespace ChokeHold.Networking
         private readonly NetworkVariable<FixedString64Bytes> weaponId = new NetworkVariable<FixedString64Bytes>(
             default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
-        // banii: ii calculeaza serverul pe copia lui (PlayerEconomy), proprietarul ii vede (doar el)
+        // banii: ii calculeaza serverul pe copia lui (PlayerEconomy); scoreboard-ul arata banii coechipierilor
         private readonly NetworkVariable<int> money = new NetworkVariable<int>(
-            0, NetworkVariableReadPermission.Owner, NetworkVariableWritePermission.Server);
+            0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+        // numele ales in meniu (il trimite proprietarul) si ping-ul (masurat de server)
+        private readonly NetworkVariable<FixedString32Bytes> displayName = new NetworkVariable<FixedString32Bytes>(
+            default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+        private readonly NetworkVariable<int> ping = new NetworkVariable<int>(
+            0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+        private float nextPing;
+
+        public const string NameKey = "K17.PlayerName";
+
+        public int Money => money.Value;
+        public int Ping => ping.Value;
 
         private PlayerEconomy economy;
         private ChokeHold.UI.BuyMenu buyMenu;
@@ -87,6 +99,14 @@ namespace ChokeHold.Networking
                 weapon.ShotTraced += OnShotTraced;
             }
 
+            displayName.OnValueChanged += OnNameChanged;
+            if (IsOwner)
+            {
+                string chosen = PlayerPrefs.GetString(NameKey, string.Empty).Trim();
+                displayName.Value = string.IsNullOrEmpty(chosen) ? $"Jucator {OwnerClientId + 1}" : Truncate(chosen, 24);
+            }
+            ApplyName();
+
             if (IsOwner && !IsServer && economy != null)
             {
                 economy.IsMirror = true;
@@ -118,9 +138,70 @@ namespace ChokeHold.Networking
                 weapon.ShotTraced -= OnShotTraced;
             }
             money.OnValueChanged -= OnMoneyChanged;
+            displayName.OnValueChanged -= OnNameChanged;
             if (ReferenceEquals(ChokeHold.UI.BuyMenu.Relay, this))
             {
                 ChokeHold.UI.BuyMenu.Relay = null;
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // Nume, ping, schimbarea echipei in incalzire
+        // ------------------------------------------------------------------
+
+        private void OnNameChanged(FixedString32Bytes previous, FixedString32Bytes current) => ApplyName();
+
+        private void ApplyName()
+        {
+            string value = displayName.Value.ToString();
+            member.DisplayName = string.IsNullOrEmpty(value) ? $"Jucator {OwnerClientId + 1}" : value;
+        }
+
+        private static string Truncate(string value, int length) => value.Length <= length ? value : value.Substring(0, length);
+
+        /// <summary>Doar in incalzire: trece in cealalta echipa daca acolo sunt mai putin de 5 oameni.</summary>
+        public void RequestTeamSwitch() => TeamSwitchRpc();
+
+        [Rpc(SendTo.Server)]
+        private void TeamSwitchRpc()
+        {
+            RoundManager rounds = RoundManager.Instance;
+            if (rounds == null || rounds.Phase != RoundPhase.Warmup)
+            {
+                return;
+            }
+
+            Team other = member.Team == Team.Attackers ? Team.Defenders : Team.Attackers;
+            int there = 0;
+            foreach (NetworkPlayer p in FindObjectsByType<NetworkPlayer>())
+            {
+                if (p != this && p.team.Value == (int)other) there++;
+            }
+            if (there >= 5)
+            {
+                return;
+            }
+
+            team.Value = (int)other;
+            SpawnAtTeamStart();
+        }
+
+        private void UpdatePing()
+        {
+            if (Time.unscaledTime < nextPing)
+            {
+                return;
+            }
+            nextPing = Time.unscaledTime + 1f;
+            int rtt = 0;
+            if (OwnerClientId != NetworkManager.ServerClientId &&
+                NetworkManager.NetworkConfig.NetworkTransport is Unity.Netcode.Transports.UTP.UnityTransport transport)
+            {
+                rtt = (int)transport.GetCurrentRtt(OwnerClientId);
+            }
+            if (ping.Value != rtt)
+            {
+                ping.Value = rtt;
             }
         }
 
@@ -279,6 +360,11 @@ namespace ChokeHold.Networking
             if (IsServer && economy != null && money.Value != economy.Money)
             {
                 money.Value = economy.Money;
+            }
+
+            if (IsServer)
+            {
+                UpdatePing();
             }
         }
 

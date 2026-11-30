@@ -199,7 +199,7 @@ namespace ChokeHold.Gameplay
 
             GUIStyle style = new GUIStyle(GUI.skin.label) { fontSize = 20, alignment = TextAnchor.UpperCenter };
             style.normal.textColor = new Color(1f, 1f, 1f, 0.9f);
-            GUI.Label(new Rect(0f, Screen.height - 110f, Screen.width, 30f), $"SPECTATOR: {target.name}", style);
+            GUI.Label(new Rect(0f, Screen.height - 110f, Screen.width, 30f), $"SPECTATOR: {target.DisplayName}", style);
             style.fontSize = 14;
             style.normal.textColor = new Color(1f, 1f, 1f, 0.6f);
             GUI.Label(new Rect(0f, Screen.height - 82f, Screen.width, 24f), "click stanga / dreapta: alt coechipier", style);

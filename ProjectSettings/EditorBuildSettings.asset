@@ -6,8 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/GetStarted_Scene.unity
-    guid: 6888813f2bd9e4521b9b1343abf0c60f
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: 4116f52cd709968498a8e87d3258fa65
+  - enabled: 1
+    path: Assets/BlacksiteK17_Map_Greybox.unity
+    guid: c9e644d51af42460da23680cc89bc537
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -128,7 +128,7 @@ namespace ChokeHold.UI
                     break;
 
                 case RoundPhase.MatchEnd:
-                    ShowWinner("MECI TERMINAT - apasa [Enter] pentru un meci nou");
+                    messageText.text = string.Empty;        // ecranul de rezultate (ResultsScreen)
                     break;
 
                 default:
@@ -147,7 +147,7 @@ namespace ChokeHold.UI
                 $"\n<size=60%>{subtitle}</size>";
         }
 
-        private static string DescribeReason(RoundEndReason reason)
+        public static string DescribeReason(RoundEndReason reason)
         {
             switch (reason)
             {

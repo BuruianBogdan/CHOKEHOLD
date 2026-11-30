@@ -157,6 +157,8 @@ namespace ChokeHold.EditorTools
             gameMode.AddComponent<PressureState>();
             gameMode.AddComponent<DefenderPrepController>();
             gameMode.AddComponent<ChokeHold.UI.RoundHUD>();
+            gameMode.AddComponent<MatchStats>();                    // kill-uri si morti (scoreboard, kill feed)
+            gameMode.AddComponent<ChokeHold.UI.MatchScreens>();     // kill feed, scoreboard, lobby, rezultate
         }
 
         // ------------------------------------------------------------------

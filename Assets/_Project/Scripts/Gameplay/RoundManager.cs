@@ -12,7 +12,8 @@ namespace ChokeHold.Gameplay
         Live,         // runda in desfasurare, jammer-ul nepornit
         JammerActive, // Signal Jammer pornit, ruleaza timerul lui
         RoundEnd,     // pauza scurta cu rezultatul rundei
-        MatchEnd      // o echipa a castigat meciul
+        MatchEnd,     // o echipa a castigat meciul
+        Warmup        // lobby inainte de meci: lumea intra, alege echipa, se incalzeste; host-ul porneste meciul
     }
 
     public enum RoundEndReason
@@ -101,6 +102,27 @@ namespace ChokeHold.Gameplay
         /// (faza, timp, scor). Se seteaza inainte de Start.
         /// </summary>
         public static bool IsFollower { get; set; }
+
+        /// <summary>Meci in retea gazduit: incepe cu incalzirea (lobby) si porneste cand vrea host-ul.</summary>
+        public static bool UseWarmup { get; set; }
+
+        /// <summary>Castigatorul si motivul fiecarei runde din meciul curent (ecranul de rezultate).</summary>
+        public IReadOnlyList<(Team winner, RoundEndReason reason)> History => history;
+
+        private readonly List<(Team winner, RoundEndReason reason)> history = new List<(Team, RoundEndReason)>();
+        private readonly Dictionary<TeamMember, float> warmupDeaths = new Dictionary<TeamMember, float>();
+        private const float WarmupRespawn = 3f;
+
+        /// <summary>Host-ul porneste meciul din incalzire (sau unul nou dupa final).</summary>
+        public void StartMatch()
+        {
+            if (IsFollower || (Phase != RoundPhase.Warmup && Phase != RoundPhase.MatchEnd))
+            {
+                return;
+            }
+            warmupDeaths.Clear();
+            RestartMatch();
+        }
         public float JammerTime => jammerTime;
         public SignalJammerController Jammer => jammer;
         public DefenderPrepController Prep => prep;
@@ -126,11 +148,36 @@ namespace ChokeHold.Gameplay
         private void OnEnable()
         {
             TeamMember.AnyDied += OnMemberDied;
+            Health.CanBeDamaged = DamageAllowed;
+        }
+
+        /// <summary>
+        /// In pregatire (atacatorii inghetati la spawn, aparatorii pregatesc site-urile) nimeni nu poate rani un
+        /// jucator: fara spawn-kill pe atacatorii care nu se pot misca. Peretii, baricadele si tintele raman.
+        /// </summary>
+        private bool DamageAllowed(Health target)
+        {
+            if (Phase != RoundPhase.PreRound)
+            {
+                return true;
+            }
+            TeamMember member = target.GetComponent<TeamMember>();
+            if (member == null || !member.IsHuman)
+            {
+                return true;
+            }
+            // doar alt jucator nu te poate rani; caderea sau propria grenada da damage ca de obicei
+            TeamMember attacker = Health.PendingAttacker != null ? Health.PendingAttacker : target.LastAttacker;
+            return attacker == null || attacker == member || !attacker.IsHuman;
         }
 
         private void OnDisable()
         {
             TeamMember.AnyDied -= OnMemberDied;
+            if (Health.CanBeDamaged == (System.Func<Health, bool>)DamageAllowed)
+            {
+                Health.CanBeDamaged = null;
+            }
 
             if (Instance == this)
             {
@@ -150,7 +197,54 @@ namespace ChokeHold.Gameplay
                 LocalPlayer.SetTeam(playerTeam);
             }
 
+            if (UseWarmup)
+            {
+                SetFreeze(false);
+                SetPhase(RoundPhase.Warmup, 0f);
+                return;
+            }
+
             StartRound();
+        }
+
+        /// <summary>In incalzire cine moare revine la spawn-ul echipei dupa cateva secunde.</summary>
+        private void UpdateWarmup()
+        {
+            if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame && !PlayerInputGate.Blocked)
+            {
+                StartMatch();
+                return;
+            }
+
+            if (warmupDeaths.Count == 0)
+            {
+                return;
+            }
+
+            SpawnPoint[] spawnPoints = FindObjectsByType<SpawnPoint>();
+            foreach (TeamMember member in new List<TeamMember>(warmupDeaths.Keys))
+            {
+                if (member == null)
+                {
+                    warmupDeaths.Remove(member);
+                    continue;
+                }
+                if (Time.time - warmupDeaths[member] < WarmupRespawn)
+                {
+                    continue;
+                }
+                warmupDeaths.Remove(member);
+                if (!member.RespawnsAtSpawnPoint)
+                {
+                    member.RespawnAtStart();
+                    continue;
+                }
+                SpawnPoint point = FindSpawnPoint(spawnPoints, member.Team, UnityEngine.Random.Range(0, 5));
+                if (point != null)
+                {
+                    member.Respawn(point.transform.position, point.transform.rotation);
+                }
+            }
         }
 
         private void Update()
@@ -159,6 +253,12 @@ namespace ChokeHold.Gameplay
             {
                 // intre doua stari primite de la server timpul curge local, ca ceasul sa nu sara
                 PhaseTimeRemaining = Mathf.Max(0f, PhaseTimeRemaining - Time.deltaTime);
+                return;
+            }
+
+            if (Phase == RoundPhase.Warmup)
+            {
+                UpdateWarmup();
                 return;
             }
 
@@ -187,6 +287,7 @@ namespace ChokeHold.Gameplay
                 case RoundPhase.PreRound:
                     SetFreeze(false);
                     SetPhase(RoundPhase.Live, roundTime);
+                    CheckElimination();     // o echipa intreaga moarta inainte (ex. cazaturi): runda se termina acum
                     break;
 
                 case RoundPhase.Live:
@@ -282,6 +383,14 @@ namespace ChokeHold.Gameplay
         {
             bool newRound = round != RoundNumber;
             RoundPhase previous = Phase;
+            if (round < RoundNumber || (newRound && round == 1) || phase == RoundPhase.Warmup)
+            {
+                history.Clear();       // meci nou (sau incalzire)
+            }
+            if (phase == RoundPhase.RoundEnd && history.Count < round)
+            {
+                history.Add((lastWinner, lastReason));
+            }
             RoundNumber = round;
             AttackerScore = attackers;
             DefenderScore = defenders;
@@ -340,6 +449,7 @@ namespace ChokeHold.Gameplay
             DefenderScore = 0;
             RoundNumber = 0;
             matchIsOver = false;
+            history.Clear();
 
             StartRound();
         }
@@ -353,6 +463,7 @@ namespace ChokeHold.Gameplay
 
             LastWinner = winner;
             LastEndReason = reason;
+            history.Add((winner, reason));
 
             if (winner == Team.Attackers)
             {
@@ -383,7 +494,18 @@ namespace ChokeHold.Gameplay
             PhaseChanged?.Invoke(phase);
         }
 
-        private void OnMemberDied(TeamMember _)
+        private void OnMemberDied(TeamMember member)
+        {
+            if (!IsFollower && Phase == RoundPhase.Warmup)
+            {
+                warmupDeaths[member] = Time.time;
+                return;
+            }
+
+            CheckElimination();
+        }
+
+        private void CheckElimination()
         {
             if (IsFollower || (Phase != RoundPhase.Live && Phase != RoundPhase.JammerActive))
             {

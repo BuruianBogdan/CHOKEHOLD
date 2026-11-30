@@ -41,14 +41,53 @@ namespace ChokeHold.Gameplay
 
         public static IDamageRouter Router { get; set; }
 
+        // ------------------------------------------------------------------
+        // Cine a dat lovitura (kill feed, scoreboard): cel care loveste o anunta inainte de TakeDamage
+        // ------------------------------------------------------------------
+
+        /// <summary>Atacatorul si arma loviturii care urmeaza (setate de arma, grenada, cadere).</summary>
+        public static TeamMember PendingAttacker { get; private set; }
+        public static string PendingWeapon { get; private set; }
+        public static bool PendingHeadshot { get; private set; }
+
+        public static void Attribute(TeamMember attacker, string weapon, bool headshot = false)
+        {
+            PendingAttacker = attacker;
+            PendingWeapon = weapon;
+            PendingHeadshot = headshot;
+        }
+
+        public static void ClearAttribution()
+        {
+            PendingAttacker = null;
+            PendingWeapon = null;
+            PendingHeadshot = false;
+        }
+
+        /// <summary>Ultima lovitura primita: de la cine, cu ce, in cap sau nu.</summary>
+        public TeamMember LastAttacker { get; private set; }
+        public string LastWeapon { get; private set; }
+        public bool LastHeadshot { get; private set; }
+
+        /// <summary>Serverul noteaza atacatorul unei lovituri primite din retea.</summary>
+        public void NoteAttacker(TeamMember attacker, string weapon, bool headshot)
+        {
+            LastAttacker = attacker;
+            LastWeapon = weapon;
+            LastHeadshot = headshot;
+        }
+
         private void Awake()
         {
             currentHealth = maximumHealth;
         }
 
+        /// <summary>Regula jocului peste damage (ex. in pregatire jucatorii nu pot fi raniti). Null = orice damage.</summary>
+        public static Func<Health, bool> CanBeDamaged { get; set; }
+
         public void TakeDamage(float damage)
         {
-            if (isDead || Invulnerable || damage <= 0f)
+            if (isDead || Invulnerable || damage <= 0f || (CanBeDamaged != null && !CanBeDamaged(this)))
             {
                 return;
             }
@@ -58,6 +97,7 @@ namespace ChokeHold.Gameplay
                 return;
             }
 
+            NoteAttacker(PendingAttacker, PendingWeapon, PendingHeadshot);
             ApplyDamage(damage);
         }
 
@@ -84,7 +124,7 @@ namespace ChokeHold.Gameplay
         /// <summary>Damage aplicat aici, fara retea (serverul il foloseste dupa ce a validat cererea).</summary>
         public void ApplyDamage(float damage)
         {
-            if (isDead || Invulnerable || damage <= 0f)
+            if (isDead || Invulnerable || damage <= 0f || (CanBeDamaged != null && !CanBeDamaged(this)))
             {
                 return;
             }
@@ -104,6 +144,7 @@ namespace ChokeHold.Gameplay
         {
             currentHealth = maximumHealth;
             isDead = false;
+            NoteAttacker(null, null, false);
         }
 
         private void Die()
